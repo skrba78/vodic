@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitno ili može čekati? — vodič za vlasnike pasa</title>
+<meta name="description" content="Besplatni interaktivni vodič: da li tvoj pas mora odmah kod veterinara ili može sačekati jutro. Napisao veterinar s godinama noćnih dežurstava.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENI
+   ============================================================ */
+:root{
+  --noc:#0E1F29;          /* duboka noć — pozadina */
+  --noc-2:#152C38;        /* noć, svjetlija */
+  --papir:#F4F2EE;        /* papir — površina kartice */
+  --papir-2:#E8E4DC;      /* papir, sjena */
+  --tinta:#16232B;        /* tekst */
+  --siva:#6B7A82;         /* prigušeni tekst */
+  --kost:#C3D2D8;         /* hladni svijetli akcent na tamnom */
+  --crveno:#B92B22;
+  --crveno-tanko:#F6E4E2;
+  --narandzasto:#C2700A;
+  --narandzasto-tanko:#FAECD9;
+  --zeleno:#2C6E52;
+  --zeleno-tanko:#E2EEE7;
+
+  --display:'Archivo',Impact,'Arial Narrow',sans-serif;
+  --body:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Consolas,monospace;
+
+  --r:3px;
+  --maxw:720px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);
+  background:var(--noc);
+  color:var(--papir);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:3px solid var(--kost);outline-offset:3px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ============================================================
+   UVOD
+   ============================================================ */
+.uvod{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:56px 0 40px;position:relative}
+.uvod::after{
+  content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(195,210,216,.35),transparent);
+}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--kost);opacity:.85;display:flex;align-items:center;gap:10px;margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--kost);opacity:.6}
+
+.citat{
+  font-family:var(--display);font-weight:900;letter-spacing:-.03em;line-height:.94;
+  font-size:clamp(38px,9.5vw,74px);text-transform:none;margin-bottom:22px;
+}
+.citat span{display:block}
+.citat .prigusi{color:var(--kost);opacity:.55}
+
+.uvod-tekst{font-size:17px;color:#DCE5E9;max-width:52ch;margin-bottom:10px}
+.uvod-tekst strong{color:#fff;font-weight:600}
+.potpis{
+  font-family:var(--mono);font-size:12px;color:var(--kost);opacity:.75;
+  margin-top:22px;padding-left:14px;border-left:2px solid rgba(195,210,216,.3);
+}
+
+.dugme-glavno{
+  font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.01em;
+  background:var(--papir);color:var(--tinta);border:0;border-radius:var(--r);
+  padding:17px 26px;margin-top:32px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:12px;align-self:flex-start;
+  transition:transform .15s ease,background .15s ease;
+}
+.dugme-glavno:hover{background:#fff;transform:translateY(-2px)}
+.dugme-glavno .strelica{font-family:var(--body);font-weight:400}
+
+.mala-napomena{
+  font-size:12.5px;color:var(--kost);opacity:.7;margin-top:26px;max-width:56ch;line-height:1.5;
+}
+
+/* ulazna animacija */
+.anim{opacity:0;transform:translateY(14px);animation:ulaz .7s cubic-bezier(.22,.9,.3,1) forwards}
+.anim:nth-child(1){animation-delay:.05s}
+.anim:nth-child(2){animation-delay:.15s}
+.anim:nth-child(3){animation-delay:.28s}
+.anim:nth-child(4){animation-delay:.38s}
+.anim:nth-child(5){animation-delay:.46s}
+.anim:nth-child(6){animation-delay:.54s}
+@keyframes ulaz{to{opacity:1;transform:none}}
+
+/* ============================================================
+   ALAT — kartica na papiru
+   ============================================================ */
+.alat{padding:40px 0 20px}
+.kartica{
+  background:var(--papir);color:var(--tinta);border-radius:var(--r);
+  padding:26px 22px 30px;box-shadow:0 24px 60px -30px rgba(0,0,0,.85);
+}
+.korak-linija{
+  display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--siva);
+}
+.korak-linija .traka{flex:1;height:2px;background:var(--papir-2);position:relative;overflow:hidden}
+.korak-linija .traka i{position:absolute;inset:0 auto 0 0;background:var(--tinta);transition:width .4s ease}
+
+.pitanje{
+  font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.12;
+  font-size:clamp(23px,5.6vw,31px);margin-bottom:8px;
+}
+.podpitanje{font-size:14.5px;color:var(--siva);margin-bottom:20px;max-width:50ch}
+
+.opcije{display:flex;flex-direction:column;gap:9px}
+.opcija{
+  font-family:var(--body);font-size:15.5px;text-align:left;width:100%;
+  background:#fff;border:1px solid var(--papir-2);border-left:3px solid var(--papir-2);
+  border-radius:var(--r);padding:14px 15px;cursor:pointer;color:var(--tinta);
+  transition:border-color .14s ease,transform .14s ease,background .14s ease;
+}
+.opcija:hover{border-left-color:var(--tinta);transform:translateX(3px)}
+.opcija.izabrana{border-left-color:var(--tinta);background:var(--papir-2)}
+
+/* crvene zastave — višestruki izbor */
+.zastava{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:#fff;border:1px solid var(--papir-2);border-radius:var(--r);
+  padding:13px 14px;cursor:pointer;font-size:15px;color:var(--tinta);line-height:1.45;
+  transition:border-color .14s ease,background .14s ease;
+}
+.zastava:hover{border-color:var(--crveno)}
+.zastava .kvadrat{
+  flex:0 0 18px;height:18px;margin-top:2px;border:2px solid #B9B4AA;border-radius:2px;
+  display:grid;place-items:center;font-size:12px;color:#fff;line-height:1;
+}
+.zastava.cekirana{border-color:var(--crveno);background:var(--crveno-tanko)}
+.zastava.cekirana .kvadrat{background:var(--crveno);border-color:var(--crveno)}
+.zastava.cekirana .kvadrat::after{content:"✕"}
+
+.red-dugmad{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dugme{
+  font-family:var(--body);font-weight:600;font-size:15px;border-radius:var(--r);
+  padding:13px 18px;cursor:pointer;border:1px solid var(--tinta);background:var(--tinta);color:var(--papir);
+  transition:opacity .14s ease}
+.dugme:hover{opacity:.85}
+.dugme.sporedno{background:transparent;color:var(--tinta)}
+.dugme.tiho{background:transparent;border-color:var(--papir-2);color:var(--siva);font-weight:400;font-size:14px}
+
+/* mreža simptoma */
+.mreza{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(max-width:460px){.mreza{grid-template-columns:1fr}}
+.simptom{
+  background:#fff;border:1px solid var(--papir-2);border-radius:var(--r);
+  padding:13px 14px;cursor:pointer;text-align:left;color:var(--tinta);
+  transition:border-color .14s ease,transform .14s ease;
+}
+.simptom:hover{border-color:var(--tinta);transform:translateY(-2px)}
+.simptom b{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.simptom i{display:block;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--siva);margin-top:3px}
+
+/* ============================================================
+   POTPIS DIZAJNA: NALAZ — otcijepljeni papirić iz ordinacije
+   ============================================================ */
+.nalaz{
+  background:#fff;border-radius:var(--r) var(--r) 0 0;overflow:hidden;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.85);
+  animation:pecat .45s cubic-bezier(.2,1.1,.35,1) both;
+}
+@keyframes pecat{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+.nalaz-vrh{padding:24px 22px 22px;color:#fff}
+.nalaz-vrh.c{background:var(--crveno)}
+.nalaz-vrh.n{background:var(--narandzasto)}
+.nalaz-vrh.z{background:var(--zeleno)}
+.nalaz-oznaka{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.82;margin-bottom:10px}
+.nalaz-presuda{
+  font-family:var(--display);font-weight:900;letter-spacing:-.025em;line-height:.98;
+  font-size:clamp(30px,7.4vw,46px);text-transform:uppercase;
+}
+.nalaz-rok{
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;margin-top:14px;
+  padding-top:13px;border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.nalaz-rok span:last-child{opacity:.8}
+
+.nalaz-telo{padding:24px 22px 30px;color:var(--tinta);background:#fff;
+  -webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000)}
+.nalaz-sazetak{font-size:16px;line-height:1.62;margin-bottom:24px;padding-left:14px;border-left:3px solid var(--papir-2)}
+
+.blok{margin-bottom:22px}
+.blok h3{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--siva);margin-bottom:10px;font-weight:500;
+}
+.blok ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.blok li{font-size:15.5px;line-height:1.5;padding-left:20px;position:relative}
+.blok li::before{position:absolute;left:0;top:0;font-family:var(--mono);font-size:13px;line-height:1.55}
+.blok.radi li::before{content:"→";color:var(--zeleno)}
+.blok.neradi li::before{content:"✕";color:var(--crveno)}
+.blok.eskalira li::before{content:"!";color:var(--narandzasto);font-weight:600}
+.blok.reci li::before{content:"·";color:var(--siva);font-weight:700}
+
+/* otcijepljeni rub */
+.rub{
+  height:12px;background:#fff;
+  -webkit-mask-image:radial-gradient(circle 6px at 6px 0,transparent 0 6px,#000 6.5px);
+  mask-image:radial-gradient(circle 6px at 6px 0,transparent 0 6px,#000 6.5px);
+  -webkit-mask-size:12px 12px;mask-size:12px 12px;
+  -webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;
+  transform:scaleY(-1);
+}
+
+/* ============================================================
+   MAIL + KURS + PODNOŽJE
+   ============================================================ */
+.sekcija{padding:52px 0}
+.sekcija-naslov{
+  font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.08;
+  font-size:clamp(25px,6vw,36px);margin-bottom:12px;
+}
+.sekcija-tekst{color:#DCE5E9;font-size:16px;max-width:52ch;margin-bottom:22px}
+
+.mail-red{display:flex;gap:9px;flex-wrap:wrap;max-width:460px}
+.mail-red input{
+  flex:1;min-width:200px;font-family:var(--body);font-size:15.5px;
+  padding:14px 15px;border-radius:var(--r);border:1px solid rgba(195,210,216,.35);
+  background:var(--noc-2);color:var(--papir);
+}
+.mail-red input::placeholder{color:rgba(195,210,216,.55)}
+.mail-red button{
+  font-family:var(--display);font-weight:800;font-size:15px;
+  background:var(--papir);color:var(--tinta);border:0;border-radius:var(--r);
+  padding:14px 22px;cursor:pointer;
+}
+.mail-poruka{font-family:var(--mono);font-size:13px;margin-top:12px;min-height:20px;color:var(--kost)}
+.mail-poruka.greska{color:#F0A9A2}
+
+.kurs-kutija{
+  border:1px solid rgba(195,210,216,.28);border-radius:var(--r);padding:24px 22px;background:var(--noc-2);
+}
+.kurs-lista{list-style:none;display:flex;flex-direction:column;gap:8px;margin:16px 0 22px}
+.kurs-lista li{font-size:15px;padding-left:22px;position:relative;color:#DCE5E9}
+.kurs-lista li::before{content:"—";position:absolute;left:0;color:var(--kost);opacity:.6}
+
+.podnozje{
+  border-top:1px solid rgba(195,210,216,.18);padding:30px 0 50px;
+  font-size:12.5px;line-height:1.6;color:var(--kost);opacity:.72;
+}
+.podnozje p{margin-bottom:10px;max-width:70ch}
+
+.sakriveno{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  .anim{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ UVOD ============ -->
+<section class="uvod" id="uvod">
+  <div class="wrap">
+    <div class="eyebrow anim">Besplatni vodič · 3 minute</div>
+    <h1 class="citat anim">
+      <span class="prigusi">„Moj pas se</span>
+      <span class="prigusi">čudno ponaša.</span>
+      <span>Da li moram</span>
+      <span>sada u kliniku?"</span>
+    </h1>
+    <p class="uvod-tekst anim">
+      To je rečenica kojom počinje skoro svaki noćni poziv. Vlasnik ne zna da li gleda nešto
+      bezopasno ili nešto što se broji na minute — i to neznanje je najgori dio noći.
+      <strong>Ovaj vodič ti daje odgovor za tri minute.</strong>
+    </p>
+    <p class="potpis anim">
+      Pitanja su ista ona koja postavljam na telefon prije nego što kažem<br>
+      „dođite odmah“ ili „mirno prespavajte, vidimo se ujutro“.
+    </p>
+    <button class="dugme-glavno anim" id="start">
+      Započni provjeru <span class="strelica">→</span>
+    </button>
+    <p class="mala-napomena anim">
+      Vodič ne postavlja dijagnozu i ne zamjenjuje pregled kod veterinara. Služi da procijeniš
+      koliko brzo moraš reagovati. Ako si u nedoumici — uvijek zovi veterinara.
+    </p>
+  </div>
+</section>
+
+<!-- ============ ALAT ============ -->
+<section class="alat sakriveno" id="alat">
+  <div class="wrap">
+    <div class="kartica" id="kartica"></div>
+  </div>
+</section>
+
+<!-- ============ MAIL ============ -->
+<section class="sekcija sakriveno" id="mailSekcija">
+  <div class="wrap">
+    <h2 class="sekcija-naslov">Ponesi ovo sa sobom</h2>
+    <p class="sekcija-tekst">
+      Pošalji mi mail i dobijaš PDF „17 znakova kod psa koje nikad ne treba ignorisati“ —
+      plus listu onoga što bi svaki vlasnik trebalo da ima kod kuće u kutiji za prvu pomoć.
+      Odštampaj i zalijepi na frižider.
+    </p>
+    <div class="mail-red">
+      <input type="email" id="mail" placeholder="tvoj@mail.com" autocomplete="email" aria-label="Tvoja mail adresa">
+      <button id="posalji">Pošalji mi PDF</button>
+    </div>
+    <p class="mail-poruka" id="mailPoruka" role="status"></p>
+  </div>
+</section>
+
+<!-- ============ KURS ============ -->
+<section class="sekcija sakriveno" id="kursSekcija">
+  <div class="wrap">
+    <div class="kurs-kutija">
+      <div class="eyebrow" style="margin-bottom:16px">Kompletan kurs</div>
+      <h2 class="sekcija-naslov">Hitno ili može čekati</h2>
+      <p class="sekcija-tekst" style="margin-bottom:0">
+        Ovaj vodič pokriva procjenu. Kurs pokriva ono što dolazi poslije nje — šta radiš rukama
+        dok čekaš ili dok voziš.
+      </p>
+      <ul class="kurs-lista">
+        <li>Pregled psa kod kuće za 5 minuta: temperatura, puls, disanje, sluznice, dehidracija</li>
+        <li>Svaki simptom po istoj shemi: šta gledam → šta smijem → šta ne smijem → kada je hitno</li>
+        <li>Prva pomoć snimljena na psu: zavoj, zaustavljanje krvarenja, transport, gušenje, CPR</li>
+        <li>Trovanja i „pojeo je nešto“ — šta se nikad ne radi kod kuće</li>
+        <li>Kućna veterinarska apoteka, sa objašnjenjem čemu šta služi</li>
+      </ul>
+      <a class="dugme-glavno" style="text-decoration:none;margin-top:0" href="#" id="linkKursa">
+        Pogledaj kurs <span class="strelica">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="podnozje">
+  <div class="wrap">
+    <p><strong>Važno.</strong> Ovaj vodič je edukativni materijal. Ne postavlja dijagnozu, ne
+    propisuje terapiju i ne zamjenjuje klinički pregled. Procjena na daljinu ima granice — pas
+    može imati ozbiljno stanje i bez ijednog znaka s ove liste. Kod svake sumnje kontaktiraj
+    svog veterinara ili najbližu dežurnu kliniku.</p>
+    <p>Nikada ne daji psu ljudske lijekove bez konsultacije s veterinarom. Ibuprofen, paracetamol
+    i diklofenak su za psa otrovni i u malim količinama.</p>
+    <p id="autorRed">© <span id="godina"></span> · Sadržaj priredio veterinar s dugogodišnjim iskustvom u hitnoj službi.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   PODESI PRIJE OBJAVE
+   ============================================================ */
+const LINK_KURSA   = "#";   // ← ubaci link ka prodajnoj stranici kursa
+const MAIL_ENDPOINT = "";   // ← ubaci URL forme (Mailerlite / Brevo / ConvertKit / Zapier webhook)
+                            //   ako ostane prazan, prikazuje se poruka bez slanja
+
+/* ============================================================
+   CRVENE ZASTAVE — ako je bilo šta od ovoga, ne ide se dalje
+   ============================================================ */
+const ZASTAVE = [
+  "Diše otvorenih usta u mirovanju, ispruženog vrata, ili se bori za zrak",
+  "Desni ili jezik su plavičasti, sivi ili bijeli",
+  "Bez svijesti je, ne reaguje, ili se srušio",
+  "Napinje se na povraćanje, a ništa ne izlazi — posebno ako je stomak nadut i tvrd",
+  "Grč ili napad traje duže od 5 minuta, ili se ponavlja bez buđenja između",
+  "Napinje se da mokri, a mokraća ne izlazi",
+  "Krvarenje ne staje ni nakon 5 minuta stalnog pritiska",
+  "Udario ga automobil, pao je s visine, ili ga je ugrizao veći pas — čak i ako sada izgleda dobro",
+  "Pojeo je otrov, ljudski lijek, ili nešto za šta znaš da je toksično",
+  "Bio je na vrućini i sada teško diše, povraća ili je nesiguran na nogama"
+];
+
+const ZASTAVA_NALAZ = {
+  nivo:"c",
+  rok:"KRENI SADA",
+  sazetak:"Ono što si označio spada u stanja kod kojih se ne procjenjuje i ne čeka. Kreni prema veterinaru ili dežurnoj klinici i zovi ih usput da te očekuju.",
+  radi:[
+    "Zovi ordinaciju ili dežurnu kliniku dok se spremaš — ne nakon što stigneš",
+    "Neka neko sjedi uz psa u autu i drži mu glavu blago podignutu",
+    "Ako je svjestan i teško diše, ne stiskaj ga i ne umotavaj — treba mu zrak i mir",
+    "Ponesi ambalažu, lijek ili predmet ako je nešto pojeo",
+    "Vozi mirno i sigurno — pas te treba živog za volanom"
+  ],
+  neradi:[
+    "Ne daji ništa kroz usta — ni vodu, ni hranu, ni lijekove",
+    "Ne izazivaj povraćanje na svoju ruku",
+    "Ne traži odgovore po forumima i grupama — svaki minut je bitan",
+    "Ne čekaj „da vidiš hoće li se smiriti“"
+  ]
+};
+
+/* ============================================================
+   SIMPTOMI
+   nivoi: c = odmah, n = danas / u kratkom roku, z = kod kuće, prati
+   ============================================================ */
+const OPSTE_NE = [
+  "Ne daji ljudske lijekove protiv bolova (ibuprofen, paracetamol, diklofenak) — za psa su otrovni",
+  "Ne daji lijekove koji su ostali od ranije ili od drugog psa"
+];
+
+const SIMPTOMI = [
+{
+  id:"povracanje", ime:"Povraćanje", opis:"sa ili bez hrane", stene:true,
+  pitanja:[
+    {t:"Koliko puta u posljednja 24 sata?", o:[
+      {t:"Jednom ili dvaput", n:"z"},
+      {t:"Tri do pet puta", n:"n"},
+      {t:"Više od pet puta, ili ne prestaje", n:"c"}]},
+    {t:"Da li zadržava vodu?", o:[
+      {t:"Pije i zadrži", n:"z"},
+      {t:"Neće ni da pije", n:"n"},
+      {t:"Popije pa odmah povrati", n:"c"}]},
+    {t:"Kako se inače ponaša?", o:[
+      {t:"Živahan je, reaguje normalno", n:"z"},
+      {t:"Mirniji je nego obično", n:"n"},
+      {t:"Apatičan je, slab, teško ustaje", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Ovakvo povraćanje brzo vodi u dehidraciju, a iza njega može stajati zapušenje crijeva, trovanje ili torzija želuca. To se ne rješava kod kuće.",
+      radi:["Kreni odmah i zovi usput","Skloni hranu i vodu dok ti veterinar ne kaže drugačije","Slikaj povraćeni sadržaj ako možeš — boja i sadržaj mnogo govore","Zabilježi kada je počelo i koliko puta"],
+      neradi:["Ne izazivaj povraćanje","Ne daji lijekove protiv mučnine na svoju ruku",...OPSTE_NE]},
+    n:{sazetak:"Ovo još nije stanje za noćnu vožnju, ali nije ni nešto što se ignoriše. Zovi svog veterinara danas i opiši mu tačno šta si vidio.",
+      radi:["Zovi veterinara danas","Skloni hranu na 6–8 sati (samo kod odraslog, zdravog psa)","Vodu daji u malim količinama, ali češće","Zapisuj svako povraćanje i vrijeme"],
+      neradi:["Ne daji mlijeko, masnu hranu ni ostatke sa stola","Ne mijenjaj hranu naglo",...OPSTE_NE],
+      eskalira:["Povraćanje se nastavi i nakon pauze od hrane","Pojavi se krv ili tamni sadržaj nalik talogu kafe","Stomak se naduje ili postane tvrd","Prestane da zadržava vodu","Postane apatičan"]},
+    z:{sazetak:"Jednokratno ili dvokratno povraćanje kod psa koji je inače živahan i pije vodu najčešće prođe samo. Ali sljedeća 24 sata ga gledaš pažljivo.",
+      radi:["Pauza od hrane 6–8 sati (odrastao, zdrav pas)","Voda u malim količinama, češće","Poslije pauze mala porcija lako svarljive hrane — kuhana piletina i riža, ili gastro hrana","Male porcije 2–3 dana, pa postepeno na normalnu hranu"],
+      neradi:["Ne gladuj štene, starog ili oslabljenog psa","Ne daji kosti ni tvrde poslastice","Ne vraćaj se na normalnu hranu odmah",...OPSTE_NE],
+      eskalira:["Povraćanje se ponovi više puta","Pojavi se krv","Prestane da pije","Stomak se naduje","Postane apatičan ili ga boli stomak na dodir"]}
+  }
+},
+{
+  id:"proljev", ime:"Proljev", opis:"rijetka ili vodenasta stolica", stene:true,
+  pitanja:[
+    {t:"Koliko dugo traje?", o:[
+      {t:"Manje od 24 sata", n:"z"},
+      {t:"Jedan do tri dana", n:"n"},
+      {t:"Duže od tri dana", n:"n"}]},
+    {t:"Ima li krvi u stolici?", o:[
+      {t:"Nema", n:"z"},
+      {t:"Malo svježe crvene krvi, inače je dobro", n:"n"},
+      {t:"Crna, katranasta stolica", n:"c"},
+      {t:"Mnogo krvi, stolica je kao voda", n:"c"}]},
+    {t:"Kako se inače ponaša?", o:[
+      {t:"Živahan je i jede", n:"z"},
+      {t:"Mirniji je, slabije jede", n:"n"},
+      {t:"Apatičan je, uz to i povraća", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Krvavi ili obilni proljev uz apatiju znači gubitak tečnosti koji pas ne može nadoknaditi pijenjem. Crna stolica znači krvarenje u prednjem dijelu probavnog trakta.",
+      radi:["Kreni odmah i zovi usput","Ponesi uzorak stolice ili je slikaj","Ostavi vodu dostupnom ako ne povraća"],
+      neradi:["Ne daji lijekove protiv proljeva iz ljudske apoteke","Ne gladuj psa koji je već slab",...OPSTE_NE]},
+    n:{sazetak:"Zovi veterinara danas. Proljev koji traje duže od dan-dva ili ima krvi treba pregled i najčešće analizu stolice.",
+      radi:["Zovi veterinara danas i pitaj da li da doneseš uzorak stolice","Lako svarljiva hrana u malim porcijama","Voda uvijek dostupna","Zapiši koliko puta dnevno i kako izgleda stolica"],
+      neradi:["Ne daji ljudske lijekove protiv proljeva","Ne daji mlijeko",...OPSTE_NE],
+      eskalira:["Pojavi se povraćanje uz proljev","Stolica postane crna ili puna krvi","Prestane da pije","Postane apatičan","Traje duže od 3 dana"]},
+    z:{sazetak:"Kratkotrajan proljev kod psa koji je inače dobro najčešće je posljedica nečega što je pokupio. Prati ga 24–48 sati.",
+      radi:["Lako svarljiva hrana u malim porcijama 2–3 dana","Voda uvijek dostupna","Prati izgled i broj stolica","Provjeri da nema pristupa smeću, kompostu ili hrani sa ulice"],
+      neradi:["Ne daji mlijeko ni masnu hranu","Ne daji ljudske lijekove",...OPSTE_NE],
+      eskalira:["Traje duže od 48 sati","Pojavi se krv ili povraćanje","Postane apatičan ili prestane da pije"]}
+  }
+},
+{
+  id:"nejede", ime:"Ne jede", opis:"odbija hranu", stene:true,
+  pitanja:[
+    {t:"Koliko dugo nije jeo?", o:[
+      {t:"Manje od 12 sati", n:"z"},
+      {t:"12 do 24 sata", n:"n"},
+      {t:"Više od 24 sata", n:"n"},
+      {t:"Više od 48 sati", n:"c"}]},
+    {t:"Pije li vodu?", o:[
+      {t:"Da, normalno", n:"z"},
+      {t:"Pije malo", n:"n"},
+      {t:"Ne pije uopšte", n:"c"}]},
+    {t:"Ima li još nešto uz to?", o:[
+      {t:"Ne, samo ne jede", n:"z"},
+      {t:"Mirniji je nego obično", n:"n"},
+      {t:"Povraća, ima proljev, ili ne ustaje", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Pas koji ne jede, ne pije i ne ustaje ne čeka jutro. Gubitak apetita je nespecifičan znak — stoji iza skoro svake ozbiljne bolesti.",
+      radi:["Kreni odmah i zovi usput","Ponesi spisak svega što prima od lijekova","Reci veterinaru tačno kada je zadnji put jeo i pio"],
+      neradi:["Ne pokušavaj ga hraniti na silu","Ne daji ništa kroz špricu bez dogovora s veterinarom",...OPSTE_NE]},
+    n:{sazetak:"Zovi veterinara danas. Odrastao pas može preskočiti jedan obrok, ali odbijanje hrane duže od 24 sata uvijek ima razlog.",
+      radi:["Zovi veterinara danas","Izmjeri temperaturu ako imaš termometar","Provjeri usta — slomljen zub ili ranica su čest i previđen razlog","Ponudi nešto mirisno i toplo, ali ne insistiraj"],
+      neradi:["Ne hrani na silu","Ne mijenjaj hranu svaki dan ne bi li „nešto pojeo“",...OPSTE_NE],
+      eskalira:["Prestane i da pije","Počne povraćati","Postane apatičan","Prođe 48 sati bez hrane"]},
+    z:{sazetak:"Preskočen obrok kod odraslog psa koji je inače živahan i pije vodu obično nije razlog za brigu. Kod šteneta jeste — ono ne smije dugo bez hrane.",
+      radi:["Ponudi hranu ponovo za nekoliko sati","Provjeri da mu neko drugi u kući ne daje poslastice","Prati da li pije i mokri normalno","Ako je štene mlađe od 6 mjeseci, zovi veterinara već danas"],
+      neradi:["Ne nagrađuj odbijanje hrane poslasticama","Ne hrani na silu",...OPSTE_NE],
+      eskalira:["Prođe 24 sata bez hrane","Prestane da pije","Pojavi se povraćanje ili proljev"]}
+  }
+},
+{
+  id:"disanje", ime:"Otežano disanje", opis:"ubrzano ili naporno", minNivo:"n",
+  pitanja:[
+    {t:"Kako diše?", o:[
+      {t:"Ubrzano samo nakon napora, brzo se smiri", n:"n"},
+      {t:"Ubrzano i u mirovanju, ne smiruje se", n:"c"},
+      {t:"Otvorenih usta, ispruženog vrata, laktovi odmaknuti od tijela", n:"c"}]},
+    {t:"Kakve su mu desni i jezik?", o:[
+      {t:"Roze, kao inače", n:"n"},
+      {t:"Ne mogu provjeriti", n:"n"},
+      {t:"Blijede ili bijele", n:"c"},
+      {t:"Plavičaste ili sive", n:"c"}]},
+    {t:"Ima li uz to još nešto?", o:[
+      {t:"Ne", n:"n"},
+      {t:"Kašlje", n:"c"},
+      {t:"Iskašljava pjenu ili ružičastu tekućinu", n:"c"},
+      {t:"Bio je na vrućini ili se pregrijao", n:"c"}]}
+  ],
+  ishodi:{
+    c:{rok:"KRENI SADA",
+      sazetak:"Problem s disanjem je jedino stanje kod kojeg nikad ne griješiš ako reaguješ prebrzo. Plavičaste ili blijede sluznice znače da tkiva ne dobijaju kisik.",
+      radi:["Kreni odmah i zovi kliniku usput da te dočekaju spremni","Otvori prozore u autu, neka mu bude svježe i hladnije","Ostavi ga u položaju koji sam bira — najčešće sjedi ili stoji","Ako se pregrijao, kvasi ga vodom sobne temperature usput"],
+      neradi:["Ne stavljaj ga u transportnu kutiju u kojoj se ne može ispraviti","Ne umotavaj ga i ne stiskaj u naručju","Ne daji vodu na silu","Ne koristi led ni ledenu vodu za hlađenje",...OPSTE_NE]},
+    n:{rok:"ZOVI U NAREDNIH SAT",
+      sazetak:"Disanje se ne ostavlja „da se vidi ujutro“. Zovi veterinara sada i opiši mu šta vidiš — on će reći da li dolaziš odmah ili se dogovarate za termin.",
+      radi:["Zovi veterinara sada, ne za nekoliko sati","Prebroji udisaje dok pas mirno spava (jedan udisaj = grudi se dignu i spuste) i reci mu broj","Ostavi ga na hladnijem, mirnom mjestu","Snimi kratak video disanja u mirovanju"],
+      neradi:["Ne izvodi ga u šetnju i ne opterećuj ga","Ne ostavljaj ga samog","Ne daji ništa za smirenje",...OPSTE_NE],
+      eskalira:["Više od 30 udisaja u minuti dok mirno spava","Počne disati otvorenih usta u mirovanju","Desni ili jezik promijene boju","Ne može da legne ili odbija da spava"]}
+  }
+},
+{
+  id:"kasalj", ime:"Kašalj", opis:"suh ili produktivan", minNivo:"z",
+  pitanja:[
+    {t:"Kako se inače ponaša?", o:[
+      {t:"Normalno — jede, trči, budan je", n:"z"},
+      {t:"Brže se zamara nego prije", n:"n"},
+      {t:"Slab je, ne želi da se kreće", n:"c"}]},
+    {t:"Kakav je kašalj?", o:[
+      {t:"Suh, kao da se nešto zaglavilo, često nakon uzbuđenja", n:"z"},
+      {t:"Nakon kašlja iskašljava bijelu pjenu", n:"n"},
+      {t:"Kašlje noću i budi se da sjedne", n:"c"},
+      {t:"Iskašljava ružičastu pjenu ili krv", n:"c"}]},
+    {t:"Diše li teško između napada kašlja?", o:[
+      {t:"Ne", n:"z"},
+      {t:"Malo ubrzano", n:"n"},
+      {t:"Da, jasno teško", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Kašalj koji ide uz otežano disanje, noćno buđenje ili ružičastu pjenu nije infekcija dušnika — to je znak da nešto nije u redu sa srcem ili plućima.",
+      radi:["Kreni odmah i zovi usput","Ne opterećuj ga — nosi ga do auta ako je manji","Otvori prozore, neka mu bude svježe"],
+      neradi:["Ne daji sirupe protiv kašlja iz ljudske apoteke","Ne stavljaj mu ogrlicu koja pritiska vrat — koristi am",...OPSTE_NE]},
+    n:{sazetak:"Zakaži pregled u naredna 24 sata. Kašalj koji traje ili prati zamaranje treba poslušati fonendoskopom, a često i snimiti.",
+      radi:["Zakaži pregled kod veterinara","Snimi video napada kašlja — to veterinaru vrijedi više od opisa","Prebroji udisaje dok pas spava i zapiši","Koristi am umjesto ogrlice"],
+      neradi:["Ne daji sirupe za ljude",...OPSTE_NE],
+      eskalira:["Pojavi se otežano disanje","Kašlje noću i ne može leći","Iskašljava ružičastu pjenu","Prestane da jede ili oslabi"]},
+    z:{sazetak:"Suh kašalj kod psa koji je inače potpuno normalan najčešće je upala dušnika — često nakon kontakta s drugim psima. Zarazan je, ali obično prolazi.",
+      radi:["Odvoji ga od drugih pasa — vrlo je zarazno","Koristi am umjesto ogrlice","Mir i vlažan zrak pomažu","Zakaži pregled ako traje duže od 3–4 dana"],
+      neradi:["Ne vodi ga u park, na obuku ni u pansion","Ne daji sirupe za ljude",...OPSTE_NE],
+      eskalira:["Pojavi se otežano disanje ili temperatura","Prestane da jede","Kašalj traje duže od sedmice"]}
+  }
+},
+{
+  id:"stomak", ime:"Nadut stomak", opis:"trbuh veći ili tvrd", minNivo:"n",
+  pitanja:[
+    {t:"Da li se napinje na povraćanje bez rezultata?", o:[
+      {t:"Ne", n:"n"},
+      {t:"Da — napinje se, a ništa ne izlazi", n:"c"}]},
+    {t:"Kakav je stomak na dodir?", o:[
+      {t:"Mekan, ali veći nego inače", n:"n"},
+      {t:"Tvrd i napet, kao bubanj", n:"c"}]},
+    {t:"Kako se ponaša?", o:[
+      {t:"Uglavnom normalno", n:"n"},
+      {t:"Nemiran je, hoda okolo, ne može leći, slini", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Nadut i tvrd stomak uz bezuspješno napinjanje na povraćanje je torzija želuca. To je stanje u kojem se broji na minute i rješava se isključivo hitnom operacijom. Najčešće pogađa velike pse dubokog grudnog koša.",
+      radi:["Kreni odmah — ovo je najhitnije stanje u ovom vodiču","Zovi kliniku dok si na putu da pripreme operacionu salu","Neka neko drugi vozi ako je moguće"],
+      neradi:["Ne daji ništa kroz usta — ni vodu, ni ulje, ni lijekove","Ne pokušavaj ga natjerati da povrati","Ne pritiskaj i ne masiraj stomak","Ne čekaj da vidiš hoće li se smiriti"]},
+    n:{sazetak:"Uvećan trbuh koji se razvija sporije može značiti nakupljanje tečnosti, uvećanu slezenu ili jetru, ili trudnoću. Treba pregled bez odlaganja.",
+      radi:["Zovi veterinara danas","Izmjeri obim trbuha ili ga slikaj, da vidiš da li raste","Prati da li normalno mokri i pravi stolicu"],
+      neradi:["Ne daji ništa za „nadutost“ iz ljudske apoteke","Ne masiraj i ne pritiskaj trbuh",...OPSTE_NE],
+      eskalira:["Stomak postane tvrd","Počne se napinjati na povraćanje bez rezultata","Postane nemiran ili slab","Desni promijene boju"]}
+  }
+},
+{
+  id:"sepanje", ime:"Šepanje", opis:"hramanje, bol u nozi",
+  pitanja:[
+    {t:"Da li se oslanja na nogu?", o:[
+      {t:"Da, ali šepa", n:"z"},
+      {t:"Malo i oprezno", n:"n"},
+      {t:"Uopšte ne oslanja", n:"n"}]},
+    {t:"Kako je počelo?", o:[
+      {t:"Postepeno, primjećujem danima", n:"z"},
+      {t:"Iznenada, nakon skoka ili trčanja", n:"n"},
+      {t:"Nakon udarca, pada ili udara automobila", n:"c"}]},
+    {t:"Ima li još nešto?", o:[
+      {t:"Ne", n:"z"},
+      {t:"Noga je otečena ili ga boli na dodir", n:"n"},
+      {t:"Noga je iskrivljena, ili ima otvorenu ranu", n:"c"},
+      {t:"Obje zadnje noge su slabe, vuče ih ili ne osjeća", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Trauma, deformisana noga ili iznenadna slabost obje zadnje noge zahtijevaju hitan pregled. Kod slabosti zadnjih nogu vrijeme direktno utiče na to hoće li pas ponovo hodati.",
+      radi:["Kreni odmah i zovi usput","Prenesi ga do auta, ne tjeraj ga da hoda","Ako sumnjaš na povredu kičme, nosi ga na ravnoj podlozi — daska, pleh za pečenje, čvrst karton","Pokrij otvorenu ranu čistom gazom"],
+      neradi:["Ne pokušavaj namjestiti nogu","Ne daji lijekove protiv bolova","Ne dozvoli mu da skače ili trči",...OPSTE_NE]},
+    n:{sazetak:"Zakaži pregled u naredna 24 sata. Noga na koju se pas uopšte ne oslanja rijetko je „samo istegnuće“ — kod naglog šepanja nakon trčanja često je u pitanju koljeno.",
+      radi:["Strog mir: bez trčanja, skakanja, stepenica i igre s drugim psima","Kratke šetnje isključivo na povocu, za obavljanje nužde","Zakaži pregled","Snimi video kako hoda — u ordinaciji pas često „zaboravi“ da šepa"],
+      neradi:["Ne daji lijekove protiv bolova bez veterinara","Ne masiraj i ne istežeš nogu","Ne testiraj koliko može izdržati",...OPSTE_NE],
+      eskalira:["Prestane potpuno da koristi nogu","Noga oteče ili se zagrije","Počne cviljeti u miru","Šepanje se pogorša uprkos mirovanju"]},
+    z:{sazetak:"Blago šepanje koje se popravlja obično dolazi od preopterećenja. Mirovanje je najvažniji dio liječenja — i najčešće se preskoči.",
+      radi:["48 sati mirovanja: bez trčanja, skakanja i stepenica","Šetnje kratke i na povocu","Pregledaj šapu — trn, komad stakla ili zalijepljen led su čest uzrok","Ako nije bolje nakon 2–3 dana, zakaži pregled"],
+      neradi:["Ne daji lijekove protiv bolova",...OPSTE_NE],
+      eskalira:["Šepanje se pogoršava umjesto da prolazi","Prestane da se oslanja na nogu","Noga oteče"]}
+  }
+},
+{
+  id:"rana", ime:"Rana ili krvarenje", opis:"posjekotina, ugriz",
+  pitanja:[
+    {t:"Da li krvarenje staje?", o:[
+      {t:"Ne krvari, ili je stalo samo", n:"z"},
+      {t:"Stalo je nakon pritiska", n:"n"},
+      {t:"Ne staje ni nakon 5 minuta stalnog pritiska", n:"c"}]},
+    {t:"Koliko je rana duboka?", o:[
+      {t:"Površinska ogrebotina", n:"z"},
+      {t:"Koža je rasječena, otvor duži od 1–2 cm", n:"n"},
+      {t:"Duboka je — vidi se masno tkivo, mišić ili kost", n:"c"}]},
+    {t:"Kako je nastala?", o:[
+      {t:"Ogrebao se o granu, ogradu, žbunje", n:"z"},
+      {t:"Ugrizao ga drugi pas", n:"n"},
+      {t:"Udarac, pad, automobil", n:"c"},
+      {t:"Rana je na grudima ili trbuhu", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Krvarenje koje ne staje, duboke rane i svaka rana na grudima ili trbuhu idu odmah. Kod rana na trupu nikad ne znaš odozgo šta je ispod.",
+      radi:["Pritisni ranu čistom gazom ili peškirom i drži pritisak — ne provjeravaj svakih 20 sekundi","Kreni prema klinici i zovi usput","Ako predmet strši iz rane, ostavi ga i fiksiraj oko njega","Drži psa što mirnijim"],
+      neradi:["Ne vadi predmet iz rane","Ne stavljaj podvezu osim ako te veterinar ne uputi telefonom","Ne ispiraj duboku ranu alkoholom ni vodikom","Ne daji ništa protiv bolova",...OPSTE_NE]},
+    n:{sazetak:"Ovo treba pogledati danas. Rane se najbolje šiju u prvih 6–8 sati. Kod ugriza je koža najmanji dio problema — ispod nje je oštećenje često mnogo veće i skoro uvijek se inficira.",
+      radi:["Ispiraj ranu fiziološkom otopinom ili čistom mlakom vodom","Pokrij čistom gazom i lagano previj","Zovi veterinara i reci mu kada je nastala","Stavi ovratnik ili nešto što sprječava lizanje"],
+      neradi:["Ne stavljaj alkohol, vodik ni jod direktno u ranu","Ne koristi kreme i masti za ljude","Ne dozvoli lizanje","Ne šij i ne lijepi ranu sam",...OPSTE_NE],
+      eskalira:["Rana krvari kroz zavoj","Oteče, zagrije se, počne curiti gnoj","Pas dobije temperaturu ili prestane jesti","Prođe više od 8 sati, a rana je široko otvorena"]},
+    z:{sazetak:"Površinska ogrebotina koja ne krvari može se zbrinuti kod kuće — pod uslovom da je pas ne liže i da je pratiš.",
+      radi:["Ispiraj fiziološkom otopinom ili čistom mlakom vodom","Skrati dlaku oko rane ako možeš, pažljivo","Ostavi je na zraku ako je pas ne dira","Provjeravaj je dvaput dnevno"],
+      neradi:["Ne stavljaj alkohol, vodik ni jod","Ne koristi kreme za ljude","Ne dozvoli lizanje"],
+      eskalira:["Rana oteče, pocrveni ili počne curiti","Pas je stalno liže","Pojavi se temperatura ili gubitak apetita"]}
+  }
+},
+{
+  id:"oko", ime:"Problem s okom", opis:"crvenilo, suzenje, bol", minNivo:"n",
+  pitanja:[
+    {t:"Kako drži oko?", o:[
+      {t:"Otvoreno je, blagi iscjedak", n:"n"},
+      {t:"Žmiri, suzi, trlja ga šapom", n:"n"},
+      {t:"Ne može ga otvoriti, jako ga boli", n:"c"}]},
+    {t:"Kako izgleda oko?", o:[
+      {t:"Samo je crveno", n:"n"},
+      {t:"Zamućeno, plavičasto ili bjelkasto", n:"c"},
+      {t:"Vidljiva povreda, ubod ili strano tijelo", n:"c"},
+      {t:"Očna jabučica je ispala iz duplje", n:"c"}]},
+    {t:"Da li vidi normalno?", o:[
+      {t:"Da", n:"n"},
+      {t:"Udara u predmete, nesiguran je", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Oko je organ koji se gubi brzo. Kod jakog bola, zamućenja, povrede ili iznenadnog gubitka vida sati odlučuju hoće li pas zadržati vid.",
+      radi:["Kreni odmah i zovi usput","Stavi ovratnik ili spriječi da trlja oko — jednim pokretom šape može uništiti ono što se još da spasiti","Ako je jabučica ispala, prekrij je gazom natopljenom fiziološkom otopinom i drži vlažnom","Zamrači prostor ako ga svjetlo očigledno smeta"],
+      neradi:["Ne kapaj nikakve kapi koje su ostale od ranije — kapi s kortikosteroidom kod ozljede rožnjače prave nepovratnu štetu","Ne ispiraj oko alkoholom ni sredstvima za ljude","Ne pokušavaj vaditi strano tijelo","Ne dozvoli trljanje"]},
+    n:{rok:"ISTI DAN",
+      sazetak:"Svaki bolan ili crven pas s okom ide na pregled istog dana. Razlika između obične konjunktivitisa i ranice na rožnjači ne vidi se golim okom — vidi se tek bojenjem u ordinaciji.",
+      radi:["Zovi veterinara i traži termin danas","Spriječi trljanje — ovratnik ili nadzor","Ispiraj samo fiziološkom otopinom, ako uopšte","Slikaj oko pri dobrom svjetlu"],
+      neradi:["Ne kapaj stare kapi ni kapi drugog psa","Ne koristi kamilicu, čaj ni domaće otopine","Ne odgađaj do sutra"],
+      eskalira:["Oko postane zamućeno","Pas ga ne može otvoriti","Iscjedak postane gust i gnojan","Počne udarati u predmete"]}
+  }
+},
+{
+  id:"mokrenje", ime:"Problem s mokrenjem", opis:"napinjanje, krv, učestalo",
+  pitanja:[
+    {t:"Da li mokraća izlazi?", o:[
+      {t:"Da, normalno", n:"z"},
+      {t:"Izlazi samo nekoliko kapi", n:"n"},
+      {t:"Napinje se, a ništa ne izlazi", n:"c"},
+      {t:"Nije mokrio duže od 24 sata", n:"c"}]},
+    {t:"Ima li krvi u mokraći?", o:[
+      {t:"Nema", n:"z"},
+      {t:"Da, ružičasta je ili crvena", n:"n"}]},
+    {t:"Kako se ponaša?", o:[
+      {t:"Normalno", n:"z"},
+      {t:"Češće traži napolje, cvili ili se napinje", n:"n"},
+      {t:"Apatičan je, povraća, ne jede", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Pas koji se napinje a ne mokri može imati zapušenu mokraćnu cijev. To je hitno stanje — mjehur može puknuti, a bubrezi otkazuju u roku od jednog dana. Kod mužjaka je znatno češće.",
+      radi:["Kreni odmah i zovi usput","Reci veterinaru kada je zadnji put uspješno mokrio","Vozi pažljivo — pun mjehur je bolan"],
+      neradi:["Ne pritiskaj trbuh da bi „pomogao“","Ne ograničavaj vodu","Ne daji ništa protiv bolova",...OPSTE_NE]},
+    n:{sazetak:"Zovi veterinara danas. Krv i učestalo napinjanje najčešće znače upalu mokraćnog mjehura ili kamenac — bolno je i samo se rijetko povuče.",
+      radi:["Zovi veterinara danas","Ako možeš, sakupi uzorak mokraće u čistu posudu (plitka posuda ispod psa)","Zapiši koliko puta traži napolje","Ostavi vodu uvijek dostupnom"],
+      neradi:["Ne ograničavaj vodu da bi rjeđe mokrio","Ne daji brusnicu, čajeve ni preparate za ljude",...OPSTE_NE],
+      eskalira:["Prestane potpuno da mokri","Počne povraćati ili oslabi","Napinje se bez rezultata"]},
+    z:{sazetak:"Ako mokraća izlazi normalno, nema krvi i pas se ponaša kao inače, ovo se može pratiti kod kuće — ali ne dugo.",
+      radi:["Prati koliko često i koliko mokri","Provjeri boju mokraće na svijetloj podlozi","Ostavi vodu uvijek dostupnom","Ako se nešto promijeni, zovi veterinara"],
+      neradi:["Ne ograničavaj vodu","Ne daji preparate za ljude"],
+      eskalira:["Pojavi se krv","Počne se napinjati","Traži napolje mnogo češće nego inače"]}
+  }
+},
+{
+  id:"progutao", ime:"Pojeo je nešto", opis:"otrov, lijek, predmet", minNivo:"n",
+  pitanja:[
+    {t:"Šta je pojeo?", o:[
+      {t:"Čokoladu, grožđe, grožđice, ksilitol ili luk", n:"c"},
+      {t:"Ljudski lijek", n:"c"},
+      {t:"Otrov za pacove, antifriz, sredstvo za čišćenje", n:"c"},
+      {t:"Predmet — čarapu, kost, iglu, konac, igračku", n:"c"},
+      {t:"Ne znam tačno, ali sumnjam da jeste", n:"c"},
+      {t:"Nešto sa ulice ili iz kante za smeće", n:"n"}]},
+    {t:"Kada je to bilo?", o:[
+      {t:"U posljednja dva sata", n:"n"},
+      {t:"Prije 2 do 12 sati", n:"n"},
+      {t:"Prije više od 12 sati", n:"n"}]},
+    {t:"Ima li već simptome?", o:[
+      {t:"Nema, izgleda normalno", n:"n"},
+      {t:"Povraća ili obilno slini", n:"c"},
+      {t:"Drhti, nesiguran je, ima grčeve", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Kod trovanja i progutanih predmeta vrijeme je najvažniji faktor. U prvim satima veterinar često može spriječiti štetu — kasnije je samo liječi. Ne čeka se pojava simptoma; kod nekih otrova simptomi kasne po nekoliko dana, a tada je jetra ili bubreg već oštećen.",
+      radi:["Zovi veterinara ODMAH, prije nego bilo šta uradiš","Ponesi ambalažu, kutiju lijeka ili ostatak onoga što je pojeo","Reci koliko je pas težak i koliko je otprilike pojeo","Ako je moguće, procijeni tačno vrijeme"],
+      neradi:["NIKADA ne izazivaj povraćanje na svoju ruku — kod nagrizajućih sredstava, naftnih derivata i kod psa koji već ima simptome to pravi dodatnu štetu","Ne daji mlijeko, ulje, so ni bilo koji „kućni lijek“ — so u većoj količini je sama po sebi otrovna","Ne daji ugljen bez dogovora s veterinarom","Ne čekaj da vidiš hoće li mu pozliti"]},
+    n:{sazetak:"Pokupljena hrana s ulice najčešće završi kao proljev. Ali ako ne znaš šta je tačno bilo, zovi veterinara i opiši situaciju — bolje jedan nepotreban poziv nego jedan propušten.",
+      radi:["Zovi veterinara i opiši šta je pojeo, koliko i kada","Prati ga narednih 24–48 sati","Voda uvijek dostupna, hrana u malim porcijama","Provjeri stolicu — traži ostatke predmeta"],
+      neradi:["Ne izazivaj povraćanje","Ne daji kućne lijekove",...OPSTE_NE],
+      eskalira:["Počne povraćati ili se napinjati","Postane apatičan ili odbije hranu","Stomak postane bolan ili nadut","Pojave se drhtavica ili nesigurnost u hodu"]}
+  }
+},
+{
+  id:"napad", ime:"Grč ili napad", opis:"trzanje, gubitak svijesti", minNivo:"n",
+  pitanja:[
+    {t:"Koliko je trajao?", o:[
+      {t:"Manje od dvije minute", n:"n"},
+      {t:"Duže od pet minuta", n:"c"},
+      {t:"Još traje", n:"c"},
+      {t:"Ponavlja se, a između se ne osvijesti", n:"c"}]},
+    {t:"Da li mu se to dešava prvi put?", o:[
+      {t:"Da, prvi put", n:"n"},
+      {t:"Ne, ima dijagnozu i prima terapiju", n:"n"},
+      {t:"Ne, ali ovaj je bio jači ili drugačiji", n:"c"}]},
+    {t:"Kako je sada?", o:[
+      {t:"Ustao je, zbunjen je, ali hoda", n:"n"},
+      {t:"Ne dolazi sebi", n:"c"},
+      {t:"Vruć je i teško diše nakon napada", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Napad duži od pet minuta ili nizanje napada bez osvještavanja je stanje koje samo od sebe ne prestaje i oštećuje mozak. Tijelo se pritom pregrijava.",
+      radi:["Kreni odmah i zovi usput","Skloni predmete oko psa i stavi nešto meko pod glavu","Zamrači i utišaj prostoriju","Gledaj na sat — veterinaru je tačno trajanje ključan podatak","Ako možeš, snimi video"],
+      neradi:["Ne stavljaj ruke ni predmete u usta — pas ne može progutati jezik, ali te može teško ugristi bez svijesti","Ne drži ga i ne pokušavaj zaustaviti trzaje","Ne polivaj ga vodom","Ne daji ništa kroz usta ni nakon napada"]},
+    n:{rok:"ISTI DAN",
+      sazetak:"Napad koji je prošao sam i nakon kojeg se pas oporavlja i dalje traži pregled istog dana. Prvi napad u životu uvijek se ispituje — uzroci su različiti i neki od njih se liječe.",
+      radi:["Zovi veterinara i traži termin danas","Zapiši datum, tačno vrijeme i trajanje — vodi dnevnik ako se ponovi","Snimi video ako se desi ponovo","Ostavi ga na miru dok se potpuno ne oporavi — može biti dezorijentisan i do sat vremena"],
+      neradi:["Ne stavljaj ruke u usta","Ne daji hranu i vodu odmah nakon napada","Ne mijenjaj i ne prekidaj terapiju ako je već prima"],
+      eskalira:["Napad se ponovi u istom danu","Traje duže od 5 minuta","Ne dolazi sebi","Postane vruć ili teško diše"]}
+  }
+},
+{
+  id:"kolaps", ime:"Kolaps ili slabost", opis:"srušio se, tetura", minNivo:"n",
+  pitanja:[
+    {t:"Je li pri svijesti sada?", o:[
+      {t:"Da, potpuno se oporavio", n:"n"},
+      {t:"Da, ali je slab i tetura", n:"c"},
+      {t:"Ne reaguje", n:"c"}]},
+    {t:"Kakve su mu desni?", o:[
+      {t:"Roze, kao inače", n:"n"},
+      {t:"Blijede ili bijele", n:"c"},
+      {t:"Plavičaste", n:"c"}]},
+    {t:"Koliko je trajalo?", o:[
+      {t:"Nekoliko sekundi, pa se odmah oporavio", n:"n"},
+      {t:"Duže od minute", n:"c"},
+      {t:"Ponavlja se", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Kolaps s blijedim sluznicama najčešće znači da negdje nedostaje krvi ili da srce ne izbacuje dovoljno. To su stanja kod kojih se stanje ruši brzo, često unutar sata.",
+      radi:["Kreni odmah i zovi kliniku usput","Nosi ga — ne tjeraj ga da hoda","Drži mu glavu blago niže od tijela ako je bez svijesti, i provjeravaj diše li","Držite ga na toplom, ali ga ne pregrijavajte"],
+      neradi:["Ne daji ništa kroz usta","Ne polivaj ga vodom da bi ga „osvijestio“","Ne čekaj da vidiš hoće li se sam pridići"]},
+    n:{rok:"ISTI DAN",
+      sazetak:"I kratkotrajan kolaps od kojeg se pas u potpunosti oporavio razlog je za pregled istog dana. Srce, šećer i unutrašnje krvarenje su stvari koje se ne vide sa strane.",
+      radi:["Zovi veterinara i traži termin danas","Zapiši šta je pas radio neposredno prije — napor, uzbuđenje, kašalj, mirovanje","Drži ga mirnim do pregleda","Provjeravaj boju desni"],
+      neradi:["Ne izvodi ga na napor i trening","Ne ostavljaj ga samog danas","Ne odgađaj do sutra jer sada izgleda dobro"],
+      eskalira:["Ponovi se","Desni promijene boju","Postane slab ili teško diše"]}
+  }
+},
+{
+  id:"temperatura", ime:"Temperatura", opis:"izmjerena ili sumnja",
+  pitanja:[
+    {t:"Koliko si izmjerio rektalno?", o:[
+      {t:"37,5 – 39,0 °C", n:"z"},
+      {t:"39,1 – 39,5 °C", n:"n"},
+      {t:"39,6 – 40,5 °C", n:"n"},
+      {t:"Preko 40,5 °C", n:"c"},
+      {t:"Ispod 37,5 °C", n:"c"},
+      {t:"Nisam mogao izmjeriti", n:"n"}]},
+    {t:"Je li bio na vrućini, u autu ili trčao po suncu?", o:[
+      {t:"Ne", n:"z"},
+      {t:"Da", n:"c"}]},
+    {t:"Kako se ponaša?", o:[
+      {t:"Normalno, jede i pije", n:"z"},
+      {t:"Mirniji je, slabije jede", n:"n"},
+      {t:"Apatičan je, drhti ili teško diše", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Temperatura preko 40,5 °C, pothlađenost ispod 37,5 °C i svaki sumnjiv slučaj nakon boravka na vrućini idu odmah. Toplotni udar oštećuje organe i kad se temperatura vrati na normalu.",
+      radi:["Kreni odmah i zovi usput","Kod pregrijavanja: kvasi ga vodom SOBNE temperature, posebno trbuh, pazuhe i prepone, i uključi ventilaciju u autu","Kod pothlađenosti: umotaj ga u suhu deku","Nudi vodu ako je pri svijesti i može da pije sam"],
+      neradi:["Ne koristi led ni ledenu vodu — stežu krvne sudove i usporavaju hlađenje","Ne umotavaj mokrog psa u peškir","Ne daji lijekove za snižavanje temperature namijenjene ljudima",...OPSTE_NE]},
+    n:{sazetak:"Povišena temperatura znači da tijelo na nešto reaguje. Sama po sebi nije dijagnoza — zovi veterinara danas da se nađe uzrok.",
+      radi:["Zovi veterinara danas","Mjeri temperaturu dvaput dnevno i zapisuj","Voda uvijek dostupna","Drži ga na hladnijem, mirnom mjestu"],
+      neradi:["Ne daji lijekove za snižavanje temperature za ljude","Ne kupaj ga u hladnoj vodi","Ne opterećuj ga šetnjama",...OPSTE_NE],
+      eskalira:["Temperatura pređe 40,0 °C","Padne ispod 37,5 °C","Prestane da jede i pije","Postane apatičan ili počne drhtati"]},
+    z:{sazetak:"Normalna temperatura kod psa je 37,5–39,0 °C, kod šteneta može biti do 39,2 °C. Mjeri se rektalno — dodirivanje njuške ne govori ništa.",
+      radi:["Digitalni termometar, malo vazelina, uvedi 1–2 cm i sačekaj signal","Mjeri kad je pas miran, ne odmah nakon trčanja","Zapisuj vrijednosti ako pratiš nešto","Prati opšte stanje — apetit, energiju, disanje"],
+      neradi:["Ne procjenjuj temperaturu po nosu ili ušima","Ne koristi živin termometar"],
+      eskalira:["Temperatura pređe 39,5 °C","Padne ispod 37,5 °C","Prestane da jede ili postane apatičan"]}
+  }
+},
+{
+  id:"drhtanje", ime:"Drhtanje", opis:"trese se, grbi leđa",
+  pitanja:[
+    {t:"Ima li očigledan razlog?", o:[
+      {t:"Hladno mu je ili je mokar", n:"z"},
+      {t:"Uplašen je ili uzbuđen — vatromet, oluja, gosti", n:"z"},
+      {t:"Nema razloga, iznenada je počelo", n:"n"}]},
+    {t:"Kako se inače ponaša?", o:[
+      {t:"Normalno, jede", n:"z"},
+      {t:"Mirniji je, ne želi da se kreće", n:"n"},
+      {t:"Grbi leđa, cvili pri dodiru, ne da se dirati", n:"c"}]},
+    {t:"Ima li još nešto?", o:[
+      {t:"Ne", n:"z"},
+      {t:"Nesiguran je na nogama, zjenice su proširene", n:"c"},
+      {t:"Mogao je nešto pojesti", n:"c"},
+      {t:"Povraća, ili mu je stomak nadut", n:"c"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Drhtanje bez razloga uz bol, nesigurnost u hodu ili sumnju da je nešto pojeo tretira se kao trovanje ili jak bol dok se ne dokaže suprotno.",
+      radi:["Kreni odmah i zovi usput","Ponesi sve što je mogao pojesti, ili ambalažu","Drži ga u mirnoj, zamračenoj sredini do polaska"],
+      neradi:["Ne izazivaj povraćanje","Ne daji lijekove protiv bolova","Ne pokušavaj ga smiriti hranom",...OPSTE_NE]},
+    n:{sazetak:"Drhtanje kod psa koji nema razloga da drhti najčešće je bol. Pas ne cvili kad ga boli — najčešće se samo povuče i trese.",
+      radi:["Zovi veterinara danas","Izmjeri temperaturu ako imaš termometar","Provjeri pažljivo leđa, vrat i trbuh — traži mjesto koje ga boli","Zabilježi kada je počelo"],
+      neradi:["Ne masiraj i ne istežeš ga ako reaguje na dodir","Ne daji lijekove protiv bolova",...OPSTE_NE],
+      eskalira:["Počne cviljeti ili se grbiti","Prestane da jede","Postane nesiguran na nogama","Stomak postane nadut"]},
+    z:{sazetak:"Drhtanje od hladnoće, straha ili uzbuđenja je normalno. Osuši ga, ugrij i skloni od izvora straha.",
+      radi:["Osuši ga i ugrij ako je bio na kiši ili u vodi","Skloni ga na mirno, poznato mjesto","Ostani pribran — pas čita tvoje stanje","Provjeri da drhtanje prestaje kad razlog nestane"],
+      neradi:["Ne tješi ga pretjerano — kod straha to zna pojačati reakciju","Ne daji sredstva za smirenje namijenjena ljudima"],
+      eskalira:["Drhtanje se nastavi i kad mu je toplo i mirno","Pojavi se bol, povraćanje ili nesigurnost u hodu"]}
+  }
+},
+{
+  id:"alergija", ime:"Otok njuške", opis:"kvrge, alergijska reakcija", minNivo:"n",
+  pitanja:[
+    {t:"Šta tačno vidiš?", o:[
+      {t:"Otečene usne ili kapci", n:"n"},
+      {t:"Cijela njuška otečena, kvrge po tijelu", n:"n"},
+      {t:"Otok i otežano disanje", n:"c"},
+      {t:"Otok uz povraćanje, proljev ili slabost", n:"c"}]},
+    {t:"Koliko brzo se razvija?", o:[
+      {t:"Sporo, kroz nekoliko sati", n:"n"},
+      {t:"Vidno se pogoršava iz minute u minutu", n:"c"}]},
+    {t:"Znaš li povod?", o:[
+      {t:"Ubod insekta", n:"n"},
+      {t:"Danas je vakcinisan", n:"n"},
+      {t:"Nova hrana ili lijek", n:"n"},
+      {t:"Ne znam", n:"n"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Otok koji brzo raste ili ide uz otežano disanje i slabost je anafilaksija. Razvija se za minute i može zatvoriti disajni put.",
+      radi:["Kreni odmah i zovi kliniku usput da te dočekaju","Skini ogrlicu s vrata","Drži ga mirnim i u položaju koji sam bira","Ponesi kutiju lijeka ili podatak o vakcini koju je danas primio"],
+      neradi:["Ne daji antihistaminike za ljude na svoju ruku","Ne stavljaj led direktno na otok njuške","Ne čekaj da vidiš hoće li otok stati"]},
+    n:{rok:"ZOVI ODMAH",
+      sazetak:"Alergijska reakcija može ostati na koži, ali može i napredovati. Zovi veterinara sada, opiši šta vidiš i ne ostavljaj psa samog narednih nekoliko sati.",
+      radi:["Zovi veterinara odmah i opiši otok","Slikaj otok — poređenje za 20 minuta pokazuje da li raste","Ostani uz njega","Ako znaš povod, ukloni ga (izvadi žalac, skloni novu hranu)"],
+      neradi:["Ne daji antihistaminike za ljude bez dogovora s veterinarom — doza i preparat nisu isti kao kod ljudi","Ne kupaj ga i ne trljaj otok","Ne ostavljaj ga samog"],
+      eskalira:["Otok se širi prema vratu","Počne teže disati ili proizvoditi zvuk pri udisaju","Počne povraćati ili oslabi","Desni promijene boju"]}
+  }
+},
+{
+  id:"koza", ime:"Svrbež ili koža", opis:"češanje, crvenilo, ranice",
+  pitanja:[
+    {t:"Koliko dugo traje?", o:[
+      {t:"Nekoliko dana", n:"z"},
+      {t:"Sedmicama ili duže", n:"n"}]},
+    {t:"Kako izgleda koža?", o:[
+      {t:"Normalna, samo se češe", n:"z"},
+      {t:"Crvena, bez dlake, sitne ranice", n:"n"},
+      {t:"Mokre, gnojne ranice, jak miris", n:"n"},
+      {t:"Naglo je otekla, pojavile se kvrge", n:"c"}]},
+    {t:"Grize li se do krvi ili ne spava od svrbeža?", o:[
+      {t:"Ne", n:"z"},
+      {t:"Da", n:"n"}]}
+  ],
+  ishodi:{
+    c:{sazetak:"Naglo otekla koža s kvrgama je alergijska reakcija, a ne kožni problem. Vrati se u vodič i odaberi „Otok njuške“ — reakcija može napredovati brzo.",
+      radi:["Zovi veterinara odmah","Prati da li otok raste ili se širi prema vratu","Slikaj i uporedi za 20 minuta"],
+      neradi:["Ne daji antihistaminike za ljude bez dogovora","Ne kupaj ga da bi „isprao alergen“"]},
+    n:{rok:"OVE SEDMICE",
+      sazetak:"Kožni problem koji traje ili rani psa nije hitan, ali se sam neće riješiti. Iza svrbeža stoje paraziti, alergija ili infekcija — a to su tri različita liječenja.",
+      radi:["Zakaži pregled ove sedmice","Provjeri kada je zadnji put dobio zaštitu od buha i krpelja","Slikaj promjene — do termina znaju izblijedjeti","Spriječi grizenje ovratnikom ako se rani"],
+      neradi:["Ne kupaj ga ljudskim šamponima","Ne mažeš kortizonske kreme za ljude","Ne mijenjaj hranu neposredno prije pregleda — poremetićeš procjenu",...OPSTE_NE],
+      eskalira:["Ranice se pojave preko noći i šire se","Koža počne curiti ili jako mirisati","Pojavi se temperatura ili gubitak apetita"]},
+    z:{sazetak:"Povremeno češanje je normalno. Ako traje nekoliko dana i koža izgleda uredno, prati — ali provjeri zaštitu od parazita.",
+      radi:["Provjeri da li je zaštita od buha i krpelja aktuelna","Razmakni dlaku i pogledaj kožu, posebno pri korijenu repa","Prati da li se pojavljuje crvenilo ili gubitak dlake","Zakaži pregled ako traje duže od 7–10 dana"],
+      neradi:["Ne kupaj ga često — suha koža pogoršava svrbež","Ne koristi ljudske šampone"],
+      eskalira:["Pojave se ranice ili gubitak dlake","Počne se gristi do krvi","Ne spava od svrbeža"]}
+  }
+}
+];
+
+const RECI_KAD_ZOVES = [
+  "Rasa i približna težina",
+  "Starost psa",
+  "Šta si tačno vidio i kada je počelo",
+  "Izmjerena temperatura, ako je imaš",
+  "Boja desni i da li se boja vraća za manje od 2 sekunde nakon pritiska prstom",
+  "Da li jede, pije, mokri i kakva je stolica",
+  "Koje lijekove prima i koje bolesti ima",
+  "Šta je mogao pojesti u zadnja 24 sata",
+  "Kratak video: disanje u mirovanju, hod, kašalj ili napad — veterinaru vrijedi više od najboljeg opisa"
+];
+
+/* ============================================================
+   STANJE I LOGIKA
+   ============================================================ */
+const RANG = {z:0, n:1, c:2};
+const PRESUDA = {
+  c:{rijec:"Odmah kod veterinara", oznaka:"Crveni nivo", rok:"KRENI SADA"},
+  n:{rijec:"Zovi veterinara danas", oznaka:"Narandžasti nivo", rok:"ISTI DAN"},
+  z:{rijec:"Prati kod kuće", oznaka:"Zeleni nivo", rok:"PRATI 24 h"}
+};
+
+let stanje = {korak:0, zastave:[], uzrast:null, simptom:null, odgovori:[]};
+const K = () => document.getElementById("kartica");
+
+document.getElementById("godina").textContent = new Date().getFullYear();
+document.getElementById("linkKursa").setAttribute("href", LINK_KURSA);
+
+document.getElementById("start").addEventListener("click", () => {
+  document.getElementById("uvod").classList.add("sakriveno");
+  document.getElementById("alat").classList.remove("sakriveno");
+  prikaziZastave();
+});
+
+function zaglavlje(oznaka, postotak){
+  return `<div class="korak-linija"><span>${oznaka}</span>
+    <span class="traka"><i style="width:${postotak}%"></i></span></div>`;
+}
+function naVrh(){ window.scrollTo({top:0, behavior:"smooth"}); }
+
+/* --- korak 1: crvene zastave --- */
+function prikaziZastave(){
+  K().innerHTML = zaglavlje("Korak 1 od 4 · prvo najhitnije", 25) +
+    `<h2 class="pitanje">Da li vidiš išta od ovoga?</h2>
+     <p class="podpitanje">Označi sve što prepoznaješ. Ako ništa od ovoga nije slučaj, idemo dalje.</p>
+     <div class="opcije" id="zastaveLista"></div>
+     <div class="red-dugmad">
+       <button class="dugme" id="dalje1">Ništa od navedenog</button>
+     </div>`;
+  const lista = document.getElementById("zastaveLista");
+  ZASTAVE.forEach((z,i) => {
+    const b = document.createElement("button");
+    b.className = "zastava";
+    b.innerHTML = `<span class="kvadrat" aria-hidden="true"></span><span>${z}</span>`;
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", () => {
+      const ima = stanje.zastave.includes(i);
+      if(ima){ stanje.zastave = stanje.zastave.filter(x => x !== i); }
+      else { stanje.zastave.push(i); }
+      b.classList.toggle("cekirana", !ima);
+      b.setAttribute("aria-pressed", String(!ima));
+      document.getElementById("dalje1").textContent =
+        stanje.zastave.length ? "Vidi šta sada" : "Ništa od navedenog";
+    });
+    lista.appendChild(b);
+  });
+  document.getElementById("dalje1").addEventListener("click", () => {
+    if(stanje.zastave.length){ prikaziZastavaNalaz(); }
+    else { prikaziUzrast(); }
+  });
+  naVrh();
+}
+
+function prikaziZastavaNalaz(){
+  const stavke = stanje.zastave.map(i => ZASTAVE[i]);
+  const n = ZASTAVA_NALAZ;
+  K().outerHTML = `
+    <div class="nalaz" id="kartica">
+      <div class="nalaz-vrh c">
+        <div class="nalaz-oznaka">Crveni nivo</div>
+        <div class="nalaz-presuda">Odmah kod veterinara</div>
+        <div class="nalaz-rok"><span>${n.rok}</span><span>Zovi usput</span></div>
+      </div>
+      <div class="nalaz-telo">
+        <p class="nalaz-sazetak">${n.sazetak}</p>
+        <div class="blok eskalira"><h3>Označio si</h3><ul>${stavke.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+        <div class="blok radi"><h3>Šta radiš sada</h3><ul>${n.radi.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+        <div class="blok neradi"><h3>Šta ne radiš</h3><ul>${n.neradi.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+        ${blokReci()}
+        ${dugmadKraj()}
+      </div>
+      <div class="rub"></div>
+    </div>`;
+  vezeKraja();
+  otkrijDno();
+  naVrh();
+}
+
+/* --- korak 2: uzrast --- */
+function prikaziUzrast(){
+  K().innerHTML = zaglavlje("Korak 2 od 4 · o psu", 50) +
+    `<h2 class="pitanje">Koliko je pas star?</h2>
+     <p class="podpitanje">Ista pojava se kod šteneta i kod starog psa ne procjenjuje isto.</p>
+     <div class="opcije">
+       <button class="opcija" data-u="stene">Štene, mlađe od 6 mjeseci</button>
+       <button class="opcija" data-u="odrastao">Odrastao pas</button>
+       <button class="opcija" data-u="senior">Stariji pas, 8 godina ili više</button>
+     </div>
+     <div class="red-dugmad"><button class="dugme tiho" id="nazad2">← Nazad</button></div>`;
+  K().querySelectorAll("[data-u]").forEach(b =>
+    b.addEventListener("click", () => { stanje.uzrast = b.dataset.u; prikaziSimptome(); }));
+  document.getElementById("nazad2").addEventListener("click", () => { stanje.zastave=[]; prikaziZastave(); });
+  naVrh();
+}
+
+/* --- korak 3: simptom --- */
+function prikaziSimptome(){
+  K().innerHTML = zaglavlje("Korak 3 od 4 · glavni znak", 75) +
+    `<h2 class="pitanje">Šta te najviše brine?</h2>
+     <p class="podpitanje">Odaberi ono što je najizraženije. Ako ima više toga, kreni od najtežeg — provjeru možeš ponoviti.</p>
+     <div class="mreza" id="mrezaS"></div>
+     <div class="red-dugmad"><button class="dugme tiho" id="nazad3">← Nazad</button></div>`;
+  const m = document.getElementById("mrezaS");
+  SIMPTOMI.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "simptom";
+    b.innerHTML = `<b>${s.ime}</b><i>${s.opis}</i>`;
+    b.addEventListener("click", () => { stanje.simptom = s; stanje.odgovori = []; prikaziPitanje(0); });
+    m.appendChild(b);
+  });
+  document.getElementById("nazad3").addEventListener("click", prikaziUzrast);
+  naVrh();
+}
+
+/* --- korak 4: pitanja --- */
+function prikaziPitanje(idx){
+  const s = stanje.simptom;
+  const p = s.pitanja[idx];
+  const pct = 75 + Math.round((idx / s.pitanja.length) * 25);
+  K().innerHTML = zaglavlje(`Korak 4 od 4 · ${s.ime.toLowerCase()} · pitanje ${idx+1}/${s.pitanja.length}`, pct) +
+    `<h2 class="pitanje">${p.t}</h2>
+     <p class="podpitanje">Odaberi ono što najbolje opisuje ovaj trenutak.</p>
+     <div class="opcije" id="opcijeLista"></div>
+     <div class="red-dugmad"><button class="dugme tiho" id="nazadP">← Nazad</button></div>`;
+  const lista = document.getElementById("opcijeLista");
+  p.o.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "opcija";
+    b.textContent = o.t;
+    b.addEventListener("click", () => {
+      stanje.odgovori[idx] = o.n;
+      if(idx + 1 < s.pitanja.length){ prikaziPitanje(idx + 1); }
+      else { prikaziNalaz(); }
+    });
+    lista.appendChild(b);
+  });
+  document.getElementById("nazadP").addEventListener("click", () => {
+    if(idx === 0){ prikaziSimptome(); } else { prikaziPitanje(idx - 1); }
+  });
+  naVrh();
+}
+
+/* --- nalaz --- */
+function izracunajNivo(){
+  const s = stanje.simptom;
+  let nivo = stanje.odgovori.reduce((max, n) => RANG[n] > RANG[max] ? n : max, "z");
+  // uzrast kao modifikator: štene i senior nemaju rezervu
+  if(nivo === "z" && s.stene && (stanje.uzrast === "stene" || stanje.uzrast === "senior")) nivo = "n";
+  // neki simptomi nikad ne idu ispod određenog nivoa
+  if(s.minNivo && RANG[nivo] < RANG[s.minNivo]) nivo = s.minNivo;
+  // ako simptom nema definisan taj ishod, podigni na prvi viši koji postoji
+  for(const sljedeci of ["z","n","c"]){
+    if(RANG[sljedeci] >= RANG[nivo] && s.ishodi[sljedeci]) return sljedeci;
+  }
+  return "c";
+}
+
+function blokReci(){
+  return `<div class="blok reci"><h3>Pripremi ovo prije nego što zoveš</h3>
+    <ul>${RECI_KAD_ZOVES.map(s=>`<li>${s}</li>`).join("")}</ul></div>`;
+}
+function dugmadKraj(){
+  return `<div class="red-dugmad">
+      <button class="dugme sporedno" id="opet">Provjeri drugi znak</button>
+      <button class="dugme tiho" id="stampaj">Odštampaj ovaj nalaz</button>
+    </div>`;
+}
+
+function prikaziNalaz(){
+  const s = stanje.simptom;
+  const nivo = izracunajNivo();
+  const ish = s.ishodi[nivo];
+  const p = PRESUDA[nivo];
+  const rok = ish.rok || p.rok;
+  const uzrastNota = (stanje.uzrast === "stene")
+      ? "Kod šteneta stanje se mijenja brže nego kod odraslog psa — prag za poziv veterinaru drži nisko."
+      : (stanje.uzrast === "senior")
+      ? "Kod starijeg psa rezerve su manje, a znaci blaži nego što stanje zapravo jeste."
+      : "";
+
+  const el = document.createElement("div");
+  el.className = "nalaz";
+  el.id = "kartica";
+  el.innerHTML = `
+      <div class="nalaz-vrh ${nivo}">
+        <div class="nalaz-oznaka">${p.oznaka} · ${s.ime}</div>
+        <div class="nalaz-presuda">${p.rijec}</div>
+        <div class="nalaz-rok"><span>${rok}</span><span>${nivo==="c"?"Zovi usput":"Ne odgađaj"}</span></div>
+      </div>
+      <div class="nalaz-telo">
+        <p class="nalaz-sazetak">${ish.sazetak}${uzrastNota ? " " + uzrastNota : ""}</p>
+        <div class="blok radi"><h3>Šta radiš</h3><ul>${ish.radi.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div class="blok neradi"><h3>Šta ne radiš</h3><ul>${ish.neradi.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        ${ish.eskalira ? `<div class="blok eskalira"><h3>Zovi odmah ako se pojavi</h3><ul>${ish.eskalira.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : ""}
+        ${blokReci()}
+        ${dugmadKraj()}
+      </div>
+      <div class="rub"></div>`;
+  document.getElementById("kartica").replaceWith(el);
+  vezeKraja();
+  otkrijDno();
+  naVrh();
+}
+
+function vezeKraja(){
+  document.getElementById("opet").addEventListener("click", () => {
+    const nova = document.createElement("div");
+    nova.className = "kartica";
+    nova.id = "kartica";
+    document.getElementById("kartica").replaceWith(nova);
+    stanje = {korak:0, zastave:[], uzrast:stanje.uzrast, simptom:null, odgovori:[]};
+    prikaziZastave();
+  });
+  document.getElementById("stampaj").addEventListener("click", () => window.print());
+}
+
+function otkrijDno(){
+  document.getElementById("mailSekcija").classList.remove("sakriveno");
+  document.getElementById("kursSekcija").classList.remove("sakriveno");
+}
+
+/* --- mail --- */
+document.getElementById("posalji").addEventListener("click", async () => {
+  const polje = document.getElementById("mail");
+  const poruka = document.getElementById("mailPoruka");
+  const vr = polje.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(vr)){
+    poruka.className = "mail-poruka greska";
+    poruka.textContent = "Upiši mail adresu u obliku ime@domen.com.";
+    polje.focus();
+    return;
+  }
+  poruka.className = "mail-poruka";
+  poruka.textContent = "Šaljem…";
+  if(!MAIL_ENDPOINT){
+    poruka.textContent = "Hvala. PDF stiže na " + vr + ".";
+    polje.value = "";
+    return;
+  }
+  try{
+    await fetch(MAIL_ENDPOINT, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:vr, izvor:"vodic-hitno-ili-cekati"})
+    });
+    poruka.textContent = "Hvala. PDF stiže na " + vr + ".";
+    polje.value = "";
+  }catch(e){
+    poruka.className = "mail-poruka greska";
+    poruka.textContent = "Slanje nije uspjelo. Pokušaj ponovo za koji trenutak.";
+  }
+});
+document.getElementById("mail").addEventListener("keydown", e => {
+  if(e.key === "Enter") document.getElementById("posalji").click();
+});
+</script>
+</body>
+</html>
