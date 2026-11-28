@@ -1,5 +1,5 @@
 > **TEST — NIJE ZA OBJAVU.** Nacrt za provjeru saradnje agenata (projekat 2026-11-28-test-saradnje).
-> Status: vidi `ODOBRENJE.md`. Tvrdnje T01–T12 u `01-istrazivanje.md` su `PROVJERENO 2026-11-28` prema keširanom tekstu izvora (nivo A samo sažeci); dvije stavke su i dalje klinička praksa autora.
+> Status: vidi `ODOBRENJE.md`. Tvrdnje T01–T12 u `01-istrazivanje.md` su `PROVJERENO 2026-11-28` prema keširanom tekstu izvora (nivo A samo sažeci); tri stavke su i dalje klinička praksa autora.
 
 ---
 
@@ -11,7 +11,7 @@
 
 Ksilitol je zaslađivač u proizvodima „bez šećera": žvakaćim gumama, bombonama, nekim puterima od kikirikija, kolačima, pasti za zube i nekim tečnim lijekovima [T03]. Provjeri sastav na deklaraciji [T03].
 
-Kod psa može naglo oboriti šećer u krvi (hipoglikemija) [T01]. Znakovi mogu početi za 30 minuta [T01]. Kod nekih žvakaćih guma mogu kasniti i do 12–18 sati [T01]. Kod nekih pasa može teško oštetiti jetru, a znakovi ponekad kasne 1–2 dana ili duže [T02].
+Kod psa može naglo oboriti šećer u krvi (hipoglikemija) [T01]. Znakovi mogu početi već u prvih pola sata [T01]. Kod nekih žvakaćih guma mogu kasniti i do 12–18 sati [T01]. Kod nekih pasa može teško oštetiti jetru, a znakovi ponekad kasne 1–2 dana ili duže [T02].
 
 ### Grožđe i grožđice
 
@@ -39,7 +39,7 @@ Sadrži teobromin i kofein [T04]. Može izazvati povraćanje, proljev, nemir, dr
 ## Šta ne radiš
 
 - **Ne izazivaj povraćanje na svoju ruku** [T08]. To radi veterinar kad procijeni da treba [T08].
-- Kod pasa kratke njuške i nakon uljanih tvari pas može udahnuti povraćeni sadržaj [T08].
+- Ako pas povraća nakon nečeg uljanog, ili ako je pas kratke njuške, veći je rizik da povraćeni sadržaj udahne u pluća [T08].
 - **Ne daj so** [T08]. Može opasno povisiti so u krvi i ugroziti život [T08].
 - **Ne daj mlijeko, ulje ni maslac:** ne neutrališu otrov, a mogu pogoršati stanje [T09].
 - **Ne daj nikakav kućni tretman** prije razgovora s veterinarom [T09].
@@ -65,13 +65,14 @@ Sadrži teobromin i kofein [T04]. Može izazvati povraćanje, proljev, nemir, dr
 3. **„Šta si primijetio od tada":** klinička praksa (ASPCA u napomeni T10 pita „how they are doing", ali to nije dio tvrdnje T10). Potvrđuješ li?
 4. **Ksilitol — rani znakovi:** naveo sam povraćanje, slabost, teturanje, malaksalost (T11). Napadi i koma iz T11 pokriveni su stavkom „bez svijesti … ili ima napad" (T12). Drhtanje i kolaps izbačeni iz ksilitolske stavke. Je li tako dobro?
 5. **Ksilitol — jetra:** napisao sam „kod nekih pasa", bez „kod veće količine", jer Merck (> 500 mg/kg) i Lovell 2025 (doza nije povezana s hepatopatijom) se razlikuju. Slažeš li se?
-6. **Ksilitol — početak:** „za 30 minuta" (Merck) ili brže (PPH: 10–15 minuta)?
+6. **Ksilitol — početak:** tekst sada kaže „već u prvih pola sata" (Merck: within 30 minutes; prijedlog recenzije, runda 3). PPH kaže „even within 10-15 minutes" — ostaviti bez broja ili napisati „vrlo brzo"?
 7. **Grožđe:** „Nije jasno utvrđeno koja je količina otrovna, a učinak je nepredvidiv" (T06, Downs 2024). Ranija rečenica „nema količine za koju se pouzdano zna da je sigurna" je izbačena. Treba li jača poruka?
 8. **Grožđe — malo/nimalo mokraće:** „Javi odmah" ili „kreni odmah"? Ostavio sam „Javi odmah".
 9. **Čokolada:** dodao sam da kakao prah i tamna čokolada imaju mnogo više teobromina i kofeina od mliječne (T04, bez brojeva). Trajanje „do 72 sata u teškim slučajevima" (T05) nije vraćeno zbog obima — vratiti?
 10. **E967:** nije pomenut (`NEPROVJERENO — iz opšteg znanja`).
 11. **Prsti u grlo** (T08: ne izazivaju povraćanje, mogu povrijediti psa ili izazvati ujed) — nisam dodao zbog obima. Dodati?
 12. **Rani dolazak:** smijemo li dodati da je rani dolazak bolji (Merck: povraćanje kod veterinara „within 2 hours" kod čokolade), bez broja?
+13. **Prijedlog: „Ne ostavljaj psa samog dok ne razgovaraš s veterinarom."** Recenzija (runda 3, nedostajuće upozorenje 1) navodi PPH (pph-top10.txt r. 13: „Don't leave your pet alone after a potential intoxication"). Tvrdnje o tome nema u `01-istrazivanje.md` (T01–T12), pa nisam dodao u tekst. Ako se slažeš, istraživač treba dodati tvrdnju (npr. proširiti T10), pa je onda dodajem.
 
 ---
 
@@ -81,7 +82,7 @@ Runda 3, prema `03-recenzija.md` (runda 2) i ažuriranom `01-istrazivanje.md` (T
 
 Obim (brojano ručno, nije provjereno alatom): oko 314 riječi teksta za vlasnike bez naslova, oznaka, zaglavlja i disclaimera; oko 321 s disclaimerom; oko 349 s naslovima. Malo iznad ~300 zbog sigurnosnih stavki (T11, T12, udisanje).
 
-- **Zaglavlje:** „Svi izvori … `NEPROVJERENO`" → „Tvrdnje T01–T12 … `PROVJERENO 2026-11-28` prema keširanom tekstu izvora (nivo A samo sažeci); dvije stavke su i dalje klinička praksa autora."
+- **Zaglavlje:** „Svi izvori … `NEPROVJERENO`" → „Tvrdnje T01–T12 … `PROVJERENO 2026-11-28` prema keširanom tekstu izvora (nivo A samo sažeci); tri stavke su i dalje klinička praksa autora." (broj ispravljen u rundi 4 — vidi dolje)
 - **Uvod:** izbačena rečenica „Ovaj kratki vodič pomaže ti u prvim minutama." (obim).
 - **T03:** izbačeno „mentama" i „za ljude"; dodano „pasti za zube"; dodano „Provjeri sastav na deklaraciji [T03]." (prijedlog recenzije, red 1).
 - **T01 (red 3):** „Znakovi mogu početi već za 30 minuta, a kod žvakaćih guma i tek nakon 12–18 sati" → „Znakovi mogu početi za 30 minuta [T01]. Kod nekih žvakaćih guma mogu kasniti i do 12–18 sati [T01]."
@@ -102,3 +103,13 @@ Obim (brojano ručno, nije provjereno alatom): oko 314 riječi teksta za vlasnik
 - **Disclaimer:** izbačena druga rečenica „Služi da brže i mirnije reaguješ." (obim); „Ovaj vodič ne zamjenjuje pregled kod veterinara." zadržano.
 - **Pitanja za veterinara:** prepisana (12 pitanja), uklonjena riješena (T10 „kada", T09 jedna organizacija, „tek nakon 12–18 sati").
 - **Nije urađeno:** „prsti u grlo" (T08) i „do 72 sata" (T05) nisu dodani zbog obima — pitanja 9 i 11.
+
+### Runda 4, prema `03-recenzija.md` (runda 3)
+
+Primijenjeni su samo nalazi recenzije runde 3; ostale opcione napomene i sitnice za istraživača nisu dirane.
+
+- **T01, red 4 (`potvrdjeno-uz-izmjenu`):** „Znakovi mogu početi za 30 minuta [T01]." → „Znakovi mogu početi već u prvih pola sata [T01]." (prijedlog recenzenta, bez broja 10–15 minuta). Pitanje 6 usklađeno.
+- **T08, red 29 (`potvrdjeno-uz-izmjenu`):** „Kod pasa kratke njuške i nakon uljanih tvari pas može udahnuti povraćeni sadržaj [T08]." → „Ako pas povraća nakon nečeg uljanog, ili ako je pas kratke njuške, veći je rizik da povraćeni sadržaj udahne u pluća [T08]." (prijedlog recenzenta).
+- **Zaglavlje i zapis runde 3 u ovom odjeljku:** „dvije stavke" kliničke prakse → „tri stavke" (l. 29, 37, 53 teksta). U odjeljku „Pitanja za veterinara" broj nije bio naveden; tamo su i dalje tri pitanja o kliničkoj praksi (1, 2, 3).
+- **„Ne ostavljaj psa samog" (nedostajuće upozorenje 1):** recenzija ga veže za PPH (pph-top10.txt r. 13), ali u `01-istrazivanje.md` nema odgovarajuće tvrdnje (T01–T12; Grep „alone/samog/prati": nema). Zato **nije dodano u tekst**; upisano kao prijedlog u „Pitanja za veterinara", pitanje 13.
+- Obim teksta: promjena je oko +5 riječi; nije ponovo brojano alatom.

@@ -13,3 +13,5 @@
 | 09:22 | orkestrator | — | izvori-cache/2026-11-28-test-saradnje/ (16 tekstova, van gita) | gotovo | WebFetch ide mimo proksija (ENOTFOUND); izvori preuzeti alati/preuzmi_izvor.py kroz dozvoljeni proksi |
 | 09:22 | istrazivac (runda 3) | 03-recenzija (r2), izvori-cache | 01-istrazivanje.md | gotovo | T01–T12 PROVJERENO s doslovnim citatima; T02/T06/T08/T09 ispravljene (djelimična potvrda); T11, T12 nove; 6 PubMed sažetaka (nivo A); 3 izvora neprovjerena (nisu u cache-u) |
 | 09:25 | pisac (runda 3) | 01 (r3), 03 (r2), 02 | 02-nacrt.md | gotovo | uskladio s T01–T12; [NEDOSTAJE] uklonjen; 3 stavke klinička praksa; ~314 riječi; odjeljak izmjena prepisan prema stvarnom tekstu |
+| 09:29 | medicinski-recenzent (runda 3) | 01 (r3), 02 (r3), izvori-cache | 03-recenzija.md (runda 3) | vratiti-piscu (sitno) | 40/40; potvrdjeno 33, uz-izmjenu 2, klinicka-praksa 3; netacno/opasno/nedovoljno 0; citati provjereni Grep-om u izvorima; ispravio vlastite propuste iz runde 2 |
+| 09:30 | pisac (runda 3b) | 03-recenzija (r3) | 02-nacrt.md | gotovo | 3 sitne izmjene primijenjene; 'Ne ostavljaj psa samog' NIJE dodat (nema tvrdnje) → pitanje 13 za veterinara |
