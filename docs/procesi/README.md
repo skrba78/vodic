@@ -2,6 +2,7 @@
 
 | # | Proces | Komanda | Medicinsko odobrenje |
 |---|---|---|---|
+| 00 | [**Kompletan proizvod iz jedne teme**](00-kompletan-proizvod.md) | `/novi-proizvod` | obavezno (jedna kapija za sve materijale) |
 | 01 | [Profesionalni veterinarski e-book](01-ebook.md) | `/ebook` | obavezno |
 | 02 | [Landing stranica](02-landing-stranica.md) | `/landing-stranica` | obavezno ako ima zdravstvenih tvrdnji |
 | 03 | [Besplatni PDF vodič](03-pdf-vodic.md) | `/pdf-vodic` | obavezno |
