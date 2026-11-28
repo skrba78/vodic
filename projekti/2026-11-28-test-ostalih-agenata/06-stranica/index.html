@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- NACRT: stranica ne smije biti indeksirana dok veterinar ne odobri sadržaj (vidi README.md). -->
+<meta name="robots" content="noindex, nofollow">
+<title>NACRT — Besplatni PDF: Pas je pojeo ksilitol, grožđe ili čokoladu — šta sada?</title>
+<meta name="description" content="Besplatni PDF vodič za vlasnike pasa: šta uraditi kad pas pojede ksilitol, grožđe ili čokoladu. Prijavi se mailom i dobij PDF.">
+<!-- PODESITI: stvarna domena i putanja prije objave (README.md, tačka 1). -->
+<link rel="canonical" href="https://example.com/pdf/ksilitol-grozde-cokolada/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230E1F29'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23B92B22'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bs_BA">
+<meta property="og:site_name" content="Digitalni veterinar">
+<meta property="og:title" content="Pas je pojeo ksilitol, grožđe ili čokoladu — šta sada? (besplatni PDF)">
+<meta property="og:description" content="Besplatni PDF vodič za vlasnike pasa. Prijavi se mailom i dobij PDF.">
+<meta property="og:url" content="https://example.com/pdf/ksilitol-grozde-cokolada/">
+<!-- PODESITI: og:image (1200×630) kad dizajner preda sliku; trenutno nema slike. -->
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1F29">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://example.com/pdf/ksilitol-grozde-cokolada/#stranica",
+      "url": "https://example.com/pdf/ksilitol-grozde-cokolada/",
+      "name": "Pas je pojeo ksilitol, grožđe ili čokoladu — šta sada? (besplatni PDF)",
+      "inLanguage": "bs",
+      "isPartOf": { "@type": "WebSite", "name": "Digitalni veterinar" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Koliko košta PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ništa. PDF je besplatan." }
+        },
+        {
+          "@type": "Question",
+          "name": "Šta radite s mojim mailom?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Koristimo ga samo da ti pošaljemo PDF i poruke na koje si pristao. Odjava je moguća u svakoj poruci. Detalji su u politici privatnosti." }
+        },
+        {
+          "@type": "Question",
+          "name": "Da li PDF zamjenjuje veterinara?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ovaj vodič ne zamjenjuje pregled kod veterinara. Služi da brže i mirnije reaguješ." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --noc:#0E1F29; --noc-2:#152C38; --papir:#F4F2EE; --tinta:#16232B;
+  --siva:#56646B;          /* potamnjeno prema docs/dizajn-sistem.md (AA na papiru) */
+  --kost:#C3D2D8; --crveno:#B92B22; --crveno-tamno:#8F1F18; --crveno-tanko:#F6E4E2;
+  --zuto-nacrt:#FFE08A;
+  /* Fontovi iz dizajn sistema (Archivo, IBM Plex) se NE učitavaju s Google Fonts
+     (eksterni servis = prenos IP adrese). Ako vlasnik želi te fontove, hostovati lokalno. */
+  --display:'Archivo','Arial Narrow',Impact,system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --r:3px; --maxw:680px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.55;color:var(--tinta);background:var(--papir);overflow-wrap:break-word}
+a{color:var(--crveno-tamno)}
+:focus-visible{outline:3px solid #1A6FD1;outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1rem}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--tinta);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+
+.nacrt{background:var(--zuto-nacrt);color:#1A1400;font-family:var(--mono);font-weight:600;font-size:.8125rem;text-align:center;padding:.4rem .75rem;border-bottom:2px solid #1A1400;letter-spacing:.02em}
+
+.hero{background:var(--noc);color:#fff;padding:1.25rem 0 1.5rem}
+.oznaka{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--kost)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,6.4vw,2.4rem);line-height:1.12;margin:.35rem 0 .6rem}
+.hero p{color:#E6EDF0;max-width:36em}
+.hitno{margin:.85rem 0 1rem;border-left:4px solid var(--crveno);background:var(--noc-2);padding:.5rem .75rem;font-size:.9875rem}
+.hitno strong{color:#fff}
+.btn{display:inline-block;font:inherit;font-weight:600;background:var(--crveno);color:#fff;text-decoration:none;border:0;border-radius:var(--r);padding:.8rem 1.25rem;min-height:48px;cursor:pointer;text-align:center}
+.btn:hover{background:var(--crveno-tamno)}
+.btn-blok{width:100%}
+.hero .btn:focus-visible{outline-color:#fff}
+
+main section{padding:1.75rem 0;border-bottom:1px solid #DDD8CF}
+h2{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.2;margin-bottom:.6rem}
+ul.lista{padding-left:1.2rem}
+ul.lista li{margin:.25rem 0}
+.prigusen{color:var(--siva);font-size:.9375rem}
+.placeholder{background:#FFF3C4;outline:1px dashed #8A6D00;padding:0 .2em}
+
+.forma{background:#fff;border:1px solid #CFC9BE;border-radius:var(--r);padding:1rem}
+label{display:block;font-weight:600;margin-bottom:.3rem}
+input[type=email]{width:100%;font:inherit;padding:.65rem .7rem;border:2px solid #56646B;border-radius:var(--r);background:#fff;color:var(--tinta);min-height:48px}
+.polje{margin-bottom:1rem}
+.saglasnost{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.saglasnost input{width:1.35rem;height:1.35rem;margin-top:.15rem;flex:0 0 auto;accent-color:var(--crveno)}
+.status{margin-top:1rem;padding:.7rem .85rem;border-radius:var(--r);border-left:4px solid}
+.status[hidden]{display:none}
+.status-info{background:#FFF3C4;border-color:#8A6D00;color:#2B2200}
+.status-greska{background:var(--crveno-tanko);border-color:var(--crveno);color:#4A0F0B}
+.status-ok{background:#E2EEE7;border-color:#2C6E52;color:#0F2E21}
+.neaktivno{margin-bottom:1rem}
+
+dt{font-weight:600;margin-top:.75rem}
+dd{margin-left:0}
+footer{padding:1.5rem 0 2.5rem;font-size:.9375rem;color:var(--siva)}
+footer p{margin:.4rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#prijava">Preskoči na prijavu</a>
+
+<div class="nacrt" role="note">NACRT — NIJE ZA OBJAVU · sadržaj čeka veterinarsko odobrenje</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="oznaka">Besplatni PDF vodič</p>
+    <h1>Pas je pojeo ksilitol, grožđe ili čokoladu — šta sada?</h1>
+    <p>Kratak PDF za telefon. Prijavi se mailom i pošaljemo ti ga.</p>
+    <!-- Doslovno iz 04-tekst-lektorisan.md (rečenica 1 od 3; NIJE odobreno). -->
+    <p class="hitno"><strong>Ako se to desilo upravo sada:</strong> Zovi veterinara odmah, i kad pas izgleda dobro.</p>
+    <a class="btn" href="#prijava">Pošalji mi besplatni PDF</a>
+  </div>
+</header>
+
+<main id="sadrzaj">
+  <section aria-labelledby="h-dobijas">
+    <div class="wrap">
+      <h2 id="h-dobijas">Šta je u PDF-u</h2>
+      <ul class="lista">
+        <li>Ksilitol, grožđe i grožđice, čokolada: zašto su opasni</li>
+        <li>Šta radiš odmah</li>
+        <li>Kada je hitno</li>
+        <li>Šta ne radiš</li>
+        <li>Šta reći veterinaru kad zoveš</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-koga">
+    <div class="wrap">
+      <h2 id="h-koga">Za koga je</h2>
+      <p>Za vlasnike pasa bez medicinskog znanja, koji žele biti spremni prije nego što se nešto desi.</p>
+      <!-- Doslovno iz 04-tekst-lektorisan.md (rečenice 2 i 3 od 3; NIJE odobreno). -->
+      <p><strong>Ovaj vodič ne zamjenjuje pregled kod veterinara. Služi da brže i mirnije reaguješ.</strong></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-autor">
+    <div class="wrap">
+      <h2 id="h-autor">Ko stoji iza</h2>
+      <p><span class="placeholder">[PODESITI: ime i titula autora — odluka vlasnika]</span></p>
+    </div>
+  </section>
+
+  <section id="prijava" aria-labelledby="h-prijava" tabindex="-1">
+    <div class="wrap">
+      <h2 id="h-prijava">Prijava za besplatni PDF</h2>
+
+      <!-- Prikazuje se dok MAIL_ENDPOINT nije podešen (vidi skriptu i README.md). -->
+      <div id="obavijest-neaktivno" class="status status-info neaktivno" hidden>
+        <strong>Prijava još nije aktivna.</strong> Ovo je nacrt stranice. Podaci se nigdje ne šalju i PDF još ne možeš dobiti.
+      </div>
+      <noscript>
+        <div class="status status-info neaktivno"><strong>Prijava još nije aktivna.</strong> Za prijavu je potreban JavaScript, a ova verzija stranice je nacrt.</div>
+      </noscript>
+
+      <form id="forma-prijava" class="forma" novalidate>
+        <div class="polje">
+          <label for="email">Tvoj mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-napomena">
+          <p id="email-napomena" class="prigusen">Na ovaj mail šaljemo PDF.</p>
+        </div>
+        <div class="polje">
+          <label class="saglasnost" for="saglasnost">
+            <input id="saglasnost" name="saglasnost" type="checkbox" required value="da">
+            <span>Pristajem da mi Digitalni veterinar pošalje PDF i povremene poruke na ovaj mail. Mogu se odjaviti u svakom trenutku. Pročitao/la sam
+              <a href="#politika-privatnosti-PODESITI" class="placeholder">politiku privatnosti [PODESITI: link]</a>.</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-blok" id="dugme-posalji">Pošalji mi besplatni PDF</button>
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <div class="wrap">
+      <h2 id="h-faq">Česta pitanja</h2>
+      <dl>
+        <dt>Koliko košta PDF?</dt>
+        <dd>Ništa. PDF je besplatan.</dd>
+        <dt>Šta radite s mojim mailom?</dt>
+        <dd>Koristimo ga samo da ti pošaljemo PDF i poruke na koje si pristao. Odjava je moguća u svakoj poruci. Detalji su u politici privatnosti.</dd>
+        <dt>Da li PDF zamjenjuje veterinara?</dt>
+        <dd>Ovaj vodič ne zamjenjuje pregled kod veterinara. Služi da brže i mirnije reaguješ.</dd>
+      </dl>
+      <p style="margin-top:1.25rem"><a class="btn" href="#prijava">Pošalji mi besplatni PDF</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>NACRT — NIJE ZA OBJAVU.</strong> Medicinski sadržaj još nije odobren od veterinara.</p>
+    <p>Sadržaj je edukativan. Ne daje dijagnozu ni terapiju i ne zamjenjuje pregled kod veterinara.</p>
+    <p><a href="#politika-privatnosti-PODESITI" class="placeholder">Politika privatnosti [PODESITI]</a> ·
+       <span class="placeholder">[PODESITI: impresum / kontakt]</span></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KONFIGURACIJA — jedino mjesto za podešavanje prije objave
+   ------------------------------------------------------------
+   MAIL_ENDPOINT : URL servisa za prijavu (POST, JSON). Prazno =
+                   prijava NIJE aktivna i stranica to jasno kaže.
+                   Uspjeh se prikazuje SAMO ako server vrati 2xx.
+   PRIVACY_URL   : link na politiku privatnosti (zamjenjuje placeholder).
+   TIMEOUT_MS    : koliko čekamo odgovor servera.
+   ============================================================ */
+const CONFIG = {
+  MAIL_ENDPOINT: "",
+  PRIVACY_URL: "",
+  TIMEOUT_MS: 12000
+};
+
+(function () {
+  "use strict";
+  const forma = document.getElementById("forma-prijava");
+  const email = document.getElementById("email");
+  const saglasnost = document.getElementById("saglasnost");
+  const dugme = document.getElementById("dugme-posalji");
+  const status = document.getElementById("status");
+  const neaktivno = document.getElementById("obavijest-neaktivno");
+  const aktivno = CONFIG.MAIL_ENDPOINT.trim() !== "";
+
+  if (CONFIG.PRIVACY_URL) {
+    document.querySelectorAll('a[href="#politika-privatnosti-PODESITI"]').forEach(function (a) {
+      a.href = CONFIG.PRIVACY_URL;
+      a.classList.remove("placeholder");
+      a.textContent = "politiku privatnosti";
+    });
+  }
+
+  if (!aktivno) {
+    neaktivno.hidden = false;
+    dugme.textContent = "Prijava još nije aktivna";
+    dugme.setAttribute("aria-describedby", "obavijest-neaktivno");
+  }
+
+  function prikazi(tip, tekst) {
+    status.className = "status status-" + tip;
+    status.textContent = tekst;
+    status.hidden = false;
+  }
+
+  forma.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    if (!aktivno) {
+      prikazi("info", "Prijava još nije aktivna. Ništa nije poslano. Ovo je nacrt stranice.");
+      return;
+    }
+    if (!email.value.trim() || !email.checkValidity()) {
+      prikazi("greska", "Upiši ispravan mail.");
+      email.focus();
+      return;
+    }
+    if (!saglasnost.checked) {
+      prikazi("greska", "Za prijavu je potrebna saglasnost (kvadratić iznad dugmeta).");
+      saglasnost.focus();
+      return;
+    }
+
+    dugme.disabled = true;
+    prikazi("info", "Šaljem…");
+    const kontrola = new AbortController();
+    const tajmer = setTimeout(function () { kontrola.abort(); }, CONFIG.TIMEOUT_MS);
+    try {
+      const odgovor = await fetch(CONFIG.MAIL_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ email: email.value.trim(), saglasnost: true, izvor: "pdf-ksilitol-grozde-cokolada" }),
+        signal: kontrola.signal
+      });
+      if (odgovor.ok) {
+        prikazi("ok", "Prijava je primljena. Provjeri mail (i folder neželjene pošte).");
+        forma.reset();
+      } else {
+        prikazi("greska", "Prijava nije uspjela (greška servera " + odgovor.status + "). Pokušaj ponovo kasnije.");
+      }
+    } catch (err) {
+      prikazi("greska", "Prijava nije uspjela: nema odgovora servera. Provjeri vezu i pokušaj ponovo.");
+    } finally {
+      clearTimeout(tajmer);
+      dugme.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
