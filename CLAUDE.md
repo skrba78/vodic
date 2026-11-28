@@ -40,6 +40,10 @@ provjeravaju i oblikuju sadržaj. **Konačnu stručnu odluku uvijek donosi veter
 8. **Bez lažnih tvrdnji u marketingu:** bez izmišljenih recenzija, brojeva kupaca, "garancija
    izlječenja", lažne hitnosti ("još samo 2 mjesta") i obećanja ishoda liječenja.
 9. **Iskreno izvještavanje.** Ako nešto nije urađeno, testirano ili nije sigurno — to se kaže.
+10. **Repozitorijum je javan.** Ništa što ne smije biti javno ne ide u commit: kontrolni
+    testovi s namjerno pogrešnim ili opasnim savjetima prave se isključivo u privremenom folderu
+    sesije (scratchpad) i nikad se ne commituju; u repozitorijum ide samo sažetak rezultata bez
+    opasnog teksta. Isto važi za lične podatke, ključeve i lozinke.
 
 ## 3. Uloge (agenti)
 

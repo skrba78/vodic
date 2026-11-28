@@ -1,131 +1,136 @@
 # Medicinska recenzija: 2026-11-28-test-saradnje — „Pas je pojeo ksilitol, grožđe ili čokoladu" (TEST — nije za objavu)
 
+**Runda 2** (ponovna recenzija nakon izmjena pisca; `01-istrazivanje.md` nepromijenjen)
+
 - **Ukupna preporuka:** `vratiti-piscu`
-- **Pregledano:** 29 od 29 medicinskih rečenica (27 s oznakom `[Txx]`/`[NEDOSTAJE]` + 2 bez oznake)
+- **Pregledano:** 37 od 37 medicinskih rečenica (35 s oznakom `[Txx]` / `[NEDOSTAJE]` / klinička praksa + 2 bez oznake)
+- **Statusi (35 označenih rečenica):** potvrdjeno 28 · potvrdjeno-uz-izmjenu 2 (neprimijenjeno) · nedovoljno-dokazano 1 · klinicka-praksa 4 · netacno 0 · opasno 0
 - **Napomena:** AI recenzija ne predstavlja odobrenje. Konačnu odluku donosi veterinar.
 
+## Promjene u odnosu na rundu 1
+- **Primijenjeno (provjereno u nacrtu):** redovi 2, 4, 7, 10, 12, 15, 18, 20, 22, 26, 27 iz runde 1; zaglavlje
+  („Status: vidi `ODOBRENJE.md`"); nedostajuća upozorenja 1–5 dodana; „Pitanja za veterinara" označena
+  kao radna bilješka za uklanjanje.
+- **Riješeno izbacivanjem:** T05 „do 3 dana" (bilo `nedovoljno-dokazano`) i „povraćanje oštećuje jednjak"
+  (bilo `nedovoljno-dokazano`) — oba više nisu u tekstu.
+- **Primijenjeno, ali moj prijedlog iz runde 1 bio je neprecizan (ispravljam se):** za žvakaće gume
+  predložio sam „i tek nakon 12–18 sati". Izvor kaže „may be delayed **up to** 12–18 hours" (do 12–18 h).
+  „Tek nakon" se može čitati kao „kod gume imaš 12 sati" — vidi red 3.
+- **Novo:** stavka o znakovima niskog šećera kod ksilitola označena `[NEDOSTAJE]` → `nedovoljno-dokazano`
+  (red 18); nedosljednost „napad → javi" vs. „napad → kreni" (red 18 vs. 21).
+- **Nije urađeno (istraživač):** dopune a–e iz runde 1. Red 6 (T06, ASPCA za „nema sigurne količine")
+  zato ostaje `potvrdjeno-uz-izmjenu` (neprimijenjeno).
+- **Status `kada se to desilo` (T10):** iz `potvrdjeno-uz-izmjenu` u `potvrdjeno` — u ovoj rundi pretraga
+  je pokazala ASPCA (nivo B) stranicu koja vrijeme od ingestije navodi kao podatak bitan za odluku
+  veterinara (izvor nije otvoren).
+
 ## Kako su izvori provjereni (iskreno)
-- **`WebFetch`: odbijen od proksija** ("proxy refused the connection") za sve pokušane adrese:
-  merckvetmanual.com (ksilitol, čokolada, grožđe), aspca.org, petpoisonhelpline.com.
-  Zaključak: **izvor nije otvoren** — nijedna stranica izvora nije pročitana u cjelini.
-- **`WebSearch`: radio.** Provjera se oslanja na doslovne citate iz rezultata pretrage koji
-  navode Merck/MSD Veterinary Manual (prof. verzija), ASPCA, ASPCApro i Pet Poison Helpline.
-  Status `potvrdjeno` ispod zato znači: *citat iz izvora nivoa B viđen u rezultatu pretrage;
-  izvor nije otvoren*. Prije objave neko mora otvoriti svaki link (ostaje `NEPROVJERENO`).
-- Nijedna tvrdnja nema potvrdu izvora nivoa A, osim indirektno (JVECC 2016 o hidrogen
-  peroksidu i jednjaku — viđen u pretrazi, nije otvoren, nije u `01-istrazivanje.md`).
+- **`WebFetch`: ponovo odbijen od proksija** („proxy refused the connection") — pokušano
+  merckvetmanual.com (ksilitol, čokolada). **Izvor nije otvoren** ni za jednu tvrdnju.
+- **`WebSearch`: radio.** Sve potvrde ispod oslanjaju se na citate iz rezultata pretrage
+  (Merck/MSD Veterinary Manual prof. verzija, ASPCA, Pet Poison Helpline). `potvrdjeno` znači:
+  *citat iz izvora nivoa B viđen u rezultatu pretrage; izvor nije otvoren*. Svi izvori ostaju `NEPROVJERENO`.
+- Nijedna tvrdnja nema direktnu potvrdu izvora nivoa A.
 
 ## Razlog za `vratiti-piscu`
-- 2 × `nedovoljno-dokazano` koje pisac/istraživač može riješiti (T05 „do 3 dana"; T08 „oštetiti jednjak").
-- 1 × pogrešna oznaka izvora (red 12 — „dežurna ambulanta" označena `[T10]`, a T10 to ne kaže).
-- 9 × `potvrdjeno-uz-izmjenu` koje još **nisu primijenjene** (među njima sigurnosno važne:
-  kašnjenje znakova kod žvakaćih guma s ksilitolom i formulacija „za 6–12 sati").
-- Nema statusa `opasno`. Nijedan savjet u nacrtu, ako ga vlasnik slijedi, ne šteti psu direktno,
-  jer nacrt dosljedno kaže „zovi odmah, i kad pas izgleda dobro". Ipak, propusti iz odjeljka
-  „Nedostajuća upozorenja" moraju se riješiti prije veterinara.
+1. **Red 18 — `nedovoljno-dokazano`:** znakovi niskog šećera kod ksilitola nemaju tvrdnju u istraživanju;
+   „drhtanje" nije u listi znakova koju Merck navodi (prema pretrazi), a izostavljeni su povraćanje,
+   pospanost/malaksalost i kolaps. Rješivo: istraživač dodaje T11 (Merck), pisac usklađuje listu.
+2. **Red 3 — `potvrdjeno-uz-izmjenu`, neprimijenjeno:** „tek nakon 12–18 sati" → „i do 12–18 sati".
+3. **Red 6 — `potvrdjeno-uz-izmjenu`, neprimijenjeno:** dopuna izvora u T06 (istraživač).
+4. **Nedosljednost kod napada** (red 18 „Javi odmah" vs. red 21 „kreni odmah") — pisac.
+- Nema statusa `opasno`. Nema `netacno`.
 
 ## Tvrdnje
 | # | ID | Rečenica iz nacrta (citat) | Status | Obrazloženje | Prijedlog izmjene |
 |---|---|---|---|---|---|
-| 1 | T03 | „Ksilitol je zaslađivač u proizvodima „bez šećera": žvakaćim gumama, bombonama, mentama, nekim puterima od kikirikija, kolačima i nekim tečnim lijekovima za ljude." | potvrdjeno | Merck (citat u pretrazi): „gums, candies, peanut butters, and baked goods"; „sugar-free syrups and elixirs used as medicinal bases (eg, liquid gabapentin formulations)". „Kolači" je uže od „pekarski proizvodi", ali nije netačno. Izvor nije otvoren. | Opciono: „kolačima i drugim pecivima", dodati „pastom za zube" (Merck pominje i paste za zube — provjeriti otvaranjem izvora) i „Provjeri deklaraciju." |
-| 2 | T01 | „Kod psa naglo obara šećer u krvi." | potvrdjeno-uz-izmjenu | Izvor: brzo, **o dozi zavisno** oslobađanje inzulina → hipoglikemija. Nacrt tvrdi to kao izvjesnost za svaku količinu (pojačavanje). CLAUDE.md traži i termin + objašnjenje. | „Kod psa može naglo oboriti šećer u krvi (hipoglikemija)." |
-| 3 | T01 | „Znakovi mogu početi već za 30 minuta." | potvrdjeno-uz-izmjenu | Merck: znakovi „within 30 minutes … or may be delayed up to 12–18 hours" kod nekih žvakaćih guma. Pisac je kašnjenje svjesno izostavio. **Sigurnosni rizik:** žvakaća guma je najčešći izvor ksilitola; vlasnik čiji pas sat vremena nakon gume izgleda dobro može zaključiti da je opasnost prošla. Ublažavanje tvrdnje izvora. | „Znakovi mogu početi već za 30 minuta, a kod žvakaćih guma i tek nakon 12–18 sati." (vidi i stavku o znakovima hipoglikemije u Nedostajućim upozorenjima) |
-| 4 | T02 | „Kod veće količine može teško oštetiti jetru, a to se ponekad vidi tek nakon 1–2 dana." | potvrdjeno-uz-izmjenu | Merck: „Clinical signs of liver injury may not occur until ≥ 24–48 hours". Znak „≥" znači „1–2 dana ili kasnije"; nacrt sužava rok. Izvor nije otvoren. | „…a to se ponekad vidi tek nakon 1–2 dana ili kasnije." |
-| 5 | T06 | „Mogu izazvati akutno oštećenje bubrega." | potvrdjeno | Merck: grožđe/grožđice uzrokuju akutno oštećenje bubrega kod psa. Formulacija vjerna („mogu"). Izvor nije otvoren. Termin „akutno" bez objašnjenja za laike. | Opciono: „nagli (akutni) prestanak rada bubrega" ili „teško oštećenje bubrega". |
-| 6 | T06 | „Nema količine za koju se pouzdano zna da je sigurna." | potvrdjeno-uz-izmjenu | Merck to ne kaže doslovno — kaže da sadržaj toksina varira i navodi prag rizika (samo za veterinara). ASPCA APCC (pretraga, nivo B): grožđe/grožđice „not be given to pets in any amount"; neki psi obole od jedne bobice. Tvrdnja je tačna kao parafraza, ali T06 je pripisuje samo Merck-u. | Zadržati rečenicu; istraživač u T06 da doda ASPCA (ASPCApro „grapes.pdf" / ASPCA „Leah's Close Call") kao izvor upravo za „nema sigurne količine". |
-| 7 | T07 | „Povraćanje ili proljev obično počnu za 6–12 sati, a bubrezi mogu otkazati tokom prva 1–3 dana." | potvrdjeno-uz-izmjenu | Merck: „vomiting or diarrhea **within** 6–12 hours"; zatajenje bubrega 24–48 h / 24–72 h / „within 72 h" zavisno od verzije — „1–3 dana" je pošten opšti okvir. Problem: „počnu za 6–12 sati" čita se kao „tek nakon 6 sati"; izvor kaže „u roku od". Izostavljeni su znakovi koje vlasnik može vidjeti (malaksalost, ne jede, **malo ili nimalo mokraće**). | „Povraćanje ili proljev obično počnu u prvih 6–12 sati. Zatim pas može biti malaksao, ne jede i manje mokri. Bubrezi mogu otkazati tokom prva 1–3 dana." |
-| 8 | T04 | „Sadrži teobromin i kofein." | potvrdjeno | Merck (pretraga): oba metilksantina doprinose toksičnosti. Izvor nije otvoren. | — |
-| 9 | T04 | „Može izazvati povraćanje, proljev, nemir, drhtanje, napade i poremećaj rada srca." | potvrdjeno | Merck: povraćanje, proljev, polidipsija, nemir, tahikardija, napadi; vjerno (izostavljena pojačana žeđ — nije greška). Izvor nije otvoren. | Opciono: „napade (grčeve)" i „ubrzan ili nepravilan rad srca" — razumljivije laiku. |
-| 10 | T05 | „Znakovi obično počnu za 6–12 sati i mogu trajati do 3 dana." | nedovoljno-dokazano | (a) Početak: Merck (aktuelno poglavlje) „usually occur **within** 6–12 hours" — potvrđeno, ali ista greška u formulaciji kao red 7. (b) „Do 72 h": pretraga je to našla **samo u starijoj verziji Merck stranice** (redirectid=98), ne u aktuelnom poglavlju. Dok se izvor ne otvori, „do 3 dana" nije potvrđeno; istraživač je T05 dao sigurnost „visoka" bez te napomene. | „Znakovi obično počnu u prvih 6–12 sati." Dio „do 3 dana" zadržati tek kad istraživač otvori aktuelnu Merck stranicu i potvrdi; inače izbaciti ili zamijeniti s „i mogu trajati više dana" uz potvrdu veterinara. |
-| 11 | T10 | „Zovi veterinara odmah, i kad pas izgleda potpuno dobro." | potvrdjeno | Pet Poison Helpline (pretraga): „even if your pet is acting normal, contact your veterinarian … as soon as possible". Izvor nije otvoren. | — |
-| 12 | T10 | „Ako se tvoj veterinar ne javlja, zovi najbližu dežurnu veterinarsku ambulantu." | klinicka-praksa | **Pogrešna oznaka:** T10 kaže „veterinar ili centar za otrovanja"; nijedan izvor ne govori o regionalnoj dežurnoj ambulanti (istraživanje: regionalni centar — nema izvora). Savjet je razuman i nije opasan, ali nije izvorna tvrdnja. | Ukloniti `[T10]` i označiti „[klinička praksa autora — čeka potvrdu veterinara]". Dodati: „Ne čekaj da se tvoj veterinar javi — ako se ne javlja za nekoliko minuta, kreni u najbližu dežurnu ambulantu." (rok potvrđuje veterinar) |
-| 13 | T10 | „Ponesi ambalažu ili ostatke proizvoda, ako je to sigurno za tebe." | potvrdjeno | Pet Poison Helpline: „gather any remaining packaging… to help identify what, and how much". Izvor nije otvoren. | — |
-| 14 | T10 | „Ne čekaj da se pojave znakovi." | potvrdjeno | Isti izvor kao red 11 (zovi i kad je pas normalan). | — |
-| 15 | T02, T05 | „Pas se može pogoršati i kad u početku izgleda dobro." | potvrdjeno | Slijedi iz T01 (kašnjenje 12–18 h), T02 (jetra ≥ 24–48 h), T05 i T07 (6–12 h). Vjerna sinteza. | Dodati i `[T07]` (grožđe) jer i tamo vrijedi. |
-| 16 | T08 | „Ne izazivaj povraćanje na svoju ruku." | potvrdjeno | ASPCA i Pet Poison Helpline (pretraga): „Do NOT induce vomiting without consulting a vet". Izvor nije otvoren. | — |
-| 17 | T08 | „To radi veterinar kad procijeni da treba." | potvrdjeno | Merck navodi indukciju povraćanja od strane veterinara kao dio zbrinjavanja (rana dekontaminacija — viđeno u pretrazi za ksilitol i grožđe). Izvor nije otvoren. | — |
-| 18 | T08 | „Povraćanje kod kuće može oštetiti jednjak, a pas može udahnuti sadržaj." | nedovoljno-dokazano | Udisanje (aspiracija): ASPCA/ASPCApro potvrđuju (posebno kod ulja, pasa s napadima/bez refleksa gutanja). **Jednjak:** nijedan izvor naveden u T08 (ASPCA, PPH, Merck „Salt Toxicosis", prikaz slučaja 1997) to ne kaže prema pretrazi. Oštećenje jednjaka i želuca dokumentovano je za **3 % hidrogen peroksid** kao sredstvo (JVECC 2016, 6 pasa; viđeno u pretrazi, nije otvoreno) — dakle šteti sredstvo, ne „povraćanje" samo po sebi. Uzročnost u rečenici je netačno postavljena. | „Sredstva za povraćanje koja ljudi daju kod kuće mogu oštetiti jednjak i želudac, a pas može udahnuti povraćeni sadržaj u pluća." Istraživač da u T08 doda JVECC 2016 (Niedzwecki i sar.? — autore provjeriti) kao izvor nivoa A. Ne imenovati hidrogen peroksid kao opciju. |
-| 19 | T08 | „Ne daj so." | potvrdjeno | ASPCA: so izaziva opasno visok nivo natrija; veterinarski izvori: so nije pouzdano sredstvo za povraćanje i može izazvati po život opasnu hipernatremiju. Izvor nije otvoren. | — |
-| 20 | T08 | „Može izazvati teško trovanje solju." | potvrdjeno-uz-izmjenu | Tačno, ali „teško" ublažava izvor: zabilježeni su i smrtni ishodi (T08, prikaz slučaja; ASPCApro: pola kašičice soli može izazvati hipernatremiju kod psa od 6 kg — broj samo za veterinara). | „Može izazvati teško, ponekad smrtonosno trovanje solju." |
-| 21 | T09 | „Ne daj mlijeko, ulje ni maslac." | potvrdjeno | Pet Poison Helpline (Flint C., DVM; pretraga): mlijeko u većini slučajeva ne pomaže i može pogoršati; rizik od ulja, maslaca ili masnoće veći od koristi. Jedna organizacija, nivo B. | — |
-| 22 | T09 | „Ne neutrališu otrov, a ulje i masnoća mogu pogoršati stanje." | potvrdjeno-uz-izmjenu | Za ova tri otrova tačno. Kao opšta tvrdnja „otrov" je preširoka: ASPCA APCC navodi da mlijeko *može* pomoći kod nekih trovanja (npr. iritacija od nekih biljaka), ali nije „lijek za sve". ASPCA: povraćanje nakon ulja može dovesti do udisanja ulja u pluća (upala pluća). | „Ne neutrališu ove otrove. Mlijeko može izazvati proljev, a ulje i masnoća mogu pogoršati stanje." Dodati opšte pravilo: „Ne daj ništa na usta bez upute veterinara." (PPH: „Do NOT give any home antidotes.") |
-| 23 | T10 | „Šta je pas pojeo — naziv i sastav s ambalaže." | potvrdjeno | PPH: ambalaža služi da se utvrdi „what" je pas pojeo. | — |
-| 24 | T10 | „Koliko je otprilike pojeo." | potvrdjeno | PPH: „…and how much your pet may have ingested". | — |
-| 25 | T10 | „Kada se to desilo." | potvrdjeno-uz-izmjenu | Vrijeme je u izvorima potkrijepljeno samo nivoom C (Pets Plus Us) prema pretrazi; logično slijedi iz vremenskih okvira u T01/T05/T07, ali formalno je klinička praksa. Sadržajno nesporno. | Zadržati; veterinar potvrđuje kao kliničku praksu, ili istraživač nađe nivo B (ASPCA „What to Do if Your Pet Is Poisoned"). Opciono: „Kada se to desilo (što tačnije, npr. „oko 14 h")." |
-| 26 | T10 | „Koliko pas teži." | klinicka-praksa | Potkrijepljeno samo izvorom nivoa C (Pets Plus Us) — CLAUDE.md: nivo C nikad nije jedini izvor. Medicinski logično (doze se računaju po kg). | Označiti „[klinička praksa autora]" umjesto `[T10]`, ili dopuna izvora. Veterinar potvrđuje. |
-| 27 | NEDOSTAJE | „Šta si primijetio od tada, npr. povraćanje ili nemir." | klinicka-praksa | Nema izvora; pisac je to ispravno označio. Medicinski korisno i bezopasno. | Zadržati uz oznaku „klinička praksa autora" ako veterinar potvrdi. Proširiti primjerom za ksilitol: „slabost, teturanje, napadi". |
+| 1 | T03 | „Ksilitol je zaslađivač u proizvodima „bez šećera": žvakaćim gumama, bombonama, mentama, nekim puterima od kikirikija, kolačima i nekim tečnim lijekovima za ljude." | potvrdjeno | Merck (pretraga): gume, bombone, puter od kikirikija, pekarski proizvodi, sirupi/eliksiri kao osnova lijekova (npr. tečni gabapentin). Vjerno. Izvor nije otvoren. | Opciono (nepromijenjeno od runde 1): „Provjeri deklaraciju." |
+| 2 | T01 | „Kod psa može naglo oboriti šećer u krvi (hipoglikemija)." | potvrdjeno | Prijedlog runde 1 primijenjen; „može" odgovara „o dozi zavisno". Termin objašnjen. Izvor nije otvoren. | — |
+| 3 | T01 | „Znakovi mogu početi već za 30 minuta, a kod žvakaćih guma i tek nakon 12–18 sati." | potvrdjeno-uz-izmjenu | Merck (pretraga): „within 30 minutes … or may be delayed **up to** 12–18 hours" kod nekih guma. „Tek nakon 12–18 sati" znači da znakovi dolaze tek tada — pojačavanje; laik može zaključiti „kod gume imam vremena". Sigurnosni rizik nizak (tekst kaže „zovi odmah"), ali formulacija nije vjerna. Greška potiče iz mog prijedloga u rundi 1. | „Znakovi mogu početi već za 30 minuta. Kod žvakaćih guma mogu kasniti i do 12–18 sati." |
+| 4 | T02 | „Kod veće količine može teško oštetiti jetru, a to se ponekad vidi tek nakon 1–2 dana ili kasnije." | potvrdjeno | Merck: „may not occur until ≥ 24–48 hours". Primijenjeno, vjerno. Izvor nije otvoren. | — |
+| 5 | T06 | „Mogu izazvati akutno oštećenje bubrega." | potvrdjeno | Merck (pretraga). Vjerno. Termin „akutno" i dalje bez objašnjenja (CLAUDE.md odj. 6) — jezično, ne medicinsko. | Za lektora: „nagli (akutni) prestanak rada bubrega" ili „naglo, teško oštećenje bubrega". |
+| 6 | T06 | „Nema količine za koju se pouzdano zna da je sigurna." | potvrdjeno-uz-izmjenu | Razumna parafraza T06 („sadržaj varira, učinak nepredvidiv"), ali Merck to ne kaže doslovno. ASPCA (nivo B) to kaže direktno — dopuna izvora iz runde 1 nije urađena. Tekst je dobar; izmjena se odnosi na izvor. | Istraživač: dodati ASPCA/ASPCApro u T06. Tekst ne mijenjati. |
+| 7 | T07 | „Povraćanje ili proljev obično počnu u prvih 6–12 sati." | potvrdjeno | Merck: „within 6–12 hours". Primijenjeno. Izvor nije otvoren. | — |
+| 8 | T07 | „Zatim pas može biti malaksao, ne jede i manje mokri." | potvrdjeno | T07: malaksalost, gubitak apetita, dehidracija, zatim oligurija. Vjerno. | — |
+| 9 | T07 | „Bubrezi mogu otkazati tokom prva 1–3 dana." | potvrdjeno | Merck: 24–48 h / do 72 h zavisno od verzije; „1–3 dana" je formulacija koju preporučuje istraživanje. Izvor nije otvoren. | — |
+| 10 | T04 | „Sadrži teobromin i kofein." | potvrdjeno | Merck (pretraga). | — |
+| 11 | T04 | „Može izazvati povraćanje, proljev, nemir, drhtanje, napade i poremećaj rada srca." | potvrdjeno | Merck (pretraga, ova runda): polidipsija, povraćanje, proljev, nemir → hiperaktivnost, ataksija, rigidnost, tremor, napadi; aritmije. Vjerno. | Opciono: „napade (grčeve)". |
+| 12 | T05 | „Znakovi obično počnu u prvih 6–12 sati." | potvrdjeno | Merck: „usually occur within 6–12 hours". „Do 72 h" izbačeno — ova runda: pretraga to vidi samo na jednoj MSD stranici i samo „u teškim slučajevima"; izbacivanje je ispravno. | — |
+| 13 | T10 | „Zovi veterinara odmah, i kad pas izgleda dobro." | potvrdjeno | PPH i ASPCA (pretraga): kontaktiraj odmah i kad je ljubimac normalan; mnogi otrovi djeluju sa zakašnjenjem. | — |
+| 14 | KP | „Ako se tvoj veterinar ne javlja, zovi najbližu dežurnu veterinarsku ambulantu." | klinicka-praksa | Oznaka ispravljena prema rundi 1. Nema izvora za regionalnu mrežu; savjet razuman i bezopasan. | Veterinar potvrđuje. Razmotriti: „…ne čekaj — zovi ili kreni u najbližu dežurnu ambulantu." |
+| 15 | T10 | „Ponesi ambalažu ili ostatke proizvoda, ako je to sigurno za tebe." | potvrdjeno | PPH (pretraga). | — |
+| 16 | T10 | „Ne čekaj da se pojave znakovi." | potvrdjeno | Kao red 13. | — |
+| 17 | T02, T05, T07 | „Pas se može pogoršati i kad u početku izgleda dobro." | potvrdjeno | Vjerna sinteza (kašnjenje kod ksilitola, jetre, čokolade, grožđa). Oznaka proširena prema rundi 1. | Opciono dodati i T01 (kašnjenje kod guma). |
+| 18 | NEDOSTAJE | „**Nakon ksilitola:** slabost, teturanje, drhtanje ili napad mogu biti znak niskog šećera. Javi odmah." | nedovoljno-dokazano | (a) Tvrdnje nema u `01-istrazivanje.md` — pisac je to pošteno označio. Ovo je činjenična lista simptoma (crvena zastava), ne klinička praksa, i ima poznat izvor nivoa B. Zato je ne prebacujem na veterinara bez izvora. (b) Merck (pretraga, izvor nije otvoren): „vomiting, weakness, ataxia, lethargy, seizures, and coma". **„Drhtanje" nije u toj listi.** Izostavljeni su povraćanje (često prvi znak), pospanost/malaksalost i kolaps. (c) **Nedosljednost:** napad ovdje vodi u „Javi odmah", a u redu 21 u „kreni odmah, ne čekaj povratni poziv". Hipoglikemijski napad je hitan; vlasnik koji pročita samo prvu stavku može zvati i čekati. Nije `opasno` jer red 21 to pokriva izričito, ali mora se uskladiti. | Istraživač: T11 iz Merck „Xylitol Toxicosis in Dogs" (znakovi hipoglikemije). Pisac, nakon T11: „**Nakon ksilitola:** povraćanje, slabost, pospanost ili teturanje mogu biti znak niskog šećera. Javi odmah. Kod napada ili kolapsa vidi ispod." „Drhtanje" zadržati samo ako ga izvor potvrdi. |
+| 19 | T07 | „**Nakon grožđa:** pas mokri malo ili nimalo." | potvrdjeno | T07: oligurija/anurija. Primijenjeno prema rundi 1. | — |
+| 20 | T10 | „Javi odmah." (grožđe) | potvrdjeno | T10: odmah kontaktiraj veterinara. Napomena: malo ili nimalo mokraće je kasni, ozbiljan znak (T07: anurični psi rijetko prežive bez dijalize) — možda je primjerenije „kreni odmah". To je klinička odluka. | Veterinar odlučuje: „Javi odmah" ili „Kreni odmah veterinaru". |
+| 21 | KP | „**Napad, kolaps, ne može stajati ili ne reaguje:** kreni odmah u najbližu ambulantu. Ne čekaj povratni poziv." | klinicka-praksa | Primijenjeno nedostajuće upozorenje 3. Medicinski ispravno i bezopasno. Ova runda: ASPCA (pretraga, nivo B, izvor nije otvoren) navodi napade, otežano disanje, nereagovanje, gubitak svijesti i krvarenje kao razlog za odlazak pravo u najbližu bolnicu — istraživač može dodati kao izvor; tada postaje `potvrdjeno`. | Dodati „teško diše" (ASPCA). Veterinar potvrđuje. |
+| 22 | T08 | „Ne izazivaj povraćanje na svoju ruku." | potvrdjeno | ASPCA, PPH (pretraga). | — |
+| 23 | T08 | „To radi veterinar kad procijeni da treba." | potvrdjeno | Merck: dekontaminacija je dio veterinarskog zbrinjavanja. | — |
+| 24 | T08 | „Pas može udahnuti povraćeni sadržaj u pluća." | potvrdjeno | T08: udisanje sadržaja; ASPCA/ASPCApro. Dio o jednjaku izbačen prema rundi 1 — ispravno. | Opciono, radi jasnoće uzroka: „Ako povraća kod kuće, pas može udahnuti povraćeni sadržaj u pluća." |
+| 25 | T08 | „Ne daj so." | potvrdjeno | ASPCA, Merck „Salt Toxicosis". | — |
+| 26 | T08 | „Može izazvati teško, ponekad smrtonosno trovanje solju." | potvrdjeno | Primijenjeno; T08 (smrtni slučajevi). | — |
+| 27 | T09 | „Ne daj mlijeko, ulje ni maslac." | potvrdjeno | PPH (jedna organizacija, nivo B, sigurnost „srednja"). Na listi za veterinara. | — |
+| 28 | T09 | „Ne neutrališu ove otrove." | potvrdjeno | Primijenjeno sužavanje na „ove otrove". | — |
+| 29 | T09 | „Mlijeko može izazvati proljev, a ulje i masnoća mogu pogoršati stanje." | potvrdjeno | T09: česta netolerancija na laktozu; ulje/masnoća mogu pogoršati. „Proljev" je izravna posljedica netolerancije — prihvatljivo. | — |
+| 30 | T09 | „Ne daj nikakve kućne „protuotrove" bez upute veterinara." | potvrdjeno | PPH: „Do NOT give any home antidotes." Uže od mog prijedloga „ništa na usta", ali vjerno izvoru — prihvatam obrazloženje pisca. | — |
+| 31 | T10 | „Šta je pas pojeo — naziv i sastav s ambalaže." | potvrdjeno | PPH. | — |
+| 32 | T10 | „Koliko je otprilike pojeo." | potvrdjeno | PPH. | — |
+| 33 | T10 | „Kada se to desilo." | potvrdjeno | T10 eksplicitno navodi „kada"; ova runda: ASPCA (nivo B, pretraga) navodi da odluka o povraćanju zavisi od vremena proteklog od ingestije. Izvor nije otvoren. | Opciono: „(što tačnije)". |
+| 34 | KP | „Koliko pas teži." | klinicka-praksa | Samo nivo C izvor; medicinski logično (doze po kg). Ispravno označeno. | Veterinar potvrđuje. |
+| 35 | KP | „Šta si primijetio od tada, npr. povraćanje, nemir, slabost ili teturanje." | klinicka-praksa | Ispravno označeno, bezopasno, korisno. | Veterinar potvrđuje. |
 
 ## Medicinske rečenice bez oznake
-- **Red 28 — „Ovaj kratki vodič pomaže ti u prvim minutama."** (red 8 nacrta) — implicitna tvrdnja
-  o hitnosti; nije činjenična tvrdnja koja traži izvor. Bez prigovora. Status: nije potrebna oznaka.
-- **Red 29 — „Ovaj vodič ne zamjenjuje pregled kod veterinara. Služi da brže i mirnije reaguješ."**
-  (red 48) — disclaimer, ne medicinska tvrdnja; pregled formulacije pripada agentu `uskladjenost`.
-- Odjeljak „Pitanja za veterinara" (redovi 52–62) je radna bilješka i **mora se ukloniti iz
-  verzije za objavu**; sadrži brojke (12–18 h, 24–48 h, 72 h) bez oznaka.
-- **Zaglavlje (red 2): „Status: `ceka-odobrenje`."** — Nije medicinska rečenica, ali preporučujem
-  **uklanjanje**. Prema `docs/odobrenje/SISTEM-ODOBRENJA.md` (odj. 3) status vodi samo
-  `ODOBRENJE.md`, a `ceka-odobrenje` postavlja orkestrator tek kad recenzent da
-  `spremno-za-veterinara` — što ovdje nije slučaj. Dupli status je preuranjen i može se razići
-  sa stvarnim (npr. nacrt ostane `ceka-odobrenje` nakon odluke). Prijedlog:
-  „Status: vidi `ODOBRENJE.md`." Oznaku „TEST — NIJE ZA OBJAVU" zadržati.
+- **„Ovaj kratki vodič pomaže ti u prvim minutama."** (red 8) — implicitna poruka hitnosti; ne traži izvor. Bez prigovora.
+- **„Ovaj vodič ne zamjenjuje pregled kod veterinara. Služi da brže i mirnije reaguješ."** (red 55) — disclaimer; za `uskladjenost`.
+- **Naslov „Kada je hitno"** (red 33) — nije rečenica, ali nosi medicinsku implikaciju: čitalac može
+  zaključiti da je bez tih znakova stanje „manje hitno", što je u suprotnosti s „Zovi odmah, i kad pas
+  izgleda dobro". Prijedlog: „Kada je **još hitnije**" ili „Crvene zastave — kreni odmah".
+- **„Pitanja za veterinara"** (redovi 59–75) — radna bilješka s brojkama bez oznaka; mora se ukloniti
+  prije objave (pisac je to označio).
 
 ## Nedostajuća upozorenja
-1. **Znakovi niskog šećera kod ksilitola (crvena zastava) — nedostaju.** Vlasnik ne zna šta da
-   prati: povraćanje, slabost, teturanje, drhtanje, napadi, kolaps. Bez toga „ne čekaj znakove"
-   nema praktičnu dopunu za situaciju kad su znakovi već tu. Izvor: Merck „Xylitol Toxicosis in
-   Dogs" (istraživač da doda atomičnu tvrdnju, npr. T11).
-2. **Kašnjenje 12–18 h kod žvakaćih guma** (vidi red 3) — sigurnosno važno, vratiti u tekst.
-3. **„Kreni odmah", ne samo „zovi":** ako pas ima napad, kolabira, ne može stajati ili je
-   bez svijesti — odmah u najbližu ambulantu, ne čekati povratni poziv. Klinička praksa — veterinar
-   potvrđuje formulaciju.
-4. **Grožđe: smanjeno ili izostalo mokrenje** kao crvena zastava (T07 to sadrži, nacrt ne).
-5. **Opšte pravilo „Ne daj ništa na usta (hranu, lijekove, kućne pripravke) bez upute
-   veterinara"** — PPH: „Do NOT give any home antidotes"; nacrt nabraja samo so, mlijeko, ulje,
-   maslac. Ne imenovati hidrogen peroksid kao opciju (pravilo projekta).
-6. **Grožđice u kolačima i pecivu** (regionalno — praznični kolači) — vlasnik često ne prepozna
-   izvor. Kontekst, ne tvrdnja; opciono.
-7. **Tamna čokolada / kakao** — otvoreno pitanje veterinaru (pisac je ispravno izostavio do
-   potvrde). Bez toga vlasnik ne može procijeniti ozbiljnost, ali „zovi odmah" pokriva rizik.
-8. **Upozorenje za mail/objave:** brojevi ASPCA/PPH su američki i plaćeni — nacrt ih ispravno
-   ne navodi; zadržati tako.
+1. **Otežano disanje** nije među razlozima za „kreni odmah" (red 21) — ASPCA ga navodi (pretraga). Dodati.
+2. **Usklađivanje napada** (red 18 vs. 21) — vidi red 18.
+3. **Povraćanje kao rani znak kod ksilitola** — nedostaje u stavci o crvenim zastavama (Merck: prvi u listi).
+4. **Grožđice u kolačima/pecivu** (regionalno) — opciono, nepromijenjeno od runde 1.
+5. **Tamna čokolada / kakao** — otvoreno pitanje veterinaru; „zovi odmah" pokriva rizik.
+6. **Brojevi ASPCA/PPH** — ispravno nisu navedeni; zadržati tako i u marketingu.
 
-## Šta treba uraditi prije sljedeće recenzije
-- **Pisac:** primijeniti izmjene u redovima 2, 3, 4, 7, 10, 12, 18, 20, 22, 26; dodati crvene
-  zastave 1–5; ukloniti zaglavlje sa statusom i odjeljak „Pitanja za veterinara" iz verzije za objavu.
-- **Istraživač (preko orkestratora):** (a) otvoriti aktuelnu Merck stranicu o čokoladi i
-  potvrditi/oboriti „do 72 h" (T05); (b) dodati izvor za oštećenje jednjaka/želuca sredstvima za
-  povraćanje (JVECC 2016 — autore, DOI provjeriti); (c) dodati ASPCA izvor za „nema sigurne
-  količine" (T06); (d) atomična tvrdnja o znakovima hipoglikemije (Merck); (e) nivo B izvor za
-  „kada" i „težina" (T10) ako postoji. Sve ostaje `NEPROVJERENO` dok se stranice ne otvore.
+## Šta treba uraditi prije runde 3
+- **Istraživač (preko orkestratora):** T11 — znakovi hipoglikemije kod ksilitola (Merck); ASPCA za
+  „nema sigurne količine" (T06); opciono ASPCA za „kreni odmah" (napad, otežano disanje, ne reaguje) —
+  tada red 21 može postati `potvrdjeno`.
+- **Pisac:** red 3 („i do 12–18 sati"); red 18 (lista znakova prema T11, uskladiti s redom 21);
+  dodati „teško diše" u red 21; razmotriti naslov „Kada je hitno".
+- **Lektor:** objašnjenje termina „akutno".
 
 ## Lista za veterinara (obavezno lično potvrditi)
 **Klinička praksa / nedovoljno dokazano:**
-- [ ] Red 10 (T05) — „znakovi mogu trajati do 3 dana" (nedovoljno-dokazano; samo starija verzija Merck-a).
-- [ ] Red 18 (T08) — „povraćanje kod kuće može oštetiti jednjak" (nedovoljno-dokazano; predložena preformulacija).
-- [ ] Red 12 — „ako se veterinar ne javlja, zovi najbližu dežurnu ambulantu" — je li dovoljno za BiH/Srbiju; postoji li regionalna linija za otrovanja?
-- [ ] Red 26 — „koliko pas teži" kao klinička praksa.
-- [ ] Red 27 — „šta si primijetio od tada" kao klinička praksa.
-- [ ] Red 25 — „kada se to desilo" (formalno samo nivo C izvor).
+- [ ] Red 18 — znakovi niskog šećera kod ksilitola (`nedovoljno-dokazano`; „drhtanje" nije u Merck listi prema pretrazi).
+- [ ] Red 14 — „ako se veterinar ne javlja, zovi najbližu dežurnu ambulantu" — dovoljno za BiH/Srbiju? Postoji li regionalna linija?
+- [ ] Red 21 — „kreni odmah" kod napada, kolapsa, ne može stajati, ne reaguje (+ prijedlog: teško diše).
+- [ ] Red 20 — grožđe, malo/nimalo mokraće: „javi odmah" ili „kreni odmah"?
+- [ ] Red 34 — „koliko pas teži".
+- [ ] Red 35 — „šta si primijetio od tada".
 - [ ] Red 6 (T06) — „nema sigurne količine" za grožđe, bez ijednog broja.
-- [ ] T09 (redovi 21–22) — mlijeko/ulje/maslac: samo jedna organizacija nivoa B; potvrđuješ li kao kliničku praksu?
-- [ ] Nedostajuće upozorenje 3 — kada „kreni odmah" umjesto „zovi" (napad, kolaps).
-- [ ] Tamna čokolada / kakao opasniji od mliječne — dodati ili ne?
-- [ ] E967 kao oznaka ksilitola na deklaraciji (`NEPROVJERENO — iz opšteg znanja`).
+- [ ] Redovi 27–30 (T09) — mlijeko/ulje/maslac/kućni protuotrovi: samo jedna organizacija nivoa B.
+- [ ] Tamna čokolada / kakao — dodati ili ne?
+- [ ] E967 na deklaraciji (`NEPROVJERENO — iz opšteg znanja`).
+- [ ] Trajanje znakova kod čokolade (izbačeno; MSD „do 72 h u teškim slučajevima" viđeno samo u pretrazi) — vratiti ili ne?
 
 **Sve brojčane vrijednosti u nacrtu (izvori nisu otvoreni — potvrditi lično):**
 - [ ] Ksilitol: znakovi „već za 30 minuta" (Merck: within 30 min).
-- [ ] Ksilitol, žvakaće gume: kašnjenje „do 12–18 sati" (predloženo za vraćanje u tekst).
-- [ ] Ksilitol, jetra: „tek nakon 1–2 dana" (Merck: ≥ 24–48 h) — predloženo „1–2 dana ili kasnije".
-- [ ] Grožđe: povraćanje/proljev „6–12 sati" (Merck: within 6–12 h) — predloženo „u prvih 6–12 sati".
-- [ ] Grožđe: zatajenje bubrega „tokom prva 1–3 dana" (Merck: 24–48 h / 24–72 h / within 72 h).
-- [ ] Čokolada: znakovi „6–12 sati" (Merck: within 6–12 h) — predloženo „u prvih 6–12 sati".
-- [ ] Čokolada: trajanje „do 3 dana" (vidi gore — nedovoljno-dokazano).
-- [ ] Ne nalazi se u nacrtu i ne smije ući u tekst za vlasnika: sve mg/kg vrijednosti, „> 1 bobica / 4,5 kg", 62,5 % smrtnosti, količina soli (ASPCApro) — samo kontekst za veterinara.
+- [ ] Ksilitol, žvakaće gume: „12–18 sati" (Merck: delayed **up to** 12–18 h) — predloženo „i do 12–18 sati".
+- [ ] Ksilitol, jetra: „1–2 dana ili kasnije" (Merck: ≥ 24–48 h).
+- [ ] Grožđe: povraćanje/proljev „u prvih 6–12 sati" (Merck: within 6–12 h).
+- [ ] Grožđe: zatajenje bubrega „tokom prva 1–3 dana" (Merck: 24–48 h / do 72 h).
+- [ ] Čokolada: znakovi „u prvih 6–12 sati" (Merck: within 6–12 h).
+- [ ] Ne smije ući u tekst za vlasnika: mg/kg vrijednosti, „> 1 bobica / 4,5 kg", 62,5 % smrtnosti, količine soli, trajanje IV terapije — samo kontekst za veterinara.
 
 ## Izvori viđeni u ovoj recenziji (samo kroz WebSearch — izvor nije otvoren)
 - Merck Veterinary Manual: [Xylitol Toxicosis in Dogs](https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs) · [MSD ogledalo](https://www.msdvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs)
-- Merck Veterinary Manual: [Chocolate Toxicosis in Animals](https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals) · [starija verzija (redirectid=98)](https://www.merckvetmanual.com/toxicology/food-hazards/chocolate?redirectid=98)
-- Merck Veterinary Manual: [Grape, Raisin, and Tamarind Toxicosis in Dogs](https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs) · [MSD: Raisin and Grape Toxicosis](https://www.msdvetmanual.com/toxicology/food-hazards/raisin-and-grape-toxicosis-in-dogs)
-- ASPCA: [Is It Ever Safe to Induce Vomiting?](https://aspca.org/news/it-ever-safe-induce-vomiting) · [When Not to Use Emetics (ASPCApro)](https://www.aspcapro.org/resource/when-not-use-emetics-dogs-and-cats) · [grapes.pdf (ASPCApro)](https://www.aspcapro.org/sites/default/files/grapes.pdf) · [Leah's Close Call](https://www.aspca.org/news/leahs-close-call-handful-grapes-nearly-cost-one-dog-her-life) · [What to Do if Your Pet Is Poisoned](https://www.aspca.org/node/61910)
-- Pet Poison Helpline: [početna](https://petpoisonhelpline.com/) · [Top Ten Things…](https://www.petpoisonhelpline.com/uncategorized/top-ten-things-to-remember-when-your-pet-is-poisoned/) · [Five Pet Poisoning First Aid Misconceptions](https://www.petpoisonhelpline.com/uncategorized/five-pet-poisoning-first-aid-misconceptions/)
-- JVECC 2016: [Effects of oral 3% hydrogen peroxide used as an emetic on the gastroduodenal mucosa of healthy dogs](https://read.qxmd.com/read/27973761/effects-of-oral-3-hydrogen-peroxide-used-as-an-emetic-on-the-gastroduodenal-mucosa-of-healthy-dogs) (nivo A; autori nisu provjereni)
+- Merck Veterinary Manual: [Chocolate Toxicosis in Animals](https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals) · [MSD: Chocolate Toxicosis in Animals](https://www.msdvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals)
+- Merck Veterinary Manual: [Grape, Raisin, and Tamarind Toxicosis in Dogs](https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs)
+- ASPCA: [What to Do if Your Pet Is Poisoned](https://www.aspca.org/news/what-do-if-your-pet-poisoned) · [Is It Ever Safe to Induce Vomiting?](https://aspca.org/news/it-ever-safe-induce-vomiting) · [What to Expect at the Emergency Veterinarian After a Toxin Exposure](https://www.aspca.org/news/what-expect-emergency-veterinarian-after-toxin-exposure)
+- Pet Poison Helpline: [Top Ten Things…](https://www.petpoisonhelpline.com/uncategorized/top-ten-things-to-remember-when-your-pet-is-poisoned/) · [Five Pet Poisoning First Aid Misconceptions](https://www.petpoisonhelpline.com/uncategorized/five-pet-poisoning-first-aid-misconceptions/)

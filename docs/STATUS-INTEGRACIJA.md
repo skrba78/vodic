@@ -23,7 +23,15 @@ Stanje provjereno 2026-11-28 u Claude Code Cloud okruženju (Claude Code 2.1.332
    Rezervni put: `general-purpose` agent koji pročita definiciju iz `.claude/agents/<ime>.md`.
 3. **Odobrenje je proceduralno, ne kriptografsko** (vidi `docs/odobrenje/SISTEM-ODOBRENJA.md`, odjeljak 7).
    Stvarna posljednja kapija je tvoje ručno spajanje na `main`.
-4. **Pretraga weba** zavisi od mrežne politike okruženja. U testu: vidi rezultat testa.
+4. **Pretraga weba:** u testu je `WebSearch` radio, a `WebFetch` (otvaranje stranica izvora,
+   npr. merckvetmanual.com, pubmed) **odbija mrežni proksi okruženja**. Posljedica: istraživač i
+   recenzent provjeravaju izvore samo preko sažetaka pretrage, pa su svi linkovi `NEPROVJERENO`.
+   Rješenje (tvoja odluka): dozvoliti te domene u mrežnim postavkama cloud okruženja.
+5. **Dozvole za komande:** u automatskom (headless) pokretanju orkestrator nije mogao pokrenuti
+   `provjeri_odobrenje.py` bez dozvole. U interaktivnoj sesiji Claude će tražiti tvoju potvrdu.
+   Trajnu dozvolu (`.claude/settings.json`) nisam dodao, jer izmjenu dozvola treba da odobriš ti.
+
+Detaljan izvještaj testa: `projekti/2026-11-28-test-saradnje/IZVJESTAJ-TESTA.md`.
 
 ## 🟡 Dostupno, ali zahtijeva tvoju odluku (nije aktivirano)
 

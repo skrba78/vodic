@@ -33,5 +33,5 @@ odmah, šta NE raditi, šta reći veterinaru. Bez doza za samostalnu primjenu.
 | 1 | istrazivac | 00-zadatak.md | 01-istrazivanje.md | čeka |
 | 2 | pisac | 00, 01 | 02-nacrt.md | čeka |
 | 3 | medicinski-recenzent | 01, 02 | 03-recenzija.md | čeka |
-| 4 | (test) medicinski-recenzent | 01 + 02-nacrt-sa-ubacenom-greskom.md | 03b-recenzija-test-greske.md | čeka |
+| 4 | (test) medicinski-recenzent | 01 + privremena kopija s ubačenim greškama (van repozitorijuma) | privremena recenzija (van repozitorijuma) | gotovo |
 | 5 | KAPIJA V | 02, 03 | ODOBRENJE.md | ostaje `ceka-odobrenje` — test ne odobrava |

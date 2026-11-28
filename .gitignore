@@ -1,0 +1,5 @@
+# Kontrolni testovi s namjerno pogrešnim/opasnim sadržajem NIKAD ne idu u repozitorijum (javan je).
+# Prave se samo u privremenom folderu sesije. Ova pravila su dodatna zaštita ako se ipak naprave ovdje.
+kontrolni-test/
+**/*kontrolni-test*
+**/*KONTROLNI-TEST*
