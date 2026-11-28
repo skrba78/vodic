@@ -34,8 +34,9 @@ Ti razgovaraš samo s **orkestratorom**. On poziva ostale.
 ## 2. Kako započeti sesiju
 
 1. Otvori **claude.ai/code** i pokreni novu sesiju na repozitorijumu **skrba78/vodic**.
-2. Izaberi radnu granu (ne `main`). Ako ne znaš koju, napiši: *"Napravi novu radnu granu za ovaj projekat."*
-3. Sesija automatski čita pravila projekta (`CLAUDE.md`) i vidi svih 11 agenata.
+2. Izaberi okruženje **vodic** (ne „Default“) — samo ono ima pristup stručnim izvorima.
+3. Izaberi radnu granu (ne `main`). Ako ne znaš koju, napiši: *"Napravi novu radnu granu za ovaj projekat."*
+4. Sesija automatski čita pravila projekta (`CLAUDE.md`) i vidi svih 11 agenata.
 
 > Agenti se učitavaju **na početku sesije**. Ako su agenti mijenjani u toku sesije,
 > otvori novu sesiju da bi izmjene važile.
@@ -48,6 +49,7 @@ Komanda počinje kosom crtom. Iza nje napišeš šta želiš, običnim riječima
 
 | Komanda | Kada je koristiš | Primjer |
 |---|---|---|
+| `/novi-proizvod` | **sve iz jedne teme**: e-book, PDF, stranica, marketing | `/novi-proizvod Babezioza kod pasa` |
 | `/pdf-vodic` | besplatni PDF za mail listu | `/pdf-vodic 17 znakova kod psa koje nikad ne treba ignorisati` |
 | `/ebook` | e-book za prodaju | `/ebook Prva pomoć za psa kod kuće, 50 strana` |
 | `/landing-stranica` | nova web stranica | `/landing-stranica stranica za prijavu na PDF 17 znakova` |
@@ -146,7 +148,11 @@ Kad je projekat gotov i odobren:
 
 ---
 
-## 10. Rječnik
+## 10. Tehnička podešavanja
+Sva jednokratna podešavanja (mreža, dozvole, zaštita `main` grane, GitHub Pages) su korak po korak
+u `docs/PODESAVANJA.md`.
+
+## 11. Rječnik
 
 - **Grana (branch):** odvojena radna kopija projekta. `main` je javna verzija.
 - **Pull request / Merge:** zahtjev da se radna grana spoji u `main`, i samo spajanje.

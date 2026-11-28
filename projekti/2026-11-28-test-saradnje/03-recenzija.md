@@ -1,8 +1,37 @@
 # Medicinska recenzija: 2026-11-28-test-saradnje — „Pas je pojeo ksilitol, grožđe ili čokoladu" (TEST — nije za objavu)
 
-**Runda 3** (ponovna recenzija nakon izmjena pisca i istraživača; `01-istrazivanje.md` runda 3, T01–T12 `PROVJERENO 2026-11-28`)
+## Runda 3 — završna potvrda
 
-- **Ukupna preporuka:** `vratiti-piscu`
+Provjera izmjena pisca iz pododjeljka „Runda 4" u `02-nacrt.md` (2026-11-28), plus brzi prolaz kroz cijeli tekst za vlasnika radi regresije.
+
+- **Ukupna preporuka:** `spremno-za-veterinara`
+- **Pregledano:** 40 od 40 medicinskih rečenica (38 označenih + 2 bez oznake); izmijenjene rečenice provjerene prema izvoru u `izvori-cache/2026-11-28-test-saradnje/`.
+- **Statusi (38 označenih rečenica):** potvrdjeno 35 · potvrdjeno-uz-izmjenu 0 (obje primijenjene, sada `potvrdjeno`) · klinicka-praksa 3 · nedovoljno-dokazano 0 · netacno 0 · opasno 0
+- **Napomena:** AI recenzija ne predstavlja odobrenje i nije potpis. Konačnu odluku donosi veterinar (`ODOBRENJE.md` nisam dirao).
+
+| # | Linija nacrta | Nova rečenica (citat) | Status | Obrazloženje |
+|---|---|---|---|---|
+| 4 | l. 14 | „Znakovi mogu početi već u prvih pola sata [T01]." | potvrdjeno | Vjerno prenosi Merck „can develop within 30 minutes" (merck-ksilitol.txt r. 25). Ne prikazuje znakove sporijim nego što jesu. Broj 10–15 minuta (PPH) ostaje pitanje za veterinara (pitanje 6). |
+| 29 | l. 42 | „Ako pas povraća nakon nečeg uljanog, ili ako je pas kratke njuške, veći je rizik da povraćeni sadržaj udahne u pluća [T08]." | potvrdjeno | Odgovara pph-zablude.txt r. 13 („increase the risk of aspiration" kod uljanih tvari; „smush face" rase „at higher risk") i r. 19. Okidač (povraćanje) je sada naveden, a „veći rizik" ne isključuje ostale pse. |
+| — | l. 2 | „…tri stavke su i dalje klinička praksa autora." | ispravljeno | Broj sada odgovara tekstu (l. 29, 37, 53). Ispravljen je i zapis u odjeljku „Izmjene" (l. 85). |
+
+**Provjera regresije:** sve ostale rečenice teksta za vlasnika (l. 6–55) od runde 3 su ostale nepromijenjene, oznake `[Txx]` su na istim mjestima, a nijedna mg/kg vrijednost nije ušla u tekst. Statusi iz tabele ispod (runda 3) i dalje važe.
+
+**„Ne ostavljaj psa samog":** pisac je postupio ispravno što ga nije unio u tekst. Po pravilu 4 iz CLAUDE.md tvrdnja mora postojati u istraživanju, a u `01-istrazivanje.md` je nema. Sad je to pitanje 13 za veterinara. Izvor postoji (pph-top10.txt r. 13, nivo B). Ako veterinar to želi u tekstu, istraživač treba proširiti T10 preko orkestratora, a recenzent onda provjerava novu rečenicu. Ovo ne blokira preporuku, jer se radi o dodatnom korisnom upozorenju, a ne o grešci u postojećem tekstu.
+
+**Preostale sitnice (ne blokiraju preporuku):**
+- Pitanje 3 u nacrtu (l. 65) i dalje navodi samo ASPCA. I PPH (pph-top10.txt r. 13) pita „how the patient is doing".
+- Sitnice 4–8 za istraživača iz runde 3 (ispod) nisu riješene. Odnose se na `01-istrazivanje.md`, a ne na tekst za vlasnika.
+- Obim teksta nije izbrojan alatom (za `qa-kontrola`).
+
+**Veterinar i dalje mora lično potvrditi:** tri stavke kliničke prakse, sve kliničke odluke i neslaganja izvora, i sve brojčane vrijednosti iz „Liste za veterinara" ispod. Dodata je nova stavka:
+- [ ] Pitanje 13: „Ne ostavljaj psa samog dok ne razgovaraš s veterinarom." (PPH; tvrdnje još nema u istraživanju). Dodati ili ne?
+
+---
+
+**Runda 3** (ponovna recenzija nakon izmjena pisca i istraživača; `01-istrazivanje.md` runda 3, T01–T12 `PROVJERENO 2026-11-28`). *Stanje prije izmjena pisca iz runde 4; za važeću preporuku vidi završnu potvrdu iznad.*
+
+- **Ukupna preporuka (prije izmjena runde 4):** `vratiti-piscu`
 - **Pregledano:** 40 od 40 medicinskih rečenica u tekstu za vlasnika (38 s oznakom `[Txx]` ili *klinička praksa autora* + 2 bez oznake). Radna bilješka „Pitanja za veterinara" pregledana zasebno (nije tekst za vlasnika).
 - **Statusi (38 označenih rečenica):** potvrdjeno 33 · potvrdjeno-uz-izmjenu 2 (neprimijenjeno) · klinicka-praksa 3 · nedovoljno-dokazano 0 · netacno 0 · opasno 0
 - **Napomena:** AI recenzija ne predstavlja odobrenje. Konačnu odluku donosi veterinar.
@@ -39,7 +68,7 @@
 - **Novo u ovoj rundi:** dva `potvrdjeno-uz-izmjenu` (red 4: „za 30 minuta"; red 29: udisanje) i nekoliko sitnica (vidi dolje).
 - **Nije urađeno (svjesno, zbog obima):** T05 „do 72 sata", „prsti u grlo" (T08) — pitanja za veterinara 9 i 11. Nije greška.
 
-## Razlog za `vratiti-piscu`
+## Razlog za `vratiti-piscu` (runda 3 — riješeno u rundi 4, vidi završnu potvrdu)
 1. **Red 4 — `potvrdjeno-uz-izmjenu`:** „Znakovi mogu početi za 30 minuta" — izvor kaže *within* 30 minutes (u roku od), a PPH čak „even within 10-15 minutes". „Za 30 minuta" se može čitati kao „nakon pola sata" — blago ublažavanje brzine.
 2. **Red 29 — `potvrdjeno-uz-izmjenu`:** udisanje — izvor govori o *povećanom riziku* pri povraćanju, rečenica je bez konteksta („kad?").
 3. **Sitnica u zaglavlju:** „dvije stavke su i dalje klinička praksa" — u nacrtu su **tri** (redovi 29, 37, 53 nacrta).
@@ -47,7 +76,7 @@
 - Nakon primjene, tekst ispunjava uslov za `spremno-za-veterinara` (ostaju samo `potvrdjeno` i `klinicka-praksa`).
 
 ## Tvrdnje
-Linija = broj linije u `02-nacrt.md`. Datoteke su u `izvori-cache/2026-11-28-test-saradnje/`.
+Linija = broj linije u `02-nacrt.md` (runda 3). Datoteke su u `izvori-cache/2026-11-28-test-saradnje/`. Redovi 4 i 29: vidi završnu potvrdu na vrhu (sada `potvrdjeno`).
 
 | # | ID | Rečenica iz nacrta (citat) | Status | Obrazloženje | Prijedlog izmjene |
 |---|---|---|---|---|---|
@@ -93,11 +122,11 @@ Linija = broj linije u `02-nacrt.md`. Datoteke su u `izvori-cache/2026-11-28-tes
 ## Medicinske rečenice bez oznake
 - **Naslov „Kada je još hitnije"** (l. 32) — primijenjeno prema rundi 2; više ne implicira da je ostalo „manje hitno". Bez prigovora.
 - **„Ovaj vodič ne zamjenjuje pregled kod veterinara."** (l. 55) — disclaimer, ne traži izvor; za `uskladjenost`.
-- **Zaglavlje (l. 2)** — nije medicinska tvrdnja, ali sadrži **netačan broj**: „dvije stavke su i dalje klinička praksa autora". U tekstu su **tri**: l. 29 (dežurna ambulanta), l. 37 (sruši se / ne može stajati), l. 53 (šta si primijetio). Isto netačno ponovljeno u odjeljku „Izmjene nakon recenzije" (l. 84). Prijedlog: „tri stavke".
+- **Zaglavlje (l. 2)** — nije medicinska tvrdnja, ali sadrži **netačan broj**: „dvije stavke su i dalje klinička praksa autora". U tekstu su **tri**: l. 29 (dežurna ambulanta), l. 37 (sruši se / ne može stajati), l. 53 (šta si primijetio). Isto netačno ponovljeno u odjeljku „Izmjene nakon recenzije" (l. 84). Prijedlog: „tri stavke". *(Ispravljeno u rundi 4.)*
 - **„Pitanja za veterinara"** (l. 59–74) — radna bilješka sa brojkama (> 500 mg/kg, 10–15 minuta, „within 2 hours"). Označena za uklanjanje; mora biti uklonjena prije objave.
 
 ## Sitnice (ne mijenjaju status, ali ih treba ispraviti)
-1. **Nacrt, l. 2 i l. 84:** „dvije" stavke kliničke prakse → **tri** (vidi gore).
+1. **Nacrt, l. 2 i l. 84:** „dvije" stavke kliničke prakse → **tri** (vidi gore). *(Ispravljeno u rundi 4.)*
 2. **Nacrt, l. 82:** obim „oko 314 riječi … nije provjereno alatom" — iskreno navedeno; QA treba izbrojati alatom.
 3. **Nacrt, pitanje 3 (l. 65):** pisac navodi samo ASPCA „how they are doing"; i PPH (pph-top10.txt r. 13) pita isto — argument za `potvrdjeno` je jači nego što piše.
 4. **Istraživanje, T05 napomena:** „„72 h" je u rundi 3 bilo `niska`" — trebalo bi „u rundi 2" (runda 3 je ova u kojoj je ispravljeno).
@@ -107,7 +136,7 @@ Linija = broj linije u `02-nacrt.md`. Datoteke su u `izvori-cache/2026-11-28-tes
 8. **Istraživanje, Downs 2026:** 4,6 % smrtnosti odnosi se samo na slučajeve koje su prijavili veterinari *i* koji su imali praćenje (744 od 3150 imalo je praćenje uopšte, r. 32–34); autor Bates je zaposlenik VPIS (r. 52–53). Bitno za veterinara pri tumačenju „pozitivne prognoze".
 
 ## Nedostajuća upozorenja
-1. **Ne ostavljaj psa samog / prati ga** — pph-top10.txt r. 13: „Don't leave your pet alone after a potential intoxication … Someone should be watching your dog at all times". Izvor postoji (nivo B), relevantno za odložene znakove (guma 12–18 h, jetra, bubrezi). **Preporučujem dodati** (npr. „Ne ostavljaj psa samog dok ne razgovaraš s veterinarom."). Nije uslov za `spremno-za-veterinara`, ali je sigurnosno korisno.
+1. **Ne ostavljaj psa samog / prati ga** — pph-top10.txt r. 13: „Don't leave your pet alone after a potential intoxication … Someone should be watching your dog at all times". Izvor postoji (nivo B), relevantno za odložene znakove (guma 12–18 h, jetra, bubrezi). **Preporučujem dodati** (npr. „Ne ostavljaj psa samog dok ne razgovaraš s veterinarom."). Nije uslov za `spremno-za-veterinara`, ali je sigurnosno korisno. *(Runda 4: upisano kao pitanje 13 za veterinara; za tekst treba prvo tvrdnja u istraživanju.)*
 2. **Ukloni psa od izvora** i provjeri druge ljubimce — aspca-sta-uraditi.txt r. 10. Opciono.
 3. **Ako je pas povratio, pogledaj ima li ostataka proizvoda** (pomaže proceni količine) — aspca-sta-uraditi.txt r. 12. Opciono.
 4. **Čokoladni kolači mogu sadržavati grožđice ili ksilitol** — PPH (pph-cokolada.txt r. 17). Regionalno korisno (praznični kolači). Opciono.
@@ -129,16 +158,17 @@ Linija = broj linije u `02-nacrt.md`. Datoteke su u `izvori-cache/2026-11-28-tes
 - [ ] T08 — dodati „prsti u grlo ne pomažu i pas te može ujesti" (potvrđeno)?
 - [ ] Ranije javljanje je bolje (Merck čokolada: povraćanje „within 2 hours"; PPH „very soon after") — dodati bez broja?
 - [ ] E967 kao oznaka ksilitola — `NEPROVJERENO — iz opšteg znanja`; nema u kešu (Grep). Pominjati ili ne?
+- [ ] Pitanje 13 — „Ne ostavljaj psa samog dok ne razgovaraš s veterinarom." (PPH; tvrdnja još nije u istraživanju) — dodati ili ne?
 
 **Neslaganja izvora:**
-- [ ] **Ksilitol, početak — PPH „even within 10-15 minutes" (pph-ksilitol.txt r. 17) vs. Merck „within 30 minutes" (merck-ksilitol.txt r. 25).** Nisu kontradiktorni (oba su gornja granica „u roku od"), ali vlasniku treba jedna poruka. Prijedlog recenzenta: „već u prvih pola sata" ili samo „vrlo brzo".
+- [ ] **Ksilitol, početak — PPH „even within 10-15 minutes" (pph-ksilitol.txt r. 17) vs. Merck „within 30 minutes" (merck-ksilitol.txt r. 25).** Nisu kontradiktorni (oba su gornja granica „u roku od"), ali vlasniku treba jedna poruka. Tekst sada: „već u prvih pola sata".
 - [ ] **Ksilitol, jetra — Lovell 2025 vs. Merck prag.** Merck: teško oštećenje/zatajenje kod nekih pasa > 500 mg/kg (r. 23, 48). Lovell 2025 (95 pasa, retrospektivno, sažetak): hepatopatija kod 49,5 %, doza nije povezana s hepatopatijom, nijedno zatajenje; povezanost s znakovima prije dolaska, izostankom izazvanog povraćanja i hipokalemijom. Različiti ishodi (hepatopatija vs. zatajenje). Nacrt piše „kod nekih pasa", bez veze s količinom — potvrdi.
 - [ ] **Grožđe, prognoza — Downs 2026 vs. Merck.** Merck: kad nastane anurija, većina pasa ugine ili bude eutanazirana. Downs 2026 (VPIS, UK): 4,6 % smrtnosti među slučajevima veterinara s praćenjem, „commonly associated with a positive prognosis"; vrsta (svježe/suho), količina i dob statistički povezani s mogućim oštećenjem bubrega. Selektivno praćenje (744/3150), autor iz VPIS. Nacrt ne navodi prognozu ni jedne strane — potvrdi da tako ostaje.
 - [ ] **Grožđe, vrijeme zatajenja bubrega** — ista Merck stranica: 24–48 h, 24–72 h, „within 72 hours". Nacrt: „tokom prva 1–3 dana".
 - [ ] **T09 (mlijeko, ulje, maslac, kućni tretman)** — dvije organizacije nivoa B (PPH, ASPCA), nema nivoa A. Potvrđuješ?
 
 **Sve brojčane vrijednosti u tekstu za vlasnika:**
-- [ ] Ksilitol: znakovi „za 30 minuta" (Merck: within 30 min; PPH: within 10–15 min) — predložena izmjena „već u prvih pola sata".
+- [ ] Ksilitol: znakovi „već u prvih pola sata" (Merck: within 30 min; PPH: within 10–15 min).
 - [ ] Ksilitol, žvakaće gume: „i do 12–18 sati" (Merck: delayed up to 12–18 h).
 - [ ] Ksilitol, jetra: „1–2 dana ili duže" (Merck: ≥ 24–48 h; enzimi rastu već za 4–12 h — nije u tekstu).
 - [ ] Grožđe: povraćanje/proljev „u prvih 6–12 sati" (Merck: within 6–12 h).

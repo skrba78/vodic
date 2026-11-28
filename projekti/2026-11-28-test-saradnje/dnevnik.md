@@ -15,3 +15,5 @@
 | 09:25 | pisac (runda 3) | 01 (r3), 03 (r2), 02 | 02-nacrt.md | gotovo | uskladio s T01–T12; [NEDOSTAJE] uklonjen; 3 stavke klinička praksa; ~314 riječi; odjeljak izmjena prepisan prema stvarnom tekstu |
 | 09:29 | medicinski-recenzent (runda 3) | 01 (r3), 02 (r3), izvori-cache | 03-recenzija.md (runda 3) | vratiti-piscu (sitno) | 40/40; potvrdjeno 33, uz-izmjenu 2, klinicka-praksa 3; netacno/opasno/nedovoljno 0; citati provjereni Grep-om u izvorima; ispravio vlastite propuste iz runde 2 |
 | 09:30 | pisac (runda 3b) | 03-recenzija (r3) | 02-nacrt.md | gotovo | 3 sitne izmjene primijenjene; 'Ne ostavljaj psa samog' NIJE dodat (nema tvrdnje) → pitanje 13 za veterinara |
+| 09:32 | medicinski-recenzent (runda 3, završna potvrda) | 02-nacrt.md | 03-recenzija.md | spremno-za-veterinara | 35 potvrdjeno + 3 klinicka-praksa; 0 netacno/opasno/nedovoljno |
+| 09:32 | orkestrator | 03-recenzija.md | ODOBRENJE.md | ceka-odobrenje | potpis prazan — odluka veterinara; za_objavu: ne (TEST) |
