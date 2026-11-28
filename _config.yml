@@ -1,0 +1,11 @@
+# GitHub Pages (Jekyll) — objavljuje se SAMO javni sadržaj.
+# Interni radni folderi (nacrti, recenzije, pravila agenata) se NE pretvaraju u web stranice.
+# Napomena: ovo ne sakriva datoteke u samom repozitorijumu na github.com (repozitorijum je javan).
+exclude:
+  - projekti/
+  - docs/
+  - predlosci/
+  - alati/
+  - CLAUDE.md
+  - README.md
+  - .gitignore
