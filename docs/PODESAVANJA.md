@@ -50,7 +50,8 @@ Datoteka `.claude/settings.json` u repozitorijumu:
   "permissions": {
     "allow": [
       "Bash(python3 alati/provjeri_odobrenje.py)",
-      "Bash(python3 alati/provjeri_odobrenje.py --otisci:*)"
+      "Bash(python3 alati/provjeri_odobrenje.py --otisci:*)",
+      "Bash(python3 alati/preuzmi_izvor.py:*)"
     ],
     "deny": [
       "mcp__github__merge_pull_request",
@@ -63,9 +64,13 @@ Datoteka `.claude/settings.json` u repozitorijumu:
 }
 ```
 
-**`allow`: samo dvije konkretne komande.**
+**`allow`: samo tri konkretne komande.**
 1. `python3 alati/provjeri_odobrenje.py` tačno tako, bez ičega dodatnog.
 2. `python3 alati/provjeri_odobrenje.py --otisci <folder>` za ispis otisaka.
+3. `python3 alati/preuzmi_izvor.py ...` (opcionalno, možeš je izostaviti) preuzima stručni izvor
+   kao tekst u `izvori-cache/`. Ide **samo** kroz mrežni proksi okruženja, dakle samo do domena
+   koje si dozvolio u koraku 1, i ne zaobilazi zaštite sajtova. Bez ove dozvole Claude će te
+   pitati prije svakog preuzimanja izvora.
 
 Nijedna druga komanda ne dobija dozvolu. Sigurnosna ograničenja ostaju ista.
 
@@ -78,7 +83,7 @@ blokira:
 `deny` samo **dodaje** ograničenja i ništa ne olakšava.
 
 ### Kako odobravaš
-Napiši u chat: **„Odobravam dozvole iz koraka 2“**. Claude tada upisuje datoteku tačno
+Napiši u chat: **„Odobravam dozvole iz koraka 2“** (ili „…bez preuzmi_izvor“ ako treću ne želiš). Claude tada upisuje datoteku tačno
 kako je prikazana, šalje je na radnu granu i javlja ti. Dozvole važe od sljedeće sesije.
 
 ---

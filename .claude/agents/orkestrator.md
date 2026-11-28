@@ -26,6 +26,14 @@ Prije početka uvijek pročitaj: `CLAUDE.md`, odgovarajući proces iz `docs/proc
    pošalji: putanju foldera projekta, tačne ulazne datoteke, očekivanu izlaznu datoteku i
    kriterijume završetka. Ako agent nije registrovan u sesiji, koristi `general-purpose` uz
    uputu: "Pročitaj `.claude/agents/<ime>.md` i radi isključivo prema toj definiciji."
+3a. **Preuzimanje izvora (prije istraživača i recenzenta):** alat `WebFetch` u Cloud okruženju
+   ide mimo mrežnog proksija i ne vidi dozvoljene domene. Zato izvore preuzimaš ti, dozvoljenim
+   putem: `python3 alati/preuzmi_izvor.py <URL> izvori-cache/<id>/<naziv>.txt` ili
+   `python3 alati/preuzmi_izvor.py pubmed <PMID> izvori-cache/<id>/pubmed-<PMID>.txt`
+   (PubMed pretraga: `curl -s "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=..."`).
+   Prvo pitaj istraživača koje URL-ove/PMID-ove treba (ili ih nađi `WebSearch`-om), preuzmi ih,
+   pa mu pošalji listu datoteka. Sajtove sa bot-zaštitom (403/challenge) ne zaobilaziš.
+   `izvori-cache/` je u `.gitignore` (autorska prava) — nikad ga ne commituj.
 4. **Paralelizam:** nezavisne korake (npr. dizajn korica i lektura) pokreni istovremeno;
    zavisne (istraživanje → pisanje → recenzija) redom.
 5. **Provjera izlaza:** nakon svakog agenta otvori izlaznu datoteku i provjeri kriterijume

@@ -43,8 +43,10 @@ Legenda: ✅ agent može otvoriti stranicu · 🛡️ sajt sam blokira automatsk
 | Cornell University College of Veterinary Medicine | www.vet.cornell.edu | ➕ |
 
 ## Kako agenti koriste izvore
-1. Traže preko pretrage (`WebSearch`), a zatim **otvaraju** izvor (`WebFetch`) i bilježe kratak
-   doslovni citat kao dokaz → oznaka `PROVJERENO <datum>`.
+1. Traže preko pretrage (`WebSearch`). Orkestrator **preuzima** izvor kroz dozvoljeni mrežni proksi
+   (`python3 alati/preuzmi_izvor.py`, u `izvori-cache/`, koji se ne objavljuje), a istraživač ga
+   čita i bilježi kratak doslovni citat kao dokaz → oznaka `PROVJERENO <datum>`.
+   (`WebFetch` u Cloud okruženju ide mimo proksija i ne vidi dozvoljene domene — zato skripta.)
 2. Za časopise sa bot-zaštitom: PubMed sažetak (PMID). Ako tvrdnja zavisi od punog teksta koji
    agent ne može otvoriti → `NEPROVJERENO` i stavka ide na **listu za veterinara**.
 3. Udžbenici (BSAVA, Ettinger, Silverstein & Hopper, Plumb's) nisu slobodno dostupni online:

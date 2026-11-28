@@ -3,3 +3,5 @@
 | Vrijeme | Agent | Ulaz | Izlaz | Status | Napomena |
 |---|---|---|---|---|---|
 | 09:17 | prodaja | 00-zadatak.md | 08-ponuda.md | gotovo | 3 varijante cijene, lijevak, 5 FAQ, opcije naplate (ništa aktivirano), 9 odluka za vlasnika |
+| 09:19 | marketing | 00, 08-ponuda.md | 07-marketing.md | gotovo | 3 maila, 3 objave, video skripta; 15 medicinskih rečenica označeno ZA RECENZIJU (nema odobrenih tvrdnji); ništa poslano |
+| 09:19 | lektor | 04-tekst-lektorisan.md (kopija nacrta) | 04-lektura.md + lektorisana kopija | gotovo | 49 izmjena (45 navodnici); 1 izmjena u medicinskoj rečenici [T06] označena za recenzenta; 5 nedoumica |

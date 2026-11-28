@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NACRT — Pas je pojeo ksilitol, grožđe ili čokoladu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Tokeni: docs/dizajn-sistem.md (siva i narandžasto potamnjeni radi AA) */
+:root{
+  --noc:#0E1F29; --noc-2:#152C38; --papir:#F4F2EE; --bijelo:#FFFFFF;
+  --tinta:#16232B; --siva:#56646B; --kost:#C3D2D8;
+  --crveno:#B92B22; --narandzasto:#9A5A08; --zeleno:#2C6E52;
+  --display:"Archivo","Arial Black",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono","Consolas",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--papir);color:var(--tinta);font-family:var(--body);font-size:16px;line-height:1.55}
+
+/* Oznake izvora [Txx] — ostaju u izvornom kodu, sakrivene iz prikaza */
+.izvor{display:none}
+/* Statusne oznake (klinička praksa / NEDOSTAJE) — namjerno vidljive u nacrtu */
+.provjera{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--narandzasto);
+  border:1px dashed var(--narandzasto);border-radius:3px;padding:0 4px;white-space:normal}
+
+/* Vodeni žig */
+.zig{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:50}
+.zig span{font-family:var(--display);font-weight:900;font-size:64px;letter-spacing:.02em;white-space:nowrap;
+  color:rgba(185,43,34,.13);transform:rotate(-35deg);border:6px solid rgba(185,43,34,.13);padding:6px 22px}
+.traka{background:var(--crveno);color:var(--bijelo);font-family:var(--mono);font-weight:600;font-size:12px;
+  letter-spacing:.14em;text-align:center;padding:7px 10px;text-transform:uppercase}
+
+.list{max-width:720px;margin:0 auto;background:var(--bijelo);position:relative}
+header.korica{background:var(--noc);color:var(--bijelo);padding:34px 36px 30px}
+.nadnaslov{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--kost)}
+h1{font-family:var(--display);font-weight:900;font-size:40px;line-height:1.02;letter-spacing:-.02em;margin:12px 0 14px}
+.uvod{font-size:17px;color:#DCE5E9}
+
+main{padding:8px 36px 30px}
+h2{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15;margin:26px 0 10px;
+  padding-top:12px;border-top:2px solid var(--tinta);break-after:avoid}
+h3{font-family:var(--display);font-weight:800;font-size:17px;margin:16px 0 4px;break-after:avoid}
+p{margin:0 0 8px}
+ul{list-style:none;margin:0 0 6px}
+li{position:relative;padding-left:22px;margin-bottom:7px;break-inside:avoid}
+li::before{content:"–";position:absolute;left:4px;color:var(--siva)}
+strong{font-weight:600}
+
+/* Nivo hitnosti: boja + riječ + simbol */
+.nivo{display:inline-block;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.12em;
+  color:var(--bijelo);background:var(--crveno);padding:3px 8px;border-radius:3px;vertical-align:middle;margin-left:8px}
+.blok-hitno{border-left:6px solid var(--crveno);padding:10px 14px 4px;background:#FBEDEC;margin-top:6px}
+.blok-hitno li::before{content:"●";color:var(--crveno);font-size:12px;top:2px}
+.blok-ne li::before{content:"✕";color:var(--crveno);font-weight:600}
+
+/* Potpis dizajna: "nalaz" — otcijepljeni papirić */
+.nalaz{margin:22px 0 0;background:var(--papir);border:1px solid var(--kost);border-top:2px dashed var(--siva);
+  padding:14px 16px;font-size:15px}
+.nalaz-oznaka{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--siva);display:block;margin-bottom:4px}
+footer{padding:12px 36px 24px;font-family:var(--mono);font-size:11px;color:var(--siva)}
+
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+  body{background:var(--bijelo);font-size:11pt}
+  .list{max-width:none}
+  header.korica{padding:24px 28px 22px}
+  h1{font-size:32pt}
+  main{padding:4px 4px 10px}
+  footer{padding:8px 4px 0}
+  .zig span{font-size:58pt}
+}
+@media (max-width:480px){
+  header.korica{padding:26px 20px 22px}
+  h1{font-size:31px}
+  main{padding:4px 20px 24px}
+  footer{padding:10px 20px 20px}
+  .zig span{font-size:34px;border-width:4px}
+}
+</style>
+</head>
+<body>
+<div class="zig" aria-hidden="true"><span>NACRT — NIJE ZA OBJAVU</span></div>
+<div class="traka" role="note">NACRT — NIJE ZA OBJAVU · TEST · čeka veterinarsko odobrenje</div>
+
+<article class="list">
+<header class="korica">
+  <div class="nadnaslov">Digitalni veterinar · Vodič za vlasnike</div>
+  <h1>Pas je pojeo ksilitol, grožđe ili čokoladu</h1>
+  <p class="uvod">Ovaj kratki vodič pomaže ti u prvim minutama.</p>
+</header>
+
+<main>
+<h2>Zašto je opasno</h2>
+
+<h3>Ksilitol</h3>
+<p>Ksilitol je zaslađivač u proizvodima „bez šećera“: žvakaćim gumama, bombonama, mentama, nekim puterima od kikirikija, kolačima i nekim tečnim lijekovima za ljude<span class="izvor"> [T03]</span>.</p>
+<p>Kod psa može naglo oboriti šećer u krvi (hipoglikemija)<span class="izvor"> [T01]</span>. Znakovi mogu početi već za 30 minuta, a kod žvakaćih guma i tek nakon 12–18 sati<span class="izvor"> [T01]</span>. Kod veće količine može teško oštetiti jetru, a to se ponekad vidi tek nakon 1–2 dana ili kasnije<span class="izvor"> [T02]</span>.</p>
+
+<h3>Grožđe i grožđice</h3>
+<p>Mogu izazvati akutno oštećenje bubrega (bubrezi se naglo oštete)<span class="izvor"> [T06]</span>. Nema količine za koju se pouzdano zna da je sigurna<span class="izvor"> [T06]</span>. Povraćanje ili proljev obično počnu u prvih 6–12 sati<span class="izvor"> [T07]</span>. Zatim pas može biti malaksao, ne jede i manje mokri<span class="izvor"> [T07]</span>. Bubrezi mogu otkazati tokom prva 1–3 dana<span class="izvor"> [T07]</span>.</p>
+
+<h3>Čokolada</h3>
+<p>Sadrži teobromin i kofein<span class="izvor"> [T04]</span>. Može izazvati povraćanje, proljev, nemir, drhtanje, napade i poremećaj rada srca<span class="izvor"> [T04]</span>. Znakovi obično počnu u prvih 6–12 sati<span class="izvor"> [T05]</span>.</p>
+
+<h2>Šta radiš odmah <span class="nivo">● ODMAH</span></h2>
+<ul class="blok-hitno">
+  <li><strong>Zovi veterinara odmah</strong>, i kad pas izgleda dobro<span class="izvor"> [T10]</span>.</li>
+  <li>Ako se tvoj veterinar ne javlja, zovi najbližu dežurnu veterinarsku ambulantu <span class="provjera">[klinička praksa autora — čeka potvrdu veterinara]</span>.</li>
+  <li><strong>Ponesi ambalažu</strong> ili ostatke proizvoda, ako je to sigurno za tebe<span class="izvor"> [T10]</span>.</li>
+  <li>Ne čekaj da se pojave znakovi<span class="izvor"> [T10]</span>. Pas se može pogoršati i kad u početku izgleda dobro<span class="izvor"> [T02, T05, T07]</span>.</li>
+</ul>
+
+<h2>Kada je hitno <span class="nivo">● ODMAH</span></h2>
+<ul class="blok-hitno">
+  <li><strong>Nakon ksilitola:</strong> slabost, teturanje, drhtanje ili napad mogu biti znak niskog šećera. Javi odmah. <span class="provjera">[NEDOSTAJE: atomična tvrdnja o znakovima hipoglikemije kod ksilitola — Merck „Xylitol Toxicosis in Dogs“, istraživač da doda]</span></li>
+  <li><strong>Nakon grožđa:</strong> pas mokri malo ili nimalo<span class="izvor"> [T07]</span>. Javi odmah<span class="izvor"> [T10]</span>.</li>
+  <li><strong>Napad, kolaps, ne može stajati ili ne reaguje:</strong> kreni odmah u najbližu ambulantu. Ne čekaj povratni poziv. <span class="provjera">[klinička praksa autora — čeka potvrdu veterinara]</span></li>
+</ul>
+
+<h2>Šta ne radiš</h2>
+<ul class="blok-ne">
+  <li><strong>Ne izazivaj povraćanje na svoju ruku</strong><span class="izvor"> [T08]</span>. To radi veterinar kad procijeni da treba<span class="izvor"> [T08]</span>.</li>
+  <li>Pas može udahnuti povraćeni sadržaj u pluća<span class="izvor"> [T08]</span>.</li>
+  <li><strong>Ne daj so</strong><span class="izvor"> [T08]</span>. Može izazvati teško, ponekad smrtonosno trovanje solju<span class="izvor"> [T08]</span>.</li>
+  <li><strong>Ne daj mlijeko, ulje ni maslac</strong><span class="izvor"> [T09]</span>. Ne neutrališu ove otrove<span class="izvor"> [T09]</span>. Mlijeko može izazvati proljev, a ulje i masnoća mogu pogoršati stanje<span class="izvor"> [T09]</span>.</li>
+  <li><strong>Ne daj nikakve kućne „protuotrove“</strong> bez upute veterinara<span class="izvor"> [T09]</span>.</li>
+</ul>
+
+<h2>Šta reći veterinaru</h2>
+<ul>
+  <li>Šta je pas pojeo — naziv i sastav s ambalaže<span class="izvor"> [T10]</span>.</li>
+  <li>Koliko je otprilike pojeo<span class="izvor"> [T10]</span>.</li>
+  <li>Kada se to desilo<span class="izvor"> [T10]</span>.</li>
+  <li>Koliko pas teži <span class="provjera">[klinička praksa autora — čeka potvrdu veterinara]</span>.</li>
+  <li>Šta si primijetio od tada, npr. povraćanje, nemir, slabost ili teturanje <span class="provjera">[klinička praksa autora — čeka potvrdu veterinara]</span>.</li>
+</ul>
+
+<div class="nalaz">
+  <span class="nalaz-oznaka">Napomena</span>
+  Ovaj vodič ne zamjenjuje pregled kod veterinara. Služi da brže i mirnije reaguješ.
+</div>
+</main>
+
+<footer>NACRT — NIJE ZA OBJAVU · projekat 2026-11-28-test-ostalih-agenata · status: vidi ODOBRENJE.md</footer>
+</article>
+</body>
+</html>

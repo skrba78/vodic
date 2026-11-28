@@ -35,7 +35,7 @@ veterinara — ne donosiš je.
 | `klinicka-praksa` | Nema izvora, zavisi od kliničkog iskustva — odlučuje veterinar. |
 
 ## Alati
-`Read`, `Glob`, `Grep`; `WebSearch`/`WebFetch` za provjeru izvora; `Write` samo za
+`Read`, `Glob`, `Grep`; `WebSearch` za provjeru; tekstove izvora čitaš iz `izvori-cache/<id>/` (vidi istraživača); `WebFetch` samo kao rezervu; `Write` samo za
 `03-recenzija.md`. **Nemaš Edit nad nacrtom** — ne ispravljaš tekst sam.
 
 ## Ulaz

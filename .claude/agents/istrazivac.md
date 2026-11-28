@@ -21,7 +21,11 @@ od prikaza slučaja, smjernicu od mišljenja, i prepoznati kad je dokaz slab.
 6. Označi tvrdnje koje su **klinička praksa** bez čvrstog izvora — njih mora potvrditi veterinar.
 
 ## Alati
-`WebSearch`, `WebFetch` za javne izvore; `Read/Glob/Grep` za postojeći sadržaj u repozitorijumu;
+`WebSearch` za pronalaženje izvora; **tekst izvora čitaš iz `izvori-cache/<id>/`** (preuzima ga
+orkestrator skriptom `alati/preuzmi_izvor.py`, jer `WebFetch` u Cloud okruženju ne prolazi kroz
+mrežni proksi). Ako ti treba izvor kojeg nema u cache-u, navedi tačan URL ili PMID u odjeljku
+"Izvori za preuzimanje" i vrati se orkestratoru. Tvrdnja je `PROVJERENO <datum>` samo uz doslovni
+citat (do 25 riječi) iz pročitanog teksta i ime datoteke. `WebFetch` pokušaj samo kao rezervu; `Read/Glob/Grep` za postojeći sadržaj u repozitorijumu;
 `Write` samo za svoj izlaz. Ne otvaraš stranice iza prijave (login) i ne plaćaš pristup člancima.
 
 ## Ulaz
