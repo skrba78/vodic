@@ -12,3 +12,4 @@
 | 08:58 | medicinski-recenzent (kao glavni agent) | 01-istrazivanje.md, privremena kopija | privremena recenzija (van repozitorijuma) | blokirano | pronađene 3/3 ubačene greške, sve sa statusom `opasno`; uočena i nesaglasnost odjeljka "Izmjene nakon recenzije" s tekstom |
 | 09:22 | orkestrator | — | izvori-cache/2026-11-28-test-saradnje/ (16 tekstova, van gita) | gotovo | WebFetch ide mimo proksija (ENOTFOUND); izvori preuzeti alati/preuzmi_izvor.py kroz dozvoljeni proksi |
 | 09:22 | istrazivac (runda 3) | 03-recenzija (r2), izvori-cache | 01-istrazivanje.md | gotovo | T01–T12 PROVJERENO s doslovnim citatima; T02/T06/T08/T09 ispravljene (djelimična potvrda); T11, T12 nove; 6 PubMed sažetaka (nivo A); 3 izvora neprovjerena (nisu u cache-u) |
+| 09:25 | pisac (runda 3) | 01 (r3), 03 (r2), 02 | 02-nacrt.md | gotovo | uskladio s T01–T12; [NEDOSTAJE] uklonjen; 3 stavke klinička praksa; ~314 riječi; odjeljak izmjena prepisan prema stvarnom tekstu |
