@@ -22,7 +22,7 @@
   :root {
     --noc: #0E1F29;
     --tinta: #16232B;
-    --siva: #56646B;      /* potamnjena siva iz dizajn sistema, 6,0:1 na bijelom */
+    --siva: #56646B;      /* potamnjena siva iz dizajn sistema, 6,1:1 na bijelom */
     --kost: #C3D2D8;
     --papir: #F4F2EE;
     --zeleno: #2C6E52;
@@ -63,6 +63,7 @@
     border: 0.5pt solid var(--linija);
     display: flex;
     flex-direction: column;
+    justify-content: space-between;  /* kraći sadržaj se ravnomjerno rasporedi po listu */
   }
 
   /* ---------- zaglavlje ---------- */
@@ -100,7 +101,7 @@
     font-size: 8pt;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--kost);       /* 11,6:1 na noc */
+    color: var(--kost);       /* 10,9:1 na noc */
   }
 
   /* ---------- naslovni dio ---------- */
@@ -217,7 +218,7 @@
     font-size: 8pt;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--siva);   /* 5,3:1 na papiru */
+    color: var(--siva);   /* 5,5:1 na papiru */
     margin: 0;
   }
   .kod {
@@ -315,7 +316,6 @@
 
   /* ---------- podnožje ---------- */
   .podnozje {
-    margin-top: auto;
     padding: 4mm 14mm 5mm;
     text-align: center;
   }
