@@ -322,6 +322,7 @@ var KONFIG = {
   // ---------- Nalog ----------
 
   function nalog() {
+    var stranicaAktivacije = document.body.getAttribute('data-stranica') === 'aktivacija';
     var glavna = document.getElementById('poruka-glavna');
     var odjavljen = document.getElementById('odjavljen');
     var prijavljen = document.getElementById('prijavljen');
@@ -377,7 +378,8 @@ var KONFIG = {
         }
         prijavljen.hidden = true;
         odjavljen.hidden = false;
-        document.getElementById('napomena-kupovina').hidden = !kupovinaNastavak;
+        var nk = document.getElementById('napomena-kupovina');
+        if (nk) nk.hidden = !kupovinaNastavak;
         if (res.status !== 401) poruka(glavna, 'Ne mogu provjeriti prijavu. ' + porukaGreske(res), 'greska');
         return false;
       });
@@ -406,11 +408,13 @@ var KONFIG = {
       otvori.hidden = !prava.vodic;
       otvori.querySelector('a').setAttribute('href', KONFIG.VODIC_URL);
 
-      prikaziPoklone(Array.isArray(ja.pokloni) ? ja.pokloni : []);
+      if (document.getElementById('pokloni')) prikaziPoklone(Array.isArray(ja.pokloni) ? ja.pokloni : []);
 
       // Nastavak kupovine nakon prijave
       var box = document.getElementById('nastavak-kupovine');
-      if (kupovinaNastavak) {
+      if (!box) {
+        /* stranica aktiviraj.html nema nastavak kupovine */
+      } else if (kupovinaNastavak) {
         box.hidden = false;
         var akcija = document.getElementById('nastavak-akcija');
         akcija.textContent = '';
@@ -427,7 +431,7 @@ var KONFIG = {
         box.hidden = true;
       }
 
-      if (window.location.hash === '#aktiviraj') document.getElementById('a-kod').focus();
+      if (window.location.hash === '#aktiviraj' || stranicaAktivacije) document.getElementById('a-kod').focus();
     }
 
     var STATUSI = {
@@ -558,5 +562,5 @@ var KONFIG = {
   // ---------- Pokretanje ----------
   var stranica = document.body && document.body.getAttribute('data-stranica');
   if (stranica === 'landing') landing();
-  else if (stranica === 'nalog') nalog();
+  else if (stranica === 'nalog' || stranica === 'aktivacija') nalog();
 })();
