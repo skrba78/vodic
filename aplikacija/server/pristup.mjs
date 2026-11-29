@@ -7,6 +7,20 @@ export function jeBonusPeriod(placenoU, konfig) {
   return t >= Date.parse(konfig.BONUS_OD) && t <= Date.parse(konfig.BONUS_DO);
 }
 
+/**
+ * Vrijeme mjerodavno za bonus (u korist kupca): najranije od vremena ispunjenja, Stripe `created`
+ * vremena Checkout sesije (kupac je započeo plaćanje) i, za webhook, `event.created`.
+ * Vrijednosti dolaze od Stripea (potpisan webhook ili API odgovor), ne od kupca.
+ */
+export function vrijemeZaBonus(sadaIso, sesijaCreated, eventCreated) {
+  let t = new Date(sadaIso).getTime();
+  for (const s of [sesijaCreated, eventCreated]) {
+    const n = Number(s);
+    if (Number.isFinite(n) && n > 0) t = Math.min(t, n * 1000);
+  }
+  return new Date(t).toISOString();
+}
+
 export function napraviPristup(db, konfig, sat, pokloni, log = console) {
   function imaPravo(korisnikId, proizvod) {
     return !!db.prepare('SELECT 1 FROM prava WHERE korisnik_id = ? AND proizvod = ?').get(korisnikId, proizvod);
@@ -25,7 +39,7 @@ export function napraviPristup(db, konfig, sat, pokloni, log = console) {
    * samo prvi poziv mijenja status 'otvorena' → 'placeno' i dodjeljuje pravo / pravi poklon.
    * Vraća { ishod: 'ispunjeno'|'vec-ispunjeno'|'nije-placeno'|'nepoznata'|'neslaganje', kupovinaId? }.
    */
-  async function ispuni(sesija) {
+  async function ispuni(sesija, { eventCreated } = {}) {
     if (!sesija || typeof sesija.id !== 'string') return { ishod: 'nepoznata' };
     if (sesija.payment_status !== 'paid') return { ishod: 'nije-placeno' };
     const kupovina = db.prepare('SELECT * FROM kupovine WHERE stripe_session_id = ?').get(sesija.id);
@@ -39,7 +53,7 @@ export function napraviPristup(db, konfig, sat, pokloni, log = console) {
     }
 
     const placenoU = sat().toISOString();
-    const bonus = jeBonusPeriod(placenoU, konfig);
+    const bonus = jeBonusPeriod(vrijemeZaBonus(placenoU, sesija.created, eventCreated), konfig);
     const rez = transakcija(db, () => {
       const upd = db.prepare(`UPDATE kupovine SET status = 'placeno', placeno_u = ?, poklon_ime = NULL, poklon_poruka = NULL
         WHERE id = ? AND status = 'otvorena'`).run(placenoU, kupovina.id);

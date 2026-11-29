@@ -193,7 +193,7 @@ export function napraviAplikaciju(konfig, opcije = {}) {
       let dogadjaj;
       try { dogadjaj = JSON.parse(sirovo.toString('utf8')); } catch { return posaljiJson(res, 400, { greska: 'Neispravan JSON.' }); }
       if (dogadjaj?.type === 'checkout.session.completed' || dogadjaj?.type === 'checkout.session.async_payment_succeeded') {
-        const r = await pristup.ispuni(dogadjaj.data?.object);
+        const r = await pristup.ispuni(dogadjaj.data?.object, { eventCreated: dogadjaj.created });
         if (r.ishod === 'nepoznata') log.error('[webhook] sesija nije pronađena u bazi; zanemareno');
       }
       posaljiJson(res, 200, { received: true });

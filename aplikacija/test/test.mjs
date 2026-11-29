@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto';
 import { pokreniLazniStripe } from './lazni-stripe.mjs';
 import { napraviAplikaciju } from '../server/server.mjs';
 import { provjeriKonfiguraciju, ucitajKonfiguraciju, GreskaKonfiguracije } from '../server/konfiguracija.mjs';
-import { jeBonusPeriod } from '../server/pristup.mjs';
+import { jeBonusPeriod, vrijemeZaBonus } from '../server/pristup.mjs';
 import { generisiKod, normalizujKod, hashKoda, popuniSablon, ABECEDA } from '../server/pokloni.mjs';
 import { provjeriPotpis, potpisi } from '../server/stripe.mjs';
 import { provjeriProjekat } from '../server/odobrenje.mjs';
@@ -90,7 +90,7 @@ const izvuciKod = (poklonId) => {
 
 before(async () => {
   tmp = mkdtempSync(resolve(tmpdir(), 'dsv-test-'));
-  stripe = await pokreniLazniStripe({ webhookTajna: WHSEC });
+  stripe = await pokreniLazniStripe({ webhookTajna: WHSEC, sat });
   const port = await slobodanPort();
   BASE = `http://127.0.0.1:${port}`;
   konfig = provjeriKonfiguraciju({
@@ -458,6 +458,40 @@ test('bonus samo u decembru (1.–31. 12. 2026. Europe/Sarajevo), granice uklju�
   assert.deepEqual(await prava('b2@primjer.test', '2026-11-30T23:00:00Z'), ['bonus_praznici', 'vodic']);
   assert.deepEqual(await prava('b3@primjer.test', '2026-12-31T22:59:59Z'), ['bonus_praznici', 'vodic']);
   assert.deepEqual(await prava('b4@primjer.test', '2027-01-01T08:00:00Z'), ['vodic']);
+  trenutno = new Date('2026-11-29T12:00:00Z');
+});
+
+test('bonus u korist kupca: mjerodavno je najranije od Stripe created i vremena ispunjenja', async () => {
+  assert.equal(vrijemeZaBonus('2027-01-01T00:05:00.000Z', Date.parse('2026-12-31T22:58:00Z') / 1000), '2026-12-31T22:58:00.000Z');
+  assert.equal(vrijemeZaBonus('2026-12-10T10:00:00.000Z', undefined, 'x'), '2026-12-10T10:00:00.000Z');
+  const kid = (email) => app.db.prepare('SELECT id FROM korisnici WHERE email = ?').get(email).id;
+  const pravaOf = (email) => app.db.prepare('SELECT proizvod FROM prava WHERE korisnik_id = ? ORDER BY proizvod').all(kid(email)).map((r) => r.proizvod);
+  const kasna = async (email, kreirano, ispunjeno, nacin) => {
+    trenutno = new Date(kreirano);
+    const k = await noviKorisnik(email);
+    const r = await k.post('/api/kupovina', { tip: 'sebe' });
+    const id = (await r.json()).url.split('/').pop();
+    assert.equal(stripe.sesije.get(id).created, Math.floor(Date.parse(kreirano) / 1000));
+    trenutno = new Date(ispunjeno);
+    stripe.zavrsiPlacanje(id);
+    if (nacin === 'webhook') assert.equal((await stripe.posaljiWebhook(BASE, id)).status, 200);
+    else assert.equal((await k.get(`/api/kupovina/potvrda?session_id=${id}`)).headers.get('location'), '/nalog.html?kupovina=ok');
+    return pravaOf(email);
+  };
+  // sesija 31. 12. 23:58 Sarajevo, ispunjena 1. 1. 01:05 Sarajevo → ima bonus (potvrda i webhook)
+  assert.deepEqual(await kasna('kasno1@primjer.test', '2026-12-31T22:58:00Z', '2027-01-01T00:05:00Z', 'potvrda'), ['bonus_praznici', 'vodic']);
+  assert.deepEqual(await kasna('kasno2@primjer.test', '2026-12-31T22:58:00Z', '2027-01-01T00:05:00Z', 'webhook'), ['bonus_praznici', 'vodic']);
+  // sesija kreirana 1. 1. → nema bonusa
+  assert.deepEqual(await kasna('kasno3@primjer.test', '2027-01-01T00:01:00Z', '2027-01-01T00:05:00Z', 'webhook'), ['vodic']);
+  // poklon: ukljucuje_bonus prati isto pravilo
+  trenutno = new Date('2026-12-31T22:58:00Z');
+  const kp = await noviKorisnik('kasno-poklon@primjer.test');
+  const id = (await (await kp.post('/api/kupovina', { tip: 'poklon' })).json()).url.split('/').pop();
+  trenutno = new Date('2027-01-01T00:05:00Z');
+  stripe.zavrsiPlacanje(id);
+  await stripe.posaljiWebhook(BASE, id);
+  const p = app.db.prepare('SELECT p.ukljucuje_bonus b FROM pokloni p JOIN kupovine k ON k.id = p.kupovina_id WHERE k.stripe_session_id = ?').get(id);
+  assert.equal(p.b, 1);
   trenutno = new Date('2026-11-29T12:00:00Z');
 });
 

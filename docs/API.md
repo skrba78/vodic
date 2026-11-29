@@ -54,7 +54,7 @@ aplikacija/
 - Aktivacija: `UPDATE pokloni SET iskoristen_u=?, iskoristio_korisnik_id=? WHERE kod_hash=? AND iskoristen_u IS NULL AND vazi_do>?`, a uspjeh samo ako je `changes===1`, u istoj transakciji s dodjelom prava
 
 ## 5. Pravilo za bonus
-Kupovina ima pravo na bonus ako je `placeno_u` u intervalu `[BONUS_OD, BONUS_DO]`. Kod poklona,
+Kupovina ima pravo na bonus ako je najranije od vremena ispunjenja (`placeno_u`), Stripe `created` vremena Checkout sesije i (za webhook) `event.created` u intervalu `[BONUS_OD, BONUS_DO]` (u korist kupca: zakašnjela potvrda oko ponoći ne uskraćuje bonus). Kod poklona,
 bonus prati vaučer (`ukljucuje_bonus`): primalac ga dobija i ako aktivira kasnije.
 Ruta `/bonus/*` dodatno traži `BONUS_OBJAVLJEN=da`. Dodjela prava se bilježi uvijek, a prikaz tek nakon objave.
 

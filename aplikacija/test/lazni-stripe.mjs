@@ -20,7 +20,8 @@ function izForme(tekst) {
   return rez;
 }
 
-export async function pokreniLazniStripe({ webhookTajna }) {
+export async function pokreniLazniStripe({ webhookTajna, sat = () => new Date() }) {
+  const sekunde = () => Math.floor(sat().getTime() / 1000);
   const sesije = new Map();
   const zahtjevi = [];
   let osnova = '';
@@ -42,7 +43,7 @@ export async function pokreniLazniStripe({ webhookTajna }) {
         if (p.mode !== 'payment' || !stavka?.price_data?.unit_amount) return json(400, { error: { message: 'missing params' } });
         const id = `cs_test_${randomBytes(12).toString('hex')}`;
         const sesija = {
-          id, object: 'checkout.session', mode: p.mode, status: 'open', payment_status: 'unpaid',
+          id, object: 'checkout.session', created: sekunde(), mode: p.mode, status: 'open', payment_status: 'unpaid',
           amount_total: Number(stavka.price_data.unit_amount) * Number(stavka.quantity || 1),
           currency: stavka.price_data.currency, metadata: p.metadata || {},
           client_reference_id: p.client_reference_id || null,
@@ -80,7 +81,7 @@ export async function pokreniLazniStripe({ webhookTajna }) {
    */
   async function posaljiWebhook(appUrl, id, { potpis = 'ispravan', tip = 'checkout.session.completed' } = {}) {
     const s = sesije.get(id);
-    const dogadjaj = { id: `evt_${randomBytes(8).toString('hex')}`, object: 'event', type: tip, created: Math.floor(Date.now() / 1000), data: { object: javno(s) } };
+    const dogadjaj = { id: `evt_${randomBytes(8).toString('hex')}`, object: 'event', type: tip, created: sekunde(), data: { object: javno(s) } };
     const tijelo = JSON.stringify(dogadjaj);
     const zaglavlja = { 'Content-Type': 'application/json' };
     if (potpis === 'ispravan') zaglavlja['Stripe-Signature'] = potpisi(tijelo, webhookTajna);
