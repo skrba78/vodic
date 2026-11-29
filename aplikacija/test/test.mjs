@@ -549,7 +549,7 @@ test('kapija odobrenja: produkcija odbija start dok stvarni sadržaj nije odobre
   assert.equal(r.slusa, false);
   assert.equal(r.kod, 3);
   assert.match(r.izlaz, /KAPIJA ODOBRENJA/);
-  assert.match(r.izlaz, /2026-11-29-interaktivni-vodic: status je 'nacrt'/);
+  assert.match(r.izlaz, /2026-11-29-interaktivni-vodic: status je '(?!odobreno)[a-z-]+', a za serviranje mora biti 'odobreno'/);
   assert.deepEqual(readFileSync(stvarno), prije, 'stvarni ODOBRENJE.md nije diran');
 });
 

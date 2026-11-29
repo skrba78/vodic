@@ -89,7 +89,10 @@ def provjeri_projekat(folder: Path):
         if not otisci:
             blokade.append("status 'odobreno' bez liste 'odobrene_datoteke'")
         for ime, ocekivan in otisci.items():
-            p = folder / ime
+            p = (folder / ime).resolve()
+            if KORIJEN.resolve() not in p.parents:
+                blokade.append(f"nedozvoljena putanja (van repozitorijuma): {ime}")
+                continue
             if not p.exists():
                 blokade.append(f"odobrena datoteka ne postoji: {ime}")
             elif not ocekivan:

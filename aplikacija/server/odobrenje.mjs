@@ -58,7 +58,10 @@ export function provjeriProjekat(folder) {
   if (!otisci.size) blokade.push("status 'odobreno' bez liste 'odobrene_datoteke'");
   for (const [ime, ocekivan] of otisci) {
     const p = resolve(folder, ime);
-    if (!p.startsWith(resolve(folder) + '/')) { blokade.push(`nedozvoljena putanja: ${ime}`); continue; }
+    // Dozvoljeno: datoteke unutar repozitorijuma (projekti/<id>/ je dva nivoa ispod korijena), npr.
+    // ../../aplikacija/zasticeno/vodic/sadrzaj/psi.json. Sve van korijena repozitorijuma se odbija.
+    const korijen = resolve(folder, '..', '..');
+    if (!p.startsWith(korijen + '/')) { blokade.push(`nedozvoljena putanja: ${ime}`); continue; }
     if (!existsSync(p)) blokade.push(`odobrena datoteka ne postoji: ${ime}`);
     else if (!ocekivan) blokade.push(`nema upisanog otiska za ${ime}`);
     else if (createHash('sha256').update(readFileSync(p)).digest('hex') !== ocekivan)
