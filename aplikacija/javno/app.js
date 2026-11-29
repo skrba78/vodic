@@ -499,7 +499,7 @@ var KONFIG = {
             if (ok) {
               poruka(p, '', null);
               poruka(glavna, id === 'obrazac-registracija' ? 'Nalog je napravljen i prijavljen/a si.' : 'Prijavljen/a si.', 'uspjeh');
-              document.getElementById('naslov').focus();
+              document.getElementById(stranicaAktivacije ? 'a-kod' : 'naslov').focus();
             } else {
               poruka(p, 'Server je prihvatio zahtjev, ali prijava nije potvrđena. Provjeri da preglednik dozvoljava kolačiće i pokušaj ponovo.', 'greska');
             }
