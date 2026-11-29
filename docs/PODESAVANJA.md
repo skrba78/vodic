@@ -9,6 +9,8 @@ Svaki korak radiš jednom. Uz svaki je napisano **da li je već urađen**. Ne tr
 | 3 | Zaštita `main` grane na GitHubu | ⏳ radiš ti na GitHubu |
 | 4 | Provjera GitHub Pages izvora | ⏳ radiš ti na GitHubu (2 minute) |
 | 5 | Pokretanje sesija u okruženju „vodic“ | ℹ️ svaki put pri novoj sesiji |
+| 6 | Stripe testni ključ | ⏳ ti (bez stvarne naplate) |
+| 7 | Hosting za aplikaciju | ⏳ tvoja odluka |
 
 ---
 
@@ -152,3 +154,34 @@ granama, iako nisu na web stranici. Dvije opcije za kasnije (odluka je tvoja):
 1. Na claude.ai/code izaberi repozitorijum **skrba78/vodic**.
 2. Izaberi okruženje **vodic** (ne „Default“), da istraživač ima pristup izvorima.
 3. Radi na radnoj grani; spajanje na `main` radiš samo ti (korak 3).
+
+---
+
+## Korak 6: Stripe, samo testni način ⏳ (decembarska kampanja)
+
+Aplikacija je napravljena tako da **odbija ključ za stvarnu naplatu** (`sk_live_…`). Treba ti samo testni ključ.
+
+1. Prijavi se na https://dashboard.stripe.com (ili napravi nalog; za testni način ne trebaju podaci o firmi ni banci).
+2. Gore desno uključi **Test mode** („Testni način“, narandžasta oznaka).
+3. Lijevo: **Developers → API keys**.
+4. Kopiraj **Secret key** koji počinje sa `sk_test_`. **Nikad ga ne lijepi u chat.**
+5. Kad ti Claude ponudi siguran obrazac („credential“ za `api.stripe.com`), zalijepi ključ tamo.
+   Ključ tada čuva okruženje „vodic“ i ubacuje ga u pozive prema Stripeu. Claude ga nikad ne vidi,
+   a nema ga ni u repozitorijumu.
+6. Testne kartice: `4242 4242 4242 4242`, bilo koji budući datum, bilo koji CVC.
+
+**Webhook** (Stripe javlja serveru da je plaćeno) radi tek kad aplikacija ima javnu adresu (hosting, korak 7).
+Do tada aplikacija potvrđuje plaćanje provjerom sesije nakon povratka sa Stripea.
+
+## Korak 7: Hosting aplikacije ⏳ (odluka)
+
+GitHub Pages služi samo statične stranice. **Nalozi, naplata i poklon-kodovi traže server.** Opcije
+(sve su novi eksterni servisi, pa je odluka tvoja; ništa nije aktivirano):
+
+| Opcija | Za | Protiv |
+|---|---|---|
+| Mali VPS u EU (npr. Hetzner) | puna kontrola, podaci u EU, jeftino | održavanje servera |
+| Render / Railway / Fly.io | jednostavno postavljanje Node aplikacije | podaci često van EU, mjesečni trošak |
+| Prepisati na „serverless“ (Cloudflare Workers + D1) | skoro besplatno, brzo | dodatni posao programiranja |
+
+Preporuka za početak: VPS u EU. Aplikacija tada radi bez promjena i podaci kupaca ostaju u EU (GDPR).

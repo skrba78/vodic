@@ -73,22 +73,17 @@ dokumenata iz ordinacije.
 1 brand kit (ID kAHWY-lRwTk, naziv nije vraćen). Za dosljedan dizajn preporuka je da u njega upišeš
 boje i fontove iz `docs/dizajn-sistem.md` (radiš ti u Canvi ili, uz tvoju dozvolu, agent).
 
-## 3. Šta možemo iskoristiti za pakete 39 / 69 / 89 EUR (prijedlog)
+## 3. Upotreba za ponudu (ažurirano 2026-11-29, vidi `docs/PONUDA-DECEMBAR-2026.md`)
 
-Sadržaj paketa je tvoja odluka. Ovo je samo mapiranje postojećih dizajna na moguće komponente.
-
-| Komponenta | Postojeći dizajn kao osnova | Napomena |
+| Proizvod | Postojeći dizajn kao osnova | Napomena |
 |---|---|---|
-| E-book (A4, 30+ strana) | kupljeni predlošci 2, 3, 4 (prelom) | tekst naš, jezik naš, tvoj brend |
-| Kratki vodič / lead magnet (15 str.) | „Hitno ili može da sačeka? (korigovano)“ | medicinski sadržaj prolazi provjeru (faza 1, etapa 1.1) |
-| Poster ili ček-lista za frižider | Poster 2 (prelom) | npr. „Semafor simptoma“ na jednoj strani |
-| Video lekcije (kurs) | — (Canva izvozi MP4) | nema postojećeg dizajna |
-| Vizitka / QR za ordinaciju | Business Card | samo ako želiš promociju u ordinaciji |
+| **Besplatni e-book „Hitno ili može da sačeka?“ (0 EUR)** | „Hitno ili može da sačeka? (korigovano)“ | tekst je na medicinskoj provjeri (`projekti/2026-11-29-ebook-hitno/`); nakon odobrenja se ispravke unose u Canvu i izvozi PDF |
+| **Interaktivni vodič, 49 EUR**: checklist za frižider, vodič za kućnu apoteku (PDF dijelovi) | Poster 2 (prelom) i kupljeni predlošci (prelom) | interaktivni dio je web aplikacija, a ne Canva |
+| **Poklon-vaučer (PDF)** | — | generiše ga server iz HTML šablona; Canva nije potrebna |
+| **Bonus „Praznici bez opasnosti“** (PDF 8–12 str.) | kupljeni predložak (prelom) | ne oglašava se prije odobrenja |
+| Grafike za kampanju | — | Canva: `resize-design` i kopije, uz tvoju dozvolu |
 
-Mogući raspored (za razgovor):
-- **39 EUR:** e-book PDF + ček-lista.
-- **69 EUR:** e-book + vodič „Hitno“ u printabilnoj verziji + 2–3 postera.
-- **89 EUR:** sve iz 69 + video kurs prve pomoći, kad bude snimljen.
+Paketi od 69 i 89 EUR prelaze u narednu fazu.
 
 ## 4. Šta Design Agent (`dizajner`) može i šta treba podesiti
 

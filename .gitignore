@@ -4,3 +4,8 @@ kontrolni-test/
 **/*kontrolni-test*
 **/*KONTROLNI-TEST*
 izvori-cache/
+# Aplikacija: tajne, baza, generisani vaučeri (lični podaci) — nikad u git
+aplikacija/.env
+aplikacija/podaci/
+*.sqlite
+*.sqlite-*

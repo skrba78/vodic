@@ -6,6 +6,7 @@ exclude:
   - docs/
   - predlosci/
   - alati/
+  - aplikacija/
   - CLAUDE.md
   - README.md
   - .gitignore

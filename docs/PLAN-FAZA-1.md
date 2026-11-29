@@ -1,5 +1,9 @@
 # Plan faze 1: „Hitno ili može čekati?“ kao profesionalni digitalni proizvod
 
+**Ažurirano 2026-11-29:** faza 1 je sada dio decembarske ponude (`docs/PONUDA-DECEMBAR-2026.md`):
+sadržaj alata postaje dio plaćenog interaktivnog vodiča (49 EUR, psi i mačke), a etapa 1.1 se izvodi u
+`projekti/2026-11-29-interaktivni-vodic/`.
+
 **Status:** prijedlog, čeka tvoju potvrdu. Postojeća javna stranica `hitno-ili-moze-cekati.html`
 se ne mijenja dok ne odobriš plan i konačnu verziju.
 

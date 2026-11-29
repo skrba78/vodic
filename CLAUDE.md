@@ -60,6 +60,7 @@ provjeravaju i oblikuju sadržaj. **Konačnu stručnu odluku uvijek donosi veter
 | `prodaja` | Ponuda, cijene, prodajni lijevak (samo prijedlozi). |
 | `qa-kontrola` | Tehnička i završna kontrola kvaliteta. |
 | `uskladjenost` | Pravna i etička usklađenost, privatnost, disclaimeri. |
+| `programer` | Server aplikacije: nalozi, Stripe (samo test), vaučeri, provjera pristupa (`docs/API.md`). |
 
 **Važno o koordinaciji:** podagenti u Claude Code **ne mogu pozivati druge podagente**.
 Koordinaciju radi glavna sesija u ulozi orkestratora (vidi odjeljak 7). Agenti međusobno
@@ -69,7 +70,7 @@ Koordinaciju radi glavna sesija u ulozi orkestratora (vidi odjeljak 7). Agenti m
 
 ```
 CLAUDE.md                     ← ovaj dokument
-.claude/agents/               ← definicije 11 agenata
+.claude/agents/               ← definicije 12 agenata
 .claude/commands/             ← komande za vlasnika (/novi-projekat, /status, ...)
 docs/PRIRUCNIK.md             ← korisnički priručnik (bez programiranja)
 docs/procesi/                 ← 7 ponovljivih radnih procesa
@@ -78,6 +79,8 @@ docs/STATUS-INTEGRACIJA.md    ← šta radi, šta je planirano
 predlosci/                    ← obrasci (zadatak, istraživanje, recenzija, odobrenje...)
 projekti/<id>/                ← jedan folder po zadatku/proizvodu (radni prostor agenata)
 alati/                        ← skripte bez zavisnosti (provjera odobrenja i sl.)
+aplikacija/                   ← web aplikacija (server, stranice, zaštićeni sadržaj) — docs/API.md
+docs/PONUDA-DECEMBAR-2026.md  ← izvor istine za cijene, proizvode i poruke
 hitno-ili-moze-cekati.html    ← postojeća javna stranica (ne dirati bez zadatka)
 ```
 
