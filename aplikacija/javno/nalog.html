@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moj nalog — Dr. Škrbić Vet</title>
+<meta name="description" content="Prijava, registracija, pristup vodiču, kupljeni poklon-vaučeri i aktivacija poklon-koda. Vodič ne zamjenjuje pregled kod veterinara.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://primjer.example/nalog.html">
+<meta name="theme-color" content="#0E1F29">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bs_BA">
+<meta property="og:site_name" content="Dr. Škrbić Vet">
+<meta property="og:title" content="Moj nalog — Dr. Škrbić Vet">
+<meta property="og:description" content="Prijava, pristup vodiču i aktivacija poklon-koda.">
+<meta property="og:url" content="https://primjer.example/nalog.html">
+<meta property="og:image" content="https://primjer.example/og-slika.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1F29'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 10v12M10 16h12' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+<script src="app.js" defer></script>
+</head>
+<body data-stranica="nalog">
+<a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+<p class="traka-nacrt" role="note">NACRT — NIJE ZA OBJAVU · TESTNI NAČIN PLAĆANJA</p>
+
+<header class="zaglavlje">
+  <div class="omot">
+    <a class="logo" href="index.html" aria-label="Dr. Škrbić Vet — početna">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 9v14M9 16h14" stroke="currentColor" stroke-width="4"/></svg>
+      Dr. Škrbić Vet
+    </a>
+    <nav aria-label="Glavna navigacija"><a href="index.html">Početna</a></nav>
+  </div>
+</header>
+
+<main id="sadrzaj" class="omot">
+  <section aria-labelledby="naslov">
+    <h1 id="naslov" tabindex="-1">Moj nalog</h1>
+    <div class="poruka" id="poruka-glavna" aria-live="polite"></div>
+    <p id="ucitavanje" class="sitno">Provjeravam prijavu…</p>
+
+    <!-- Odjavljen korisnik -->
+    <div id="odjavljen" hidden>
+      <p id="napomena-kupovina" class="poruka info" hidden>Za kupovinu se prvo prijavi ili napravi nalog. Nakon toga nastavljaš na plaćanje.</p>
+      <p id="napomena-aktivacija" class="sitno">Imaš poklon-kod? Prijavi se ili napravi nalog, pa ga aktiviraj ovdje.</p>
+      <nav class="kartice-tabovi" aria-label="Prijava ili registracija">
+        <a href="#prijava" data-tab="prijava">Prijava</a>
+        <a href="#registracija" data-tab="registracija">Novi nalog</a>
+      </nav>
+
+      <form class="obrazac" id="obrazac-prijava" data-panel="prijava" novalidate aria-labelledby="n-prijava">
+        <h2 id="n-prijava">Prijava</h2>
+        <div class="polje">
+          <label for="p-email">E-mail adresa</label>
+          <input id="p-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="polje">
+          <label for="p-lozinka">Lozinka</label>
+          <input id="p-lozinka" name="lozinka" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="dugme" type="submit">Prijavi se</button>
+        <div class="poruka" data-poruka aria-live="polite"></div>
+      </form>
+
+      <form class="obrazac" id="obrazac-registracija" data-panel="registracija" hidden novalidate aria-labelledby="n-registracija">
+        <h2 id="n-registracija">Novi nalog</h2>
+        <div class="polje">
+          <label for="r-email">E-mail adresa</label>
+          <input id="r-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="polje">
+          <label for="r-lozinka">Lozinka</label>
+          <input id="r-lozinka" name="lozinka" type="password" autocomplete="new-password" minlength="10" required aria-describedby="r-lozinka-pomoc">
+          <span class="pomoc" id="r-lozinka-pomoc">Najmanje 10 znakova.</span>
+        </div>
+        <div class="potvrda">
+          <input id="r-saglasnost" name="saglasnost" type="checkbox" required>
+          <label for="r-saglasnost">Pročitao/la sam <a href="privatnost.html">politiku privatnosti</a> i <a href="uslovi.html">uslove prodaje</a>. <span class="oznaka-nacrt">[tekst potvrđuje uskladjenost]</span></label>
+        </div>
+        <button class="dugme" type="submit">Napravi nalog</button>
+        <div class="poruka" data-poruka aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- Prijavljen korisnik -->
+    <div id="prijavljen" hidden>
+      <p>Prijavljen/a si kao <strong id="moj-email"></strong>.
+        <button class="dugme-link" type="button" id="dugme-odjava">Odjavi se</button></p>
+
+      <div id="nastavak-kupovine" class="obrazac" hidden>
+        <h2>Nastavi kupovinu</h2>
+        <p id="nastavak-opis"></p>
+        <div class="dugmad" id="nastavak-akcija"></div>
+        <div class="poruka" data-poruka aria-live="polite"></div>
+      </div>
+
+      <h2>Moj pristup</h2>
+      <ul class="prava" id="lista-prava"></ul>
+      <p id="otvori-vodic" hidden><a class="dugme" href="/vodic/">Otvori vodič</a></p>
+      <p class="sitno">Vodič ne zamjenjuje pregled kod veterinara.</p>
+
+      <h2>Kupljeni pokloni</h2>
+      <p class="sitno">Pun kod je samo u PDF vaučeru. Ovdje se prikazuju zadnja 4 znaka.</p>
+      <div id="pokloni"></div>
+
+      <form class="obrazac" id="obrazac-aktiviraj" novalidate aria-labelledby="n-aktiviraj">
+        <h2 id="n-aktiviraj">Aktiviraj poklon-kod</h2>
+        <div class="polje">
+          <label for="a-kod">Kod s vaučera</label>
+          <input id="a-kod" name="kod" type="text" class="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DSV-XXXX-XXXX-XXXX" required aria-describedby="a-kod-pomoc">
+          <span class="pomoc" id="a-kod-pomoc">Kod se može iskoristiti samo jednom. Broj pokušaja je ograničen.</span>
+        </div>
+        <button class="dugme" type="submit">Aktiviraj</button>
+        <div class="poruka" data-poruka aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="podnozje">
+  <div class="omot">
+    <p>Sadržaji Dr. Škrbić Vet služe opštoj edukaciji vlasnika pasa i mačaka. Vodič ne zamjenjuje pregled kod veterinara.</p>
+    <ul>
+      <li><a href="privatnost.html">Politika privatnosti</a></li>
+      <li><a href="uslovi.html">Uslovi prodaje</a></li>
+      <li><a href="impresum.html">Impresum</a></li>
+    </ul>
+    <p>© 2026 Dr. Škrbić Vet</p>
+  </div>
+</footer>
+</body>
+</html>

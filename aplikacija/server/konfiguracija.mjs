@@ -69,6 +69,8 @@ export function provjeriKonfiguraciju(k) {
   konfig.VALUTA = String(konfig.VALUTA).toLowerCase();
   konfig.JAVNI_URL = String(konfig.JAVNI_URL).replace(/\/+$/, '');
   konfig.STRIPE_API_URL = String(konfig.STRIPE_API_URL).replace(/\/+$/, '');
+  // Relativne putanje se računaju od korijena repozitorijuma.
+  for (const kl of ['PODACI_DIR', 'PROJEKTI_DIR', 'SADRZAJ_ODOBRENJA']) konfig[kl] = resolve(REPO_DIR, String(konfig[kl]));
 
   if (!['razvoj', 'produkcija'].includes(konfig.NACIN)) throw new GreskaKonfiguracije(`NACIN mora biti 'razvoj' ili 'produkcija'`);
   if (!Number.isInteger(konfig.PORT) || konfig.PORT < 0 || konfig.PORT > 65535) throw new GreskaKonfiguracije('PORT nije ispravan');
