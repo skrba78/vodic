@@ -540,12 +540,13 @@ var KONFIG = {
       api('POST', KONFIG.API.AKTIVIRAJ, { kod: kod }).then(function (res) {
         if (!res.ok) {
           zauzeto(dugme, false);
+          // Rezervne poruke prate server (aplikacija/server/pokloni.mjs); poruka servera ima prednost.
           poruka(p, porukaGreske(res, {
-            400: 'Kod nije ispravan. Provjeri da je upisan tačno.',
-            404: 'Kod nije važeći. Provjeri da je upisan tačno.',
-            409: 'Ovaj kod je već iskorišten.',
-            410: 'Ovaj kod je istekao.'
-          }), 'greska');
+            400: 'Kod nije ispravan, istekao je ili je već iskorišten. Provjeri da je upisan tačno.',
+            409: 'Tvoj nalog već ima pristup koji ovaj kod donosi. Kod nije iskorišten, možeš ga pokloniti dalje.',
+            429: 'Previše neuspjelih pokušaja. Pokušaj ponovo za sat vremena.'
+          }), res.status === 409 ? 'info' : 'greska');
+          if (res.status === 401) { poruka(glavna, 'Sesija je istekla. Prijavi se ponovo pa upiši kod.', 'info'); ucitaj(); }
           return;
         }
         return ucitaj().then(function () {
