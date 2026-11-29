@@ -2,3 +2,4 @@
 
 | Vrijeme | Agent | Ulaz | Izlaz | Status | Napomena |
 |---|---|---|---|---|---|
+| 20:42 | prodaja | PONUDA-DECEMBAR-2026, e-book tekst | 08-landing-tekst.md | gotovo | 10 sekcija; dijelovi 'uskoro'; bonus skriven; poređenje [ČEKA POTVRDU]; 10 odluka za vlasnika |

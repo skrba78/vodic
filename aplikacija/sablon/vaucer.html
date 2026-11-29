@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poklon-vaučer — Dr. Škrbić Vet</title>
+<!--
+  Šablon PDF poklon-vaučera. Format: A4 uspravno (210 × 297 mm), jedna strana.
+  Bez eksternih resursa: samo sistemski fontovi (vidi font stack ispod).
+  Placeholderi koje server zamjenjuje (HTML-escape za sve osim {{BONUS_BLOK}}):
+    {{IME_PRIMAOCA}}   — može biti prazan; tada ostavi element potpuno prazan (bez razmaka)
+                         ILI dodaj klasu "primalac--prazno" na .primalac. Red se tada ne prikazuje.
+    {{PORUKA}}         — lična poruka kupca, do 300 znakova; ako je prazna, blok se ne prikazuje.
+    {{KOD}}            — DSV-XXXX-XXXX-XXXX
+    {{DATUM_KUPOVINE}}, {{VAZI_DO}}, {{AKTIVACIJA_URL}}
+    {{BONUS_BLOK}}     — gotov HTML (server ga gradi) ili prazno; prazan slot se ne prikazuje.
+                         Preporučena struktura: <h3>…</h3><p>…</p> (stilovi su pripremljeni).
+-->
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+
+  :root {
+    --noc: #0E1F29;
+    --tinta: #16232B;
+    --siva: #56646B;      /* potamnjena siva iz dizajn sistema, 6,0:1 na bijelom */
+    --kost: #C3D2D8;
+    --papir: #F4F2EE;
+    --zeleno: #2C6E52;
+    --linija: #16232B;
+    --serif: "Caladea", "Liberation Serif", "DejaVu Serif", "Noto Serif", Georgia, serif;
+    --sans: "Carlito", "Inter", "Liberation Sans", "DejaVu Sans", "Noto Sans", Arial, sans-serif;
+    --mono: "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: var(--sans);
+    color: var(--tinta);
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .list {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 9mm;
+    overflow: hidden;
+    background: #fff;
+  }
+  /* dvostruki okvir — "certifikat" utisak, jasan i u crno-bijeloj štampi */
+  .okvir {
+    position: relative;
+    height: 100%;
+    border: 1.6pt solid var(--linija);
+    padding: 1.6mm;
+  }
+  .okvir-unutra {
+    height: 100%;
+    border: 0.5pt solid var(--linija);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- zaglavlje ---------- */
+  .zaglavlje {
+    background: var(--noc);
+    color: #fff;
+    padding: 5mm 9mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brend {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 13pt;
+    letter-spacing: 0.02em;
+  }
+  .brend-znak {
+    display: inline-block;
+    width: 7mm; height: 7mm;
+    border: 1.2pt solid #fff;
+    border-radius: 50%;
+    vertical-align: -1.6mm;
+    margin-right: 2.5mm;
+    position: relative;
+  }
+  .brend-znak::before, .brend-znak::after {
+    content: ""; position: absolute; background: #fff;
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+  }
+  .brend-znak::before { width: 3.6mm; height: 1mm; }
+  .brend-znak::after  { width: 1mm; height: 3.6mm; }
+  .oznaka {
+    font-family: var(--mono);
+    font-size: 8pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--kost);       /* 11,6:1 na noc */
+  }
+
+  /* ---------- naslovni dio ---------- */
+  .naslovni {
+    text-align: center;
+    padding: 9mm 14mm 4mm;
+  }
+  .naslov {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 56pt;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .ukras {
+    display: flex; align-items: center; justify-content: center;
+    gap: 3mm; margin: 4mm auto 4mm; width: 70mm;
+  }
+  .ukras::before, .ukras::after {
+    content: ""; flex: 1; border-top: 0.6pt solid var(--tinta);
+  }
+  .ukras span {
+    width: 2.2mm; height: 2.2mm; background: var(--tinta);
+    transform: rotate(45deg); display: block;
+  }
+  .kampanja {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15pt;
+    margin: 0 0 5mm;
+  }
+  .proizvod-oznaka {
+    font-family: var(--mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--siva);
+    margin: 0 0 1mm;
+  }
+  .proizvod {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 16pt;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  /* ---------- primalac i poruka ---------- */
+  .licno {
+    padding: 2mm 22mm 0;
+    text-align: center;
+  }
+  .primalac {
+    margin: 2mm 0 0;
+    font-size: 11pt;
+  }
+  .primalac__oznaka {
+    font-family: var(--mono);
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--siva);
+    margin-right: 2mm;
+  }
+  .primalac__ime {
+    font-family: var(--serif);
+    font-size: 17pt;
+    font-weight: 700;
+    border-bottom: 0.6pt solid var(--tinta);
+    padding: 0 3mm 0.5mm;
+  }
+  /* prazan primalac: red se ne prikazuje */
+  .primalac--prazno,
+  .primalac:has(.primalac__ime:empty) { display: none; }
+
+  .poruka {
+    margin: 4mm auto 0;
+    max-width: 140mm;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 11.5pt;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    position: relative;
+    padding: 0 8mm;
+  }
+  .poruka::before, .poruka::after {
+    font-family: var(--serif);
+    font-style: normal;
+    font-size: 26pt;
+    line-height: 1;
+    position: absolute;
+    color: var(--tinta);
+  }
+  .poruka::before { content: "\201E"; left: 0; top: -2mm; }
+  .poruka::after  { content: "\201C"; right: 0; bottom: -4mm; }
+  .poruka--prazno,
+  .poruka:empty { display: none; }
+
+  /* ---------- kod (potpis dizajna: "nalaz" — otcijepljeni papirić) ---------- */
+  .kupon {
+    margin: 7mm 14mm 0;
+    position: relative;
+    border: 1pt dashed var(--tinta);
+    background: var(--papir);
+    padding: 5mm 8mm 4.5mm;
+    text-align: center;
+  }
+  .kupon::before, .kupon::after {
+    content: ""; position: absolute; top: 50%;
+    width: 7mm; height: 7mm; margin-top: -3.5mm;
+    background: #fff; border: 1pt dashed var(--tinta); border-radius: 50%;
+  }
+  .kupon::before { left: -3.8mm; clip-path: inset(0 0 0 50%); }
+  .kupon::after  { right: -3.8mm; clip-path: inset(0 50% 0 0); }
+  .makaze {
+    position: absolute; top: -2.6mm; left: 8mm;
+    background: #fff; padding: 0 1.5mm;
+    font-family: var(--sans); font-size: 9pt; line-height: 1; color: var(--tinta);
+  }
+  .kupon__oznaka {
+    font-family: var(--mono);
+    font-size: 8pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--siva);   /* 5,3:1 na papiru */
+    margin: 0;
+  }
+  .kod {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 25pt;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    margin: 2mm 0 1.5mm;
+    white-space: nowrap;
+    font-variant-ligatures: none;
+    font-feature-settings: "zero" 1;   /* nula s tačkom/crtom gdje font podržava */
+  }
+  .kupon__napomena {
+    font-size: 8.5pt;
+    margin: 0;
+  }
+  .meta {
+    display: flex; justify-content: center; gap: 12mm;
+    margin: 3mm 0 0; padding-top: 3mm;
+    border-top: 0.5pt solid var(--tinta);
+    font-size: 9.5pt;
+  }
+  .meta dt {
+    font-family: var(--mono); font-size: 7.5pt; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--siva);
+  }
+  .meta dd { margin: 0.5mm 0 0; font-weight: 700; }
+  .meta div { text-align: center; }
+
+  /* ---------- donji dio: aktivacija + sadržaj ---------- */
+  .donji {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 8mm;
+    padding: 7mm 14mm 0;
+  }
+  .donji h2 {
+    font-family: var(--mono);
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 0 0 2.5mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1pt solid var(--tinta);
+  }
+  .koraci { list-style: none; margin: 0; padding: 0; counter-reset: k; }
+  .koraci li {
+    counter-increment: k;
+    position: relative;
+    padding-left: 9mm;
+    margin-bottom: 2.6mm;
+    font-size: 9.5pt;
+  }
+  .koraci li::before {
+    content: counter(k);
+    position: absolute; left: 0; top: -0.3mm;
+    width: 6mm; height: 6mm; border-radius: 50%;
+    border: 1pt solid var(--tinta);
+    font-family: var(--mono); font-weight: 700; font-size: 9pt;
+    line-height: 5.6mm; text-align: center;
+  }
+  .koraci strong { display: block; }
+  .url {
+    font-family: var(--mono);
+    font-size: 9pt;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .sadrzaj { list-style: none; margin: 0; padding: 0; }
+  .sadrzaj li {
+    position: relative; padding-left: 5mm; margin-bottom: 1.8mm; font-size: 9.5pt;
+  }
+  .sadrzaj li::before {
+    content: ""; position: absolute; left: 0.5mm; top: 1.9mm;
+    width: 1.8mm; height: 1.8mm; background: var(--tinta); transform: rotate(45deg);
+  }
+
+  /* ---------- bonus slot (server ubacuje HTML ili ostavlja prazno) ---------- */
+  .bonus-slot {
+    margin: 5mm 14mm 0;
+    border: 1pt solid var(--tinta);
+    border-left: 3mm solid var(--zeleno);
+    padding: 3mm 5mm;
+    font-size: 9.5pt;
+  }
+  .bonus-slot:empty { display: none; }
+  .bonus-slot h3 {
+    font-family: var(--mono); font-size: 8pt; letter-spacing: 0.16em;
+    text-transform: uppercase; margin: 0 0 1mm;
+  }
+  .bonus-slot p { margin: 0; }
+
+  /* ---------- podnožje ---------- */
+  .podnozje {
+    margin-top: auto;
+    padding: 0 14mm 6mm;
+    text-align: center;
+  }
+  .glavna {
+    font-family: var(--serif);
+    font-size: 14pt;
+    font-weight: 700;
+    margin: 0 0 2.5mm;
+    padding-top: 4mm;
+    border-top: 0.5pt solid var(--tinta);
+  }
+  .sitno {
+    font-size: 8pt;
+    color: var(--siva);
+    margin: 0;
+  }
+
+  /* ---------- prikaz na ekranu / telefonu (nije za PDF) ---------- */
+  @media screen {
+    body { background: #d9dcde; }
+    .list { margin: 10mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.25); }
+  }
+  @media screen and (max-width: 820px) {
+    body { background: #fff; }
+    .list { width: auto; height: auto; margin: 0; padding: 3mm; box-shadow: none; }
+    .okvir, .okvir-unutra { height: auto; }
+    .naslov { font-size: 40pt; }
+    .naslovni, .licno { padding-left: 5mm; padding-right: 5mm; }
+    .kupon, .bonus-slot { margin-left: 5mm; margin-right: 5mm; padding-left: 4mm; padding-right: 4mm; }
+    .kod { font-size: 17pt; letter-spacing: 0.03em; }
+    .meta { gap: 6mm; }
+    .donji { grid-template-columns: 1fr; padding: 6mm 5mm 0; gap: 5mm; }
+    .podnozje { padding: 6mm 5mm 5mm; }
+  }
+  @media print {
+    body { background: #fff; }
+    .list { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main class="list">
+  <div class="okvir">
+    <div class="okvir-unutra">
+
+      <header class="zaglavlje">
+        <div class="brend"><span class="brend-znak" aria-hidden="true"></span>Dr. Škrbić Vet</div>
+        <div class="oznaka">Poklon-vaučer</div>
+      </header>
+
+      <section class="naslovni">
+        <h1 class="naslov">Poklon</h1>
+        <div class="ukras" aria-hidden="true"><span></span></div>
+        <p class="kampanja">Poklonite znanje. Poklonite sigurnost.</p>
+        <p class="proizvod-oznaka">Za tebe</p>
+        <p class="proizvod">Dr. Škrbić Vet — Interaktivni veterinarski vodič</p>
+      </section>
+
+      <section class="licno">
+        <p class="primalac"><span class="primalac__oznaka">Za:</span><span class="primalac__ime">{{IME_PRIMAOCA}}</span></p>
+        <p class="poruka">{{PORUKA}}</p>
+      </section>
+
+      <section class="kupon" aria-label="Aktivacioni kod">
+        <span class="makaze" aria-hidden="true">&#9986;</span>
+        <p class="kupon__oznaka">Tvoj aktivacioni kod</p>
+        <p class="kod">{{KOD}}</p>
+        <p class="kupon__napomena">Kod se može iskoristiti samo jednom.</p>
+        <dl class="meta">
+          <div><dt>Datum kupovine</dt><dd>{{DATUM_KUPOVINE}}</dd></div>
+          <div><dt>Važi do</dt><dd>{{VAZI_DO}}</dd></div>
+        </dl>
+      </section>
+
+      <section class="donji">
+        <div>
+          <h2>Kako aktivirati poklon</h2>
+          <ol class="koraci">
+            <li><strong>Otvori adresu</strong><span class="url">{{AKTIVACIJA_URL}}</span></li>
+            <li><strong>Napravi nalog ili se prijavi</strong>Poklon se veže za tvoj lični nalog.</li>
+            <li><strong>Upiši kod</strong>Kod se može iskoristiti samo jednom.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Šta vodič sadrži</h2>
+          <ul class="sadrzaj">
+            <li>Interaktivni vodič za pse i mačke</li>
+            <li>Procjena hitnosti prema simptomima</li>
+            <li>Checklist za frižider</li>
+            <li>Vodič za kućnu apoteku</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bonus-slot">{{BONUS_BLOK}}</section>
+
+      <footer class="podnozje">
+        <p class="glavna">Veterinarsko znanje uvijek pri ruci.</p>
+        <p class="sitno">Vodič ne zamjenjuje pregled kod veterinara.</p>
+      </footer>
+
+    </div>
+  </div>
+</main>
+</body>
+</html>
