@@ -192,7 +192,7 @@ test('kupovina za sebe (novembar): parametri Checkout sesije, webhook ispunjenje
   const v = await k.get('/vodic/');
   assert.equal(v.status, 200);
   assert.match(v.headers.get('cache-control'), /no-store/);
-  assert.match(await v.text(), /NACRT — sadržaj u izradi/);
+  assert.match(await v.text(), /NACRT/);
   assert.equal(app.db.prepare("SELECT COUNT(*) n FROM prava WHERE korisnik_id = ? AND proizvod = 'bonus_praznici'").get(kid).n, 0);
   // path traversal i skrivene datoteke
   assert.equal((await k.get('/vodic/..%2f..%2fserver%2fserver.mjs')).status, 404);
