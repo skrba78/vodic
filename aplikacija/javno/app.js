@@ -369,10 +369,21 @@ var KONFIG = {
     });
     prikaziTab();
 
+    function porukaStanja() {
+      var e = document.getElementById('poruka-stanje');
+      if (!e) {
+        e = el('div', { id: 'poruka-stanje', 'class': 'poruka', 'aria-live': 'polite' });
+        glavna.parentNode.insertBefore(e, glavna.nextSibling);
+      }
+      return e;
+    }
+
     function ucitaj() {
       return api('GET', KONFIG.API.JA).then(function (res) {
         ucitavanje.hidden = true;
         if (res.ok && res.data) {
+          var ps = document.getElementById('poruka-stanje');
+          if (ps) poruka(ps, '', null);
           prikaziPrijavljen(res.data);
           return true;
         }
@@ -380,7 +391,8 @@ var KONFIG = {
         odjavljen.hidden = false;
         var nk = document.getElementById('napomena-kupovina');
         if (nk) nk.hidden = !kupovinaNastavak;
-        if (res.status !== 401) poruka(glavna, 'Ne mogu provjeriti prijavu. ' + porukaGreske(res), 'greska');
+        // Greška provjere prijave ide u zaseban element, da ne obriše poruku povratka sa Stripea u #poruka-glavna.
+        if (res.status !== 401) poruka(porukaStanja(), 'Ne mogu provjeriti prijavu. ' + porukaGreske(res), 'greska');
         return false;
       });
     }
