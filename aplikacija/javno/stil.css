@@ -240,6 +240,7 @@ textarea { min-height: 6rem; resize: vertical; }
 input:focus-visible, textarea:focus-visible { border-color: var(--fokus); }
 .potvrda { display: flex; gap: .55rem; align-items: flex-start; margin-bottom: .9rem; }
 .potvrda input { width: 1.25rem; height: 1.25rem; margin-top: .15rem; flex: none; }
+td.kod { white-space: nowrap; }
 .kod { font-family: var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
 
 /* --- Poruke (aria-live) --- */

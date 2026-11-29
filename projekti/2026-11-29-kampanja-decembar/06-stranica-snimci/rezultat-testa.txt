@@ -1,0 +1,110 @@
+PASS index.html @320: bez horizontalnog skrola (320<=320)
+PASS index.html @320: konzola bez grešaka  
+PASS index.html @375: bez horizontalnog skrola (375<=375)
+PASS index.html @375: konzola bez grešaka  
+PASS index.html @768: bez horizontalnog skrola (768<=768)
+PASS index.html @768: konzola bez grešaka  
+PASS index.html @1280: bez horizontalnog skrola (1280<=1280)
+PASS index.html @1280: konzola bez grešaka  
+PASS nalog.html @320: bez horizontalnog skrola (320<=320)
+PASS nalog.html @320: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS nalog.html @375: bez horizontalnog skrola (375<=375)
+PASS nalog.html @375: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS nalog.html @768: bez horizontalnog skrola (768<=768)
+PASS nalog.html @768: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS nalog.html @1280: bez horizontalnog skrola (1280<=1280)
+PASS nalog.html @1280: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS privatnost.html @320: bez horizontalnog skrola (320<=320)
+PASS privatnost.html @320: konzola bez grešaka  
+PASS privatnost.html @375: bez horizontalnog skrola (375<=375)
+PASS privatnost.html @375: konzola bez grešaka  
+PASS privatnost.html @768: bez horizontalnog skrola (768<=768)
+PASS privatnost.html @768: konzola bez grešaka  
+PASS privatnost.html @1280: bez horizontalnog skrola (1280<=1280)
+PASS privatnost.html @1280: konzola bez grešaka  
+PASS uslovi.html @320: bez horizontalnog skrola (320<=320)
+PASS uslovi.html @320: konzola bez grešaka  
+PASS uslovi.html @375: bez horizontalnog skrola (375<=375)
+PASS uslovi.html @375: konzola bez grešaka  
+PASS uslovi.html @768: bez horizontalnog skrola (768<=768)
+PASS uslovi.html @768: konzola bez grešaka  
+PASS uslovi.html @1280: bez horizontalnog skrola (1280<=1280)
+PASS uslovi.html @1280: konzola bez grešaka  
+PASS impresum.html @320: bez horizontalnog skrola (320<=320)
+PASS impresum.html @320: konzola bez grešaka  
+PASS impresum.html @375: bez horizontalnog skrola (375<=375)
+PASS impresum.html @375: konzola bez grešaka  
+PASS impresum.html @768: bez horizontalnog skrola (768<=768)
+PASS impresum.html @768: konzola bez grešaka  
+PASS impresum.html @1280: bez horizontalnog skrola (1280<=1280)
+PASS impresum.html @1280: konzola bez grešaka  
+PASS aktiviraj.html @320: bez horizontalnog skrola (320<=320)
+PASS aktiviraj.html @320: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS aktiviraj.html @375: bez horizontalnog skrola (375<=375)
+PASS aktiviraj.html @375: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS aktiviraj.html @768: bez horizontalnog skrola (768<=768)
+PASS aktiviraj.html @768: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS aktiviraj.html @1280: bez horizontalnog skrola (1280<=1280)
+PASS aktiviraj.html @1280: konzola bez grešaka  (očekivana 401 mrežna poruka: 1)
+PASS CTA "Preuzmi besplatni e-book" iznad pregiba 375x667 (dno 434px)
+PASS CTA "Pogledaj vodič (49 EUR)" iznad pregiba 375x667 (dno 492px)
+PASS index: title, description, canonical, OG, favicon, lang, jedan h1
+PASS index: meta robots noindex
+PASS index: schema.org Product + Offer 49 EUR + FAQPage
+PASS index: bez eksternih resursa []
+PASS index: traka nacrta vidljiva
+PASS BONUS_PRIKAZAN=false: bonus tekst nije u prikazanom DOM-u (innerText i textContent body-ja, nema #bonus)
+PASS POREDJENJE_PREGLED=false: poređenje (54 EUR) nije u DOM-u
+PASS DIJELOVI_DOSTUPNI: svih 5 dijelova ima oznaku "uskoro"
+PASS EBOOK_DOSTUPAN=false: dugme "uskoro — čeka stručnu provjeru", onemogućeno
+PASS meta description ne pominje bonus
+PASS tastatura: prvi Tab = "Preskoči na sadržaj", fokus vidljiv (preskoci|solid)
+PASS prekidači true (simulacija): bonus i poređenje se ubacuju, e-book link, 4 "uskoro"
+PASS neprijavljen + "sebe" → /nalog.html?next=kupovina&tip=sebe
+PASS nalog: napomena "Za kupovinu se prvo prijavi"
+PASS neprijavljen + "poklon" → /nalog.html?next=kupovina&tip=poklon
+PASS nalog: napomena "Za kupovinu se prvo prijavi"
+PASS prijavljen + "sebe": POST /api/kupovina {tip:"sebe"} (JSON) → preusmjeren na vraćeni url
+PASS poklon: obrazac otvoren, fokus na imenu primaoca
+PASS poklon: poruka ograničena na 300 znakova
+PASS poklon: brojač znakova
+PASS poklon: POST {tip, ime_primaoca, poruka} → preusmjeren
+PASS kupovina 500: prikazana greška, bez preusmjerenja
+PASS kupovina: url sa javascript: shemom se odbija
+PASS nalog: "Otvori vodič" vidljiv uz pravo vodic
+PASS nalog: lista poklona (zadnja 4, status, PDF)
+PASS nalog: bonus se ne prikazuje (BONUS_PRIKAZAN=false) iako server vraća pravo
+PASS nalog: ?kupovina=ok poruka prikazana, parametar uklonjen iz adrese
+PASS aktivacija 409: poruka "već iskorišten"
+PASS aktivacija 200: uspjeh tek nakon odgovora servera (kod normalizovan u velika slova)
+PASS odjava: POST /api/nalog/odjava → prikaz prijave
+PASS nalog: ?kupovina=otkazano poruka
+PASS tab registracija
+PASS History: "nazad" vraća na tab prijave, ostaje na stranici
+PASS prijava 401: greška, bez poruke o uspjehu
+PASS bez prava: "Otvori vodič" skriven
+PASS nakon prijave: "Nastavi kupovinu" prikazan
+PASS nastavak kupovine "sebe" → POST /api/kupovina → preusmjeren
+PASS registracija: lozinka <10 i bez saglasnosti se ne šalje
+PASS registracija 201 ali /ja i dalje 401: NEMA poruke o uspjehu, prikazano upozorenje
+PASS landing ?kupovina=otkazano: poruka, parametar uklonjen
+PASS nalog ?kupovina=ceka: poruka bez tvrdnje o uspjehu
+PASS nalog ?kupovina=greska: poruka bez tvrdnje o uspjehu
+PASS štampa: dugmad skrivena, oznaka NACRT ostaje
+PASS kontrast tekst/papir: 14.34:1
+PASS kontrast siva/papir: 5.47:1
+PASS kontrast siva/bijela: 6.12:1
+PASS kontrast dugme: 16.84:1
+PASS kontrast sekundarno dugme: 15.07:1
+PASS kontrast traka nacrta: 6.12:1
+PASS kontrast uskoro: 6.50:1
+PASS kontrast sitno na tamnom: 9.34:1
+PASS kontrast podnožje napomena: 10.85:1
+PASS kontrast oznaka nacrta/testna traka: 10.34:1
+PASS kontrast onemogućeno dugme: 7.16:1
+PASS kontrast "imaš pristup": 6.07:1
+PASS kontrast greška: 11.50:1
+PASS kontrast uspjeh: 11.24:1
+PASS kontrast fokus (3:1): 5.97:1
+
+108/108 PASS

@@ -41,7 +41,7 @@ export function ocistiTekst(s, max, dozvoliNoviRed = false) {
   if (s === undefined || s === null) return '';
   if (typeof s !== 'string') return null;
   let t = s.replace(/\r\n?/g, '\n');
-  t = dozvoliNoviRed ? t.replace(/[\u0000-\u0009\u000B-\u001F\u007F  ]/g, '') : t.replace(/[\u0000-\u001F\u007F  ]/g, ' ');
+  t = dozvoliNoviRed ? t.replace(/[\u0000-\u0009\u000B-\u001F\u007F\u2028\u2029]/g, '') : t.replace(/[\u0000-\u001F\u007F\u2028\u2029]/g, ' ');
   t = t.replace(/\n{3,}/g, '\n\n').trim();
   if ([...t].length > max) return null;
   return t;
@@ -133,7 +133,7 @@ export function napraviPoklone(db, konfig, sat, pdfAdapter) {
       poruka: p.poruka || '',
       datumKupovine: formatDatum(p.kreiran),
       vaziDo: formatDatum(p.vazi_do),
-      aktivacijaUrl: `${konfig.JAVNI_URL}/aktivacija.html`,
+      aktivacijaUrl: `${konfig.JAVNI_URL}/aktiviraj.html`,
       bonusBlokHtml: p.ukljucuje_bonus && konfig.BONUS_OBJAVLJEN === 'da' ? BONUS_BLOK_HTML : '',
     });
     mkdirSync(vauceriDir, { recursive: true, mode: 0o700 });

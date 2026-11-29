@@ -45,6 +45,16 @@ var KONFIG = {
   'use strict';
 
   var TIPOVI = ['sebe', 'poklon'];
+  var PORUKA_OTKAZANO = 'Plaćanje je otkazano. Ništa nije naplaćeno. Možeš pokušati ponovo kad želiš.';
+
+  /** Uklanja parametar iz adrese (History API) da se poruka ne ponavlja pri osvježavanju. */
+  function ukloniParametar(ime) {
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.delete(ime);
+      window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* bez History API-ja poruka samo ostaje */ }
+  }
 
   // ---------- Pomoćne funkcije ----------
 
@@ -130,7 +140,10 @@ var KONFIG = {
     var d = new Date(typeof v === 'number' ? v : String(v));
     if (isNaN(d.getTime())) return String(v);
     try {
-      return d.toLocaleDateString('bs-BA', { timeZone: 'Europe/Sarajevo', day: 'numeric', month: 'numeric', year: 'numeric' });
+      var dijelovi = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Sarajevo', day: 'numeric', month: 'numeric', year: 'numeric' })
+        .formatToParts(d).forEach(function (x) { dijelovi[x.type] = x.value; });
+      return dijelovi.day + '. ' + dijelovi.month + '. ' + dijelovi.year + '.';
     } catch (e) { return d.toISOString().slice(0, 10); }
   }
 
@@ -263,6 +276,12 @@ var KONFIG = {
       });
     }
 
+    // Stripe cancel_url servera vodi na /?kupovina=otkazano (aplikacija/server/stripe.mjs).
+    if (parametar('kupovina') === 'otkazano') {
+      poruka(porukaKup, PORUKA_OTKAZANO, 'info');
+      ukloniParametar('kupovina');
+    }
+
     // Povratak s naloga nakon prijave: ?nastavi=poklon otvara obrazac (ako je korisnik prijavljen).
     if (parametar('nastavi') === 'poklon') {
       api('GET', KONFIG.API.JA).then(function (res) { if (res.ok) otvoriPoklon(); });
@@ -317,15 +336,13 @@ var KONFIG = {
     if (kup === 'ok') {
       poruka(glavna, 'Hvala! Vratio/la si se sa stranice za plaćanje. Stanje tvog naloga ispod je učitano sa servera: ako kupovina tamo još nije vidljiva, osvježi stranicu za minutu.', 'uspjeh');
     } else if (kup === 'otkazano') {
-      poruka(glavna, 'Plaćanje je otkazano. Ništa nije naplaćeno. Možeš pokušati ponovo kad želiš.', 'info');
+      poruka(glavna, PORUKA_OTKAZANO, 'info');
+    } else if (kup === 'ceka') {
+      poruka(glavna, 'Uplata još nije potvrđena. Ako si platio/la, osvježi stranicu za minutu. Ako se stanje ne promijeni, javi se podršci.', 'info');
+    } else if (kup === 'greska') {
+      poruka(glavna, 'Nismo mogli provjeriti uplatu. Ako si platio/la, osvježi stranicu za minutu. Ako se stanje ne promijeni, javi se podršci.', 'greska');
     }
-    if (kup) {
-      try {
-        var u = new URL(window.location.href);
-        u.searchParams.delete('kupovina');
-        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
-      } catch (e) { /* bez History API-ja poruka samo ostaje */ }
-    }
+    if (kup) ukloniParametar('kupovina');
 
     // Tabovi prijava/registracija preko hash-a: dugme "nazad" vraća prethodni tab, ne izbacuje sa stranice.
     function prikaziTab() {
